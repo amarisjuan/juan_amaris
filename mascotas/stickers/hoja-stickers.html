@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoja de stickers de Toby</title>
+  <link rel="icon" href="data:,">
+  <!--
+    La hoja de 15 stickers de Toby, dibujada con el mismo diseño que personaje/personaje.js
+    (estilo anime chibi). Sigue las reglas del prompt de stickers del taller
+    (taller/PROMPTS.md, paso 2): 5 columnas × 3 filas, fondo blanco, contorno oscuro grueso,
+    sin texto, sin marcos y cada sticker de una sola pieza.
+    Ábrela con doble clic. Las imágenes listas están en esta misma carpeta (png/ y webp/).
+    Con ?solo=N (1 a 15) muestra sólo ese sticker, y con ?animado=N, el fotograma N de Toby
+    meneando la cola (los usa quien exporta las imágenes).
+  -->
+  <style>
+    html, body { margin: 0; background: #ffffff; }
+    #hoja {
+      width: min(100vw, 177.78vh);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+      background: #ffffff;
+    }
+    #hoja svg { width: 78%; height: 78%; display: block; overflow: visible; }
+    body.solo #hoja { width: 100vw; height: 100vh; aspect-ratio: auto; grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    body.solo #hoja svg { width: 100%; height: 100%; }
+    body.solo, body.solo #hoja { background: transparent; }
+  </style>
+</head>
+<body>
+  <main id="hoja" aria-label="Hoja de 15 stickers de Toby"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ── Colores de Toby (los mismos de personaje/personaje.js) ─────────────────
+      const TRAZO = "#5B3B24";
+      const PIEL = "#E8C690";
+      const OREJA = "#C8955A";
+      const BLANCO = "#FBF3E2"; // blanco hueso: no se pierde en el fondo blanco
+      const PATA = "#F6E6C6";
+      const OJO = "#2E1B10";
+      const IRIS = "#8C5730";
+      const PUPILA = "#1A0D06";
+      const LENGUA = "#F47F8E";
+      const BOCA = "#6B2E26";
+      const AGUA = "#9AD8F5";
+      const ROJO = "#E5493D";
+      const DORADO = "#F2C14E";
+      const CONTORNO = "#3B2416";
+
+      const t = `stroke="${TRAZO}" stroke-width="3" stroke-linejoin="round"`;
+
+      // ── Partes del cuerpo ─────────────────────────────────────────────────────
+      const cola = (giro = 0) =>
+        `<g transform="rotate(${giro} 147 172)"><path d="M144 166 C158 160 166 144 164 124 C163 116 171 113 174 121 C180 142 172 166 150 176 Z" fill="${PIEL}" ${t}/></g>`;
+
+      const cuerpo = () => `
+        <path d="M50 184 C42 156 60 124 100 122 C140 124 158 156 150 184 Z" fill="${PIEL}" ${t}/>
+        <path d="M78 182 C76 156 86 136 100 134 C114 136 124 156 122 182 Z" fill="${BLANCO}"/>`;
+
+      const pataIzq = `<path d="M70 146 C68 160 68 172 70 180 C72 188 93 188 95 180 C96 170 95 158 93 146 Z" fill="${PATA}" ${t}/>
+        <path d="M79 180 V185 M86 180 V185" stroke="${TRAZO}" stroke-width="2" stroke-linecap="round"/>`;
+      const pataDer = `<path d="M130 146 C132 160 132 172 130 180 C128 188 107 188 105 180 C104 170 105 158 107 146 Z" fill="${PATA}" ${t}/>
+        <path d="M114 180 V185 M121 180 V185" stroke="${TRAZO}" stroke-width="2" stroke-linecap="round"/>`;
+
+      // Pata levantada saludando (va delante de la cabeza).
+      const pataSaludo = `<g transform="rotate(40 118 152)">
+          <rect x="105.5" y="86" width="25" height="70" rx="12.5" fill="${PATA}" ${t}/>
+          <path d="M112 90 V96 M118 89 V96 M124 90 V96" stroke="${TRAZO}" stroke-width="2" stroke-linecap="round"/>
+        </g>`;
+
+      // Patitas juntas pidiendo (ojitos de cachorro).
+      const patasPidiendo = `
+        <g transform="rotate(25 82 178)"><rect x="70" y="138" width="24" height="46" rx="12" fill="${PATA}" ${t}/></g>
+        <g transform="rotate(-25 118 178)"><rect x="106" y="138" width="24" height="46" rx="12" fill="${PATA}" ${t}/></g>`;
+
+      const orejas = (izq = 0, der = 0) => `
+        <path transform="rotate(${izq} 62 44)" d="M64 42 C46 36 26 48 23 72 C21 88 28 100 37 98 C46 96 50 84 56 72 C60 62 68 52 64 42 Z" fill="${OREJA}" ${t}/>
+        <path transform="rotate(${der} 138 44)" d="M136 42 C154 36 174 48 177 72 C179 88 172 100 163 98 C154 96 150 84 144 72 C140 62 132 52 136 42 Z" fill="${OREJA}" ${t}/>`;
+
+      const cabezaBase = () => `
+        <path d="M100 32 C142 32 164 58 164 88 C164 118 140 138 100 138 C60 138 36 118 36 88 C36 58 58 32 100 32 Z" fill="${PIEL}" ${t}/>
+        <path d="M100 42 C95 42 93 56 92 72 C91 84 88 92 86 98 L114 98 C112 92 109 84 108 72 C107 56 105 42 100 42 Z" fill="${BLANCO}"/>
+        <ellipse cx="100" cy="116" rx="31" ry="20" fill="${BLANCO}"/>`;
+
+      const rubor = (grande) => {
+        const rx = grande ? 12 : 9, ry = grande ? 7.5 : 5.5;
+        return `
+        <ellipse cx="56" cy="104" rx="${rx}" ry="${ry}" fill="#F59A9A" opacity="${grande ? 0.85 : 0.6}"/>
+        <ellipse cx="144" cy="104" rx="${rx}" ry="${ry}" fill="#F59A9A" opacity="${grande ? 0.85 : 0.6}"/>
+        <path d="M51 106 L54 101 M56 106 L59 101 M61 106 L64 101 M136 106 L139 101 M141 106 L144 101 M146 106 L149 101" stroke="#E0736F" stroke-width="1.5" stroke-linecap="round"/>`;
+      };
+
+      const nariz = () => `
+        <path d="M89 101 C89 95 111 95 111 101 C111 108 104 112 100 112 C96 112 89 108 89 101 Z" fill="#2A1E1A"/>
+        <ellipse cx="95" cy="99.5" rx="3.5" ry="1.8" fill="#fff" opacity="0.75"/>
+        <path d="M100 112 V117" stroke="${TRAZO}" stroke-width="2.5" stroke-linecap="round"/>`;
+
+      // ── Ojos ──────────────────────────────────────────────────────────────────
+      const linea = (d, ancho = 5, color = OJO) =>
+        `<path d="${d}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+      function ojo(tipo, cx) {
+        const cy = 82;
+        switch (tipo) {
+          case "normal":
+          case "brillo": {
+            const s = tipo === "brillo" ? 1.2 : 1;
+            let o = `
+              <ellipse cx="${cx}" cy="${cy}" rx="${11 * s}" ry="${13.5 * s}" fill="${OJO}"/>
+              <ellipse cx="${cx}" cy="${cy + 4 * s}" rx="${7.5 * s}" ry="${8.5 * s}" fill="${IRIS}"/>
+              <ellipse cx="${cx}" cy="${cy + 2 * s}" rx="${4.5 * s}" ry="${6 * s}" fill="${PUPILA}"/>
+              <circle cx="${cx + 4.5 * s}" cy="${cy - 6 * s}" r="${4.3 * s}" fill="#fff"/>
+              <circle cx="${cx - 4.5 * s}" cy="${cy + 7 * s}" r="${2 * s}" fill="#fff"/>`;
+            if (tipo === "brillo") {
+              o += `<circle cx="${cx - 4}" cy="${cy - 7}" r="2.2" fill="#fff"/>
+                ${linea(`M${cx - 12} ${cy + 13} Q${cx} ${cy + 20} ${cx + 12} ${cy + 13}`, 3, "#7CC6EE")}`;
+            }
+            return o;
+          }
+          case "feliz":
+            return linea(`M${cx - 11} 86 Q${cx} 70 ${cx + 11} 86`);
+          case "cerrado":
+            return linea(`M${cx - 11} 82 Q${cx} 92 ${cx + 11} 82`, 4);
+          case "sorpresa":
+            return `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="13" fill="#fff" stroke="${OJO}" stroke-width="3"/>
+              <circle cx="${cx}" cy="${cy + 1}" r="4" fill="${OJO}"/>`;
+          case "corazon":
+            return `<path d="M${cx} ${cy + 11} C${cx - 15} ${cy} ${cx - 13} ${cy - 12} ${cx - 6} ${cy - 12} C${cx - 2} ${cy - 12} ${cx} ${cy - 9} ${cx} ${cy - 6} C${cx} ${cy - 9} ${cx + 2} ${cy - 12} ${cx + 6} ${cy - 12} C${cx + 13} ${cy - 12} ${cx + 15} ${cy} ${cx} ${cy + 11} Z" fill="#E84A6A" stroke="${TRAZO}" stroke-width="2"/>
+              <circle cx="${cx - 6}" cy="${cy - 6}" r="2.5" fill="#fff"/>`;
+          case "apretado-izq": // >
+            return linea(`M${cx - 9} 74 L${cx + 8} 82 L${cx - 9} 90`, 4.5);
+          case "apretado-der": // <
+            return linea(`M${cx + 9} 74 L${cx - 8} 82 L${cx + 9} 90`, 4.5);
+          default:
+            return "";
+        }
+      }
+      const ojos = (izq, der = izq) => {
+        const i = izq === "apretado" ? "apretado-izq" : izq;
+        const d = der === "apretado" ? "apretado-der" : der;
+        return ojo(i, 74) + ojo(d, 126);
+      };
+
+      const cejas = (tipo) => {
+        if (tipo === "decidido") return linea("M61 63 L85 69", 4.5) + linea("M139 63 L115 69", 4.5);
+        if (tipo === "enojado") return linea("M62 60 L87 71", 5) + linea("M138 60 L113 71", 5);
+        if (tipo === "triste") return linea("M62 70 L84 63", 4) + linea("M138 70 L116 63", 4);
+        return "";
+      };
+
+      // ── Bocas ─────────────────────────────────────────────────────────────────
+      const w = `<path d="M88 116 Q94 123 100 117 Q106 123 112 116" fill="none" stroke="${TRAZO}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      function boca(tipo) {
+        switch (tipo) {
+          case "lengua":
+            return w + `<path d="M92 119 Q100 131 108 119 Q100 123 92 119 Z" fill="${BOCA}"/>
+              <path d="M93.5 121 C90 147 110 147 106.5 121 Q100 124 93.5 121 Z" fill="${LENGUA}" stroke="${TRAZO}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M100 125 V135" stroke="#D45B70" stroke-width="1.6" stroke-linecap="round"/>`;
+          case "risa":
+            return w + `<path d="M87 119 Q100 143 113 119 Q100 124 87 119 Z" fill="${BOCA}" stroke="${TRAZO}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M93 128 Q100 123 107 128 Q105 136 100 136.5 Q95 136 93 128 Z" fill="${LENGUA}"/>`;
+          case "lado":
+            return w + `<path d="M104 118 C103 129 113 131 113 120 Q108 121 104 118 Z" fill="${LENGUA}" stroke="${TRAZO}" stroke-width="2" stroke-linejoin="round"/>`;
+          case "punta":
+            return w + `<path d="M96 119 C96 127 104 127 104 119 Q100 121 96 119 Z" fill="${LENGUA}" stroke="${TRAZO}" stroke-width="2" stroke-linejoin="round"/>`;
+          case "w":
+            return w;
+          case "O":
+            return `<ellipse cx="100" cy="124" rx="6.5" ry="8" fill="${BOCA}" stroke="${TRAZO}" stroke-width="2"/>`;
+          case "puchero":
+            return linea("M91 125 Q95.5 119 100 123 Q104.5 119 109 125", 3, TRAZO);
+          case "llanto":
+            return `<path d="M88 128 Q100 112 112 128 Q100 124 88 128 Z" fill="${BOCA}" stroke="${TRAZO}" stroke-width="2" stroke-linejoin="round"/>`;
+          default:
+            return "";
+        }
+      }
+
+      // ── Cosas que acompañan (todas tocan a Toby: cada sticker es una sola pieza) ─
+      const destello = (x, y, r = 10) =>
+        `<path d="M${x} ${y - r} Q${x + r * 0.2} ${y - r * 0.2} ${x + r} ${y} Q${x + r * 0.2} ${y + r * 0.2} ${x} ${y + r} Q${x - r * 0.2} ${y + r * 0.2} ${x - r} ${y} Q${x - r * 0.2} ${y - r * 0.2} ${x} ${y - r} Z" fill="#FFD54A" stroke="${TRAZO}" stroke-width="2" stroke-linejoin="round"/>`;
+
+      const corazon = (x, y, s = 1) =>
+        `<path transform="translate(${x} ${y}) scale(${s})" d="M0 10 C-14 0 -12 -11 -6 -11 C-2 -11 0 -8 0 -6 C0 -8 2 -11 6 -11 C12 -11 14 0 0 10 Z" fill="#E84A6A" stroke="${TRAZO}" stroke-width="2"/>`;
+
+      const gota = (x, y) =>
+        `<path d="M${x} ${y} C${x} ${y} ${x - 9} ${y + 13} ${x - 9} ${y + 18} A9 9 0 0 0 ${x + 9} ${y + 18} C${x + 9} ${y + 13} ${x} ${y} ${x} ${y} Z" fill="${AGUA}" stroke="#2F6F8F" stroke-width="2"/>`;
+
+      const banda = `<path d="M42 66 C58 46 142 46 158 66 L156 79 C140 61 60 61 44 79 Z" fill="${ROJO}" ${t}/>`;
+      const nudo = `<g fill="${ROJO}" stroke="${TRAZO}" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M154 62 C166 56 174 60 186 52 L184 66 C174 70 166 68 156 68 Z"/>
+          <path d="M154 68 C164 72 170 80 182 80 L176 90 C166 88 160 80 152 72 Z"/>
+          <circle cx="151" cy="66" r="6"/>
+        </g>`;
+
+      const gorroDormir = `
+        <path d="M58 52 C66 26 100 10 132 16 C150 19 166 30 172 44 L160 50 C150 38 136 36 140 52 Z" fill="#6C85D9" ${t}/>
+        <path d="M54 54 C78 38 122 38 146 54 L143 64 C120 50 80 50 57 64 Z" fill="${BLANCO}" ${t}/>
+        <circle cx="168" cy="50" r="9" fill="${BLANCO}" ${t}/>`;
+
+      const pompa = `<circle cx="119" cy="100" r="11" fill="#CBEFFF" fill-opacity="0.8" stroke="#4A9CC6" stroke-width="2"/>
+        <circle cx="115" cy="96" r="2.8" fill="#fff"/>`;
+
+      const gorroFiesta = `
+        <path d="M104 42 L132 -4 L158 50 Z" fill="#7BC8F6" ${t}/>
+        <path d="M117 22 L143 16 M110 34 L151 29" stroke="#E84A6A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="132" cy="-4" r="7" fill="#FFD54A" ${t}/>`;
+
+      const medalla = `
+        <path d="M86 132 L95 160 L105 160 L114 132 L106 132 L100 150 L94 132 Z" fill="#4F8FD6" ${t}/>
+        <circle cx="100" cy="163" r="12" fill="${DORADO}" ${t}/>
+        <path d="M100 155 L102.4 160.2 L108 160.8 L103.8 164.6 L105 170.2 L100 167.4 L95 170.2 L96.2 164.6 L92 160.8 L97.6 160.2 Z" fill="#FFF1B8"/>`;
+
+      const portatil = `
+        <rect x="56" y="140" width="88" height="46" rx="7" fill="#AEB8C2" ${t}/>
+        <circle cx="100" cy="162" r="5" fill="#D5DCE3"/>
+        <rect x="46" y="183" width="108" height="8" rx="4" fill="#8D98A3" ${t}/>`;
+
+      const platoAgua = `
+        <path d="M54 164 L146 164 L138 191 L62 191 Z" fill="#4F8FD6" ${t}/>
+        <ellipse cx="100" cy="164" rx="46" ry="7.5" fill="${AGUA}" ${t}/>
+        <path d="M100 141 C100 141 94 150 94 153 A6 6 0 0 0 106 153 C106 150 100 141 100 141 Z" fill="${AGUA}" stroke="#2F6F8F" stroke-width="2"/>`;
+
+      const hueso = `<g fill="#F7EBD3" ${t}>
+          <circle cx="68" cy="116" r="7"/><circle cx="68" cy="129" r="7"/>
+          <circle cx="132" cy="116" r="7"/><circle cx="132" cy="129" r="7"/>
+          <rect x="66" y="117" width="68" height="11" rx="5.5"/>
+        </g>
+        <path d="M67 118 V127 M133 118 V127" stroke="#F7EBD3" stroke-width="6"/>`;
+
+      const pelota = `
+        <circle cx="100" cy="170" r="18" fill="#C9E04A" ${t}/>
+        <path d="M84 162 Q96 170 86 182 M116 158 Q104 170 116 182" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`;
+
+      const venita = `<g fill="none" stroke="${ROJO}" stroke-width="3.5" stroke-linecap="round">
+          <path d="M118 46 Q125 46 125 39"/><path d="M138 46 Q131 46 131 39"/>
+          <path d="M118 54 Q125 54 125 61"/><path d="M138 54 Q131 54 131 61"/>
+        </g>`;
+
+      const lagrimas = `
+        <path d="M64 92 C62 106 60 122 62 138 L72 138 C72 122 72 106 70 92 Z" fill="${AGUA}" stroke="#2F6F8F" stroke-width="2"/>
+        <path d="M130 92 C128 106 128 122 128 138 L138 138 C140 122 138 106 136 92 Z" fill="${AGUA}" stroke="#2F6F8F" stroke-width="2"/>`;
+
+
+
+      // ── Un Toby completo, siempre con el mismo diseño ─────────────────────────
+      function toby(o) {
+        const giro = o.inclina || 0;
+        const [oi, od] = o.orejas || [0, 0];
+        return [
+          o.cola === false ? "" : cola(o.cola || 0),
+          cuerpo(),
+          o.patas === "pidiendo" ? patasPidiendo : pataIzq + (o.patas === "saludo" ? "" : pataDer),
+          o.delante || "",
+          `<g transform="rotate(${giro} 100 132)">`,
+          cabezaBase(),
+          o.bajoOrejas || "",
+          orejas(oi, od),
+          o.sobreOrejas || "",
+          rubor(o.ruborGrande),
+          o.cara || "",
+          nariz(),
+          boca(o.boca || "lengua"),
+          o.encima || "",
+          `</g>`,
+          o.patas === "saludo" ? pataSaludo : "",
+          o.alFrente || "",
+        ].join("");
+      }
+
+      // Los 15 stickers, en el orden de la hoja (izquierda a derecha, arriba abajo).
+      const STICKERS = [
+        // 1. Saluda con la patita.
+        { cola: 10, patas: "saludo", cara: ojos("normal"), boca: "lengua" },
+        // 2. Feliz: ojitos ^ ^, ríe y menea la cola, con destellos.
+        { cola: -16, cara: ojos("feliz"), boca: "risa", encima: destello(34, 34) + destello(168, 34, 8) },
+        // 3. Curioso: ladea la cabeza con una oreja levantada.
+        { inclina: -14, orejas: [0, -28], cara: ojos("normal"), boca: "punta" },
+        // 4. Concentrado: banda roja, cejas decididas, la lengüita de lado, en su portátil.
+        { cola: 0, bajoOrejas: banda, sobreOrejas: nudo, cara: ojos("normal") + cejas("decidido"), boca: "lado", alFrente: portatil },
+        // 5. Asustado (cuando lo arrastras): ojos redondos, boca en O, orejas al aire, gota de sudor.
+        { orejas: [32, -32], cara: ojos("sorpresa"), boca: "O", encima: gota(152, 24) },
+        // 6. Dormido: gorro de dormir y pompa en la nariz.
+        { cola: 6, orejas: [-6, 6], sobreOrejas: gorroDormir, cara: ojos("cerrado"), boca: "punta", encima: pompa },
+        // 7. Tomando agua de su plato.
+        { cara: ojos("feliz"), boca: "lengua", alFrente: platoAgua },
+        // 8. Con su hueso en la boca.
+        { cola: -10, cara: ojos("feliz"), boca: "w", encima: hueso },
+        // 9. Enamorado: ojos de corazón.
+        { cola: -12, cara: ojos("corazon"), boca: "lengua", ruborGrande: true, encima: corazon(166, 34) + corazon(34, 40, 0.75) },
+        // 10. Ojitos de cachorro: pidiendo con las patitas juntas.
+        { orejas: [-10, 10], patas: "pidiendo", cara: ojos("brillo") + cejas("triste"), boca: "punta", ruborGrande: true },
+        // 11. Enojado de mentiritas: pucheros y venita.
+        { cola: 0, cara: ojos("normal") + cejas("enojado"), boca: "puchero", ruborGrande: true, encima: venita },
+        // 12. Llorando a mares (anime).
+        { orejas: [-12, 12], cola: 4, cara: ojos("apretado") + lagrimas, boca: "llanto" },
+        // 13. Guiño con la lengua afuera.
+        { cola: -12, cara: ojos("normal", "feliz"), boca: "lengua", encima: destello(170, 36, 9) },
+        // 14. ¡Lo logró!: gorro de fiesta y medalla (pomodoro terminado).
+        { cola: -16, sobreOrejas: gorroFiesta, cara: ojos("feliz"), boca: "risa", alFrente: medalla },
+        // 15. Jugando con su pelota.
+        { cola: -14, orejas: [8, -8], cara: ojos("normal") + cejas("decidido"), boca: "lengua", alFrente: pelota },
+      ];
+
+      // Contorno oscuro grueso alrededor de TODO el personaje (y lo que lo toca).
+      function svgSticker(contenido, id) {
+        return `<svg viewBox="-14 -14 228 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toby, sticker ${id}">
+          <defs>
+            <filter id="contorno-${id}" x="-15%" y="-15%" width="130%" height="130%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="gordo"/>
+              <feFlood flood-color="${CONTORNO}"/>
+              <feComposite in2="gordo" operator="in" result="borde"/>
+              <feMerge><feMergeNode in="borde"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#contorno-${id})">${contenido}</g>
+        </svg>`;
+      }
+
+      const parametros = new URLSearchParams(location.search);
+      const hoja = document.getElementById("hoja");
+      const solo = Number(parametros.get("solo"));
+      const animado = parametros.get("animado");
+
+      if (animado !== null) {
+        // Fotograma de Toby meneando la cola (para el sticker animado).
+        const n = Number(animado) || 0;
+        const fase = Math.sin((n / 8) * Math.PI * 2);
+        document.body.classList.add("solo");
+        hoja.innerHTML = svgSticker(
+          toby({ cola: -16 * fase, orejas: [4 * fase, -4 * fase], cara: n === 13 ? ojos("cerrado") : ojos("normal"), boca: "lengua" }),
+          "animado"
+        );
+      } else if (solo >= 1 && solo <= STICKERS.length) {
+        document.body.classList.add("solo");
+        hoja.innerHTML = svgSticker(toby(STICKERS[solo - 1]), solo);
+      } else {
+        hoja.innerHTML = STICKERS.map((s, i) => svgSticker(toby(s), i + 1)).join("");
+      }
+    })();
+  </script>
+</body>
+</html>
