@@ -435,3 +435,61 @@ select:disabled { background:var(--fondo); color:var(--gris); cursor:not-allowed
 .buscador-admin { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
 .buscador-admin input { flex:1; min-width:220px; }
 .etiqueta { font-size:.72rem; background:var(--acento); color:#0A2540; padding:1px 6px; border-radius:6px; }
+
+/* Ingreso y registro: panel de marca + formulario */
+.acceso { max-width:1000px; margin:32px auto; padding:0 16px; display:grid; grid-template-columns:5fr 7fr;
+  background:var(--blanco); border:1px solid var(--borde); border-radius:16px; overflow:hidden;
+  box-shadow:0 10px 30px rgba(10,37,64,.08); }
+.acceso-marca { background:var(--marca-900); color:#fff; padding:40px 32px; display:flex; flex-direction:column; gap:18px; margin-left:-16px; }
+.acceso-marca h2 { color:#fff; margin:0; font-size:1.6rem; line-height:1.25; }
+.acceso-marca ul { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:16px; }
+.acceso-marca li { display:flex; gap:12px; align-items:flex-start; line-height:1.4; color:#DCE7EF; }
+.acceso-marca .ic { width:22px; height:22px; flex:none; color:var(--acento); }
+.acceso-form { padding:36px 36px 28px; margin-right:-16px; }
+.acceso-form h1 { margin:0 0 4px; }
+.acceso-form > .ayuda { margin:0 0 18px; }
+.acceso-form .formulario { border:none; box-shadow:none; padding:0; background:transparent; }
+.acceso-pie { margin:18px 0 0; text-align:center; }
+@media (max-width:760px) {
+  .acceso { grid-template-columns:1fr; margin:16px; padding:0; }
+  .acceso-marca { margin:0; padding:24px 20px; }
+  .acceso-marca ul { display:none; }
+  .acceso-form { margin:0; padding:24px 20px; }
+}
+
+/* Menú de la cuenta (arriba a la derecha) */
+.avatar { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%;
+  background:var(--marca); color:#fff; font-weight:700; font-size:.95rem; flex:none; }
+.avatar.grande { width:64px; height:64px; font-size:1.6rem; }
+.menu-cuenta { position:relative; }
+.menu-cuenta summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; font-weight:600;
+  padding:4px 10px 4px 4px; border:1px solid var(--borde); border-radius:999px; background:var(--blanco); }
+.menu-cuenta summary::-webkit-details-marker { display:none; }
+.menu-cuenta summary::after { content:""; width:8px; height:8px; border-right:2px solid var(--gris); border-bottom:2px solid var(--gris);
+  transform:rotate(45deg); margin:-4px 2px 0 2px; }
+.menu-cuenta[open] summary { border-color:var(--marca); }
+.menu-cuenta-lista { position:absolute; right:0; top:calc(100% + 8px); min-width:240px; background:var(--blanco);
+  border:1px solid var(--borde); border-radius:12px; box-shadow:0 12px 30px rgba(10,37,64,.15); padding:8px; z-index:1000;
+  display:grid; gap:2px; }
+.menu-cuenta-lista a, .menu-cuenta-lista button.enlace { display:flex; align-items:center; gap:10px; padding:9px 10px;
+  border-radius:8px; text-decoration:none; color:var(--tinta); font-weight:500; width:100%; text-align:left; }
+.menu-cuenta-lista a:hover, .menu-cuenta-lista button.enlace:hover { background:var(--marca-100); text-decoration:none; }
+.menu-cuenta-lista form { border-top:1px solid var(--borde); margin-top:4px; padding-top:4px; }
+.menu-cuenta-correo { margin:4px 10px 8px; font-size:.85rem; color:var(--gris); overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:600px) { .menu-cuenta-nombre { display:none; } }
+
+/* Página Mi cuenta */
+.cuenta-cabecera { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
+.cuenta-cabecera h1 { margin:0; }
+.cuenta-cabecera .ayuda { margin:4px 0 0; }
+.accesos { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin:16px 0; }
+.accesos a { display:flex; align-items:center; gap:10px; padding:14px; border:1px solid var(--borde); border-radius:12px;
+  background:var(--blanco); text-decoration:none; font-weight:600; color:var(--marca-900); }
+.accesos a:hover { border-color:var(--marca); }
+.accesos .ic { color:var(--marca); width:22px; height:22px; }
+.mi-cuenta .caja { background:var(--blanco); border:1px solid var(--borde); border-radius:12px; padding:20px; margin:16px 0; }
+.mi-cuenta .caja h2 { margin-top:0; }
+.mi-cuenta .caja .formulario { border:none; box-shadow:none; padding:0; background:transparent; }
+.datos-cuenta { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:16px 0 0; color:var(--gris); font-size:.92rem; }
+.datos-cuenta dt { font-weight:600; }
+.datos-cuenta dd { margin:0; }

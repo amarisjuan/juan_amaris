@@ -3,8 +3,11 @@
 <head th:replace="~{fragmentos/base :: head('Ingresar')}"></head>
 <body>
 <header th:replace="~{fragmentos/base :: menu}"></header>
-<main class="angosto">
+<main class="acceso">
+    <aside th:replace="~{fragmentos/base :: accesoMarca('Qué bueno verte de nuevo')}"></aside>
+    <section class="acceso-form">
     <h1>Ingresar</h1>
+    <p class="ayuda">Entra para publicar, ver tus inmuebles y contactar compañeros de cuarto.</p>
     <div th:replace="~{fragmentos/base :: mensajes}"></div>
     <p class="alerta error" th:if="${param.error}">Correo o contraseña incorrectos.</p>
     <p class="alerta aviso" th:if="${param.intentos}">Hubo demasiados intentos fallidos. Por seguridad, espera 15 minutos
@@ -22,7 +25,8 @@
         <p class="olvido"><a th:href="@{/recuperar}">¿Olvidaste tu contraseña?</a></p>
         <button class="boton" type="submit">Ingresar</button>
     </form>
-    <p>¿No tienes cuenta? <a th:href="@{/registro}">Créala gratis</a></p>
+    <p class="acceso-pie">¿No tienes cuenta? <a th:href="@{/registro}">Créala gratis</a></p>
+    </section>
 </main>
 </body>
 </html>

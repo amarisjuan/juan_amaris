@@ -75,13 +75,16 @@ alianzas con oficinas de bienestar universitario.
   (formato `postgresql://usuario:clave@host:puerto/base`, la de Railway), `config/BaseDatosRailway` la convierte a JDBC y el
   portal usa esa base (probado con PostgreSQL 16). Las fotos siguen en el volumen `/datos/uploads`.
 - Panel `/admin/usuarios`: lista de cuentas con buscador (nombre, correo, celular), solo ADMIN.
+- **Mi cuenta** (`/mi-cuenta`, `MiCuentaController`): ver y actualizar nombres, apellidos y celular, cambiar contraseña (cierra las otras
+  sesiones). Menú desplegable con el nombre público arriba a la derecha (`CuentaActual` pone `cuentaActual` en las vistas).
+  Ingreso y registro con panel de marca (`accesoMarca`). Eliminar la cuenta: por ahora por correo (pendiente legal).
 - Datos demo: usuario `admin@inmobiliaria.co` / `admin123` (cambiar antes de producción).
 
 ## Comandos
 ```bash
 cd juan_amaris/inmobiliaria
 ./mvnw spring-boot:run   # http://localhost:8080
-./mvnw test              # 58 pruebas con MockMvc
+./mvnw test              # 59 pruebas con MockMvc
 ```
 
 ## Cuidado (errores ya vistos)

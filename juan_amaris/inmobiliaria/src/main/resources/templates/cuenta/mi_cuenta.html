@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmentos/base :: head('Mi cuenta')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="angosto mi-cuenta">
+    <div class="cuenta-cabecera">
+        <span class="avatar grande" th:text="${#strings.substring(cuenta.nombrePublico, 0, 1)}">L</span>
+        <div>
+            <h1 th:text="${cuenta.nombres != null ? cuenta.nombres + ' ' + cuenta.apellidos : cuenta.nombre}">Laura Martínez</h1>
+            <p class="ayuda">Nombre en tus anuncios: <strong th:text="${cuenta.nombrePublico}"></strong> ·
+                <a th:href="@{/anunciantes/{id}(id=${cuenta.id})}">Ver mi perfil público</a></p>
+        </div>
+    </div>
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+
+    <nav class="accesos">
+        <a th:href="@{/mis-inmuebles}"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg><span>Mis inmuebles</span></a>
+        <a th:href="@{/mi-registro}"><svg th:replace="~{fragmentos/base :: ic('candado')}"></svg><span>Registro de anunciante</span></a>
+        <a th:href="@{/companeros}"><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg><span>Compañeros de cuarto</span></a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"><svg th:replace="~{fragmentos/base :: ic('lista')}"></svg><span>Panel del administrador</span></a>
+    </nav>
+
+    <section class="caja">
+        <h2>Mis datos</h2>
+        <form class="formulario" th:action="@{/mi-cuenta/datos}" method="post">
+            <div class="dos">
+                <label>Nombres <input name="nombres" th:value="${cuenta.nombres}" maxlength="60" required></label>
+                <label>Apellidos <input name="apellidos" th:value="${cuenta.apellidos}" maxlength="60" required></label>
+            </div>
+            <label>Celular (WhatsApp) <input name="celular" th:value="${cuenta.celular}" pattern="3[0-9]{9}" required></label>
+            <label>Correo <input th:value="${cuenta.email}" disabled>
+                <span class="ayuda">El correo no se puede cambiar aquí. Si lo necesitas, escríbenos.</span></label>
+            <button class="boton" type="submit">Guardar cambios</button>
+        </form>
+        <dl class="datos-cuenta">
+            <dt>Cuenta creada</dt><dd th:text="${cuenta.fechaRegistro != null ? #temporals.format(cuenta.fechaRegistro, 'dd/MM/yyyy') : '-'}"></dd>
+            <dt>Ingreso</dt><dd th:text="${cuenta.googleId != null ? 'Con Google y con correo' : 'Con correo y contraseña'}"></dd>
+            <dt>Política de datos</dt><dd th:text="${cuenta.fechaAutorizacion != null ? 'Aceptada el ' + #temporals.format(cuenta.fechaAutorizacion, 'dd/MM/yyyy') + ' (versión ' + cuenta.versionPolitica + ')' : 'Pendiente'}"></dd>
+        </dl>
+    </section>
+
+    <section class="caja" id="clave">
+        <h2>Contraseña</h2>
+        <p class="alerta ok" th:if="${okClave}" th:text="${okClave}"></p>
+        <p class="alerta error" th:if="${errorClave}" th:text="${errorClave}"></p>
+        <p class="ayuda" th:if="${cuenta.googleId != null}">Si creaste la cuenta con Google y nunca pusiste contraseña,
+            <a th:href="@{/recuperar}">crea una aquí</a>.</p>
+        <form class="formulario" th:action="@{/mi-cuenta/clave}" method="post">
+            <label>Contraseña actual <input type="password" name="actual" required autocomplete="current-password"></label>
+            <label>Contraseña nueva (8 a 64 caracteres) <input type="password" name="nueva" minlength="8" maxlength="64" required autocomplete="new-password"></label>
+            <button class="boton secundario" type="submit">Cambiar contraseña</button>
+        </form>
+    </section>
+
+    <section class="caja">
+        <h2>Tus datos personales</h2>
+        <p>Puedes consultar, actualizar o pedir que eliminemos tus datos y tu cuenta escribiendo a
+            <a href="mailto:nidalinmuebles@gmail.com">nidalinmuebles@gmail.com</a>.
+            Lee la <a th:href="@{/politica-de-datos}">Política de tratamiento de datos</a>.</p>
+    </section>
+
+    <form th:action="@{/logout}" method="post"><button class="boton secundario" type="submit">Cerrar sesión</button></form>
+</main>
+</body>
+</html>

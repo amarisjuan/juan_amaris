@@ -3,8 +3,11 @@
 <head th:replace="~{fragmentos/base :: head('Crear cuenta')}"></head>
 <body>
 <header th:replace="~{fragmentos/base :: menu}"></header>
-<main class="angosto">
-    <h1>Crea tu cuenta y publica gratis</h1>
+<main class="acceso">
+    <aside th:replace="~{fragmentos/base :: accesoMarca('Únete a Nidal Inmuebles')}"></aside>
+    <section class="acceso-form">
+    <h1>Crea tu cuenta</h1>
+    <p class="ayuda">Es gratis y toma menos de un minuto.</p>
     <th:block th:replace="~{fragmentos/base :: google('Registrarme con Google')}"></th:block>
     <form class="formulario" th:action="@{/registro}" method="post" th:object="${usuario}">
         <p class="alerta error" th:if="${#fields.hasGlobalErrors()}" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
@@ -24,7 +27,8 @@
         <th:block th:replace="~{fragmentos/base :: casillaDatos(${textoAutorizacion})}"></th:block>
         <button class="boton" type="submit">Crear cuenta</button>
     </form>
-    <p>¿Ya tienes cuenta? <a th:href="@{/login}">Ingresa</a></p>
+    <p class="acceso-pie">¿Ya tienes cuenta? <a th:href="@{/login}">Ingresa</a></p>
+    </section>
 </main>
 </body>
 </html>

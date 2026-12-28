@@ -885,4 +885,30 @@ class InmobiliariaApplicationTests {
                 .andExpect(content().string(not(containsString("laura@ejemplo.co"))));
         mvc.perform(get("/admin/usuarios").with(como("lista.usuarios@test.co"))).andExpect(status().isForbidden());
     }
+
+    @Test
+    void miCuentaMuestraYActualizaLosDatosYCambiaLaClave() throws Exception {
+        crearUsuario("micuenta@test.co");
+        mvc.perform(get("/mi-cuenta")).andExpect(status().is3xxRedirection());
+        mvc.perform(get("/mi-cuenta").with(como("micuenta@test.co"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("micuenta@test.co")))
+                .andExpect(content().string(containsString("Prueba U.")));
+        mvc.perform(post("/mi-cuenta/datos").with(csrf()).with(como("micuenta@test.co"))
+                        .param("nombres", "Ana").param("apellidos", "Gómez").param("celular", "3209998877"))
+                .andExpect(status().is3xxRedirection());
+        var u = usuariosRepo.findByEmailIgnoreCase("micuenta@test.co").orElseThrow();
+        org.junit.jupiter.api.Assertions.assertEquals("3209998877", u.getCelular());
+        org.junit.jupiter.api.Assertions.assertEquals("Ana G.", u.getNombrePublico());
+        mvc.perform(post("/mi-cuenta/datos").with(csrf()).with(como("micuenta@test.co"))
+                        .param("nombres", "Ana").param("apellidos", "Gómez").param("celular", "12345"))
+                .andExpect(flash().attributeExists("error"));
+        mvc.perform(post("/mi-cuenta/clave").with(csrf()).with(como("micuenta@test.co"))
+                        .param("actual", "equivocada").param("nueva", "Nueva-Clave-2027"))
+                .andExpect(flash().attributeExists("errorClave"));
+        mvc.perform(post("/mi-cuenta/clave").with(csrf()).with(como("micuenta@test.co"))
+                        .param("actual", "clave12345").param("nueva", "Nueva-Clave-2027"))
+                .andExpect(flash().attributeExists("okClave"));
+        u = usuariosRepo.findByEmailIgnoreCase("micuenta@test.co").orElseThrow();
+        org.junit.jupiter.api.Assertions.assertTrue(encoder.matches("Nueva-Clave-2027", u.getPassword()));
+    }
 }

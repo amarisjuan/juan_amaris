@@ -20,13 +20,22 @@
         <a th:href="@{/estudiantes}"><svg th:replace="~{fragmentos/base :: ic('gorro')}"></svg> Estudiantes</a>
         <a th:href="@{/companeros}"><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg> Compañeros</a>
         <a class="boton acento" th:href="@{/publicar}">Publicar inmueble</a>
-        <th:block sec:authorize="isAuthenticated()">
-            <a th:href="@{/mis-inmuebles}">Mis inmuebles</a>
-            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"><svg th:replace="~{fragmentos/base :: ic('lista')}"></svg> Panel</a>
-            <form th:action="@{/logout}" method="post" class="en-linea">
-                <button class="enlace" type="submit">Salir</button>
-            </form>
-        </th:block>
+        <details class="menu-cuenta" sec:authorize="isAuthenticated()">
+            <summary aria-label="Mi cuenta">
+                <span class="avatar" th:text="${cuentaActual != null ? #strings.substring(cuentaActual.nombrePublico, 0, 1) : 'M'}">M</span>
+                <span class="menu-cuenta-nombre" th:text="${cuentaActual != null ? cuentaActual.nombrePublico : 'Mi cuenta'}">Mi cuenta</span>
+            </summary>
+            <div class="menu-cuenta-lista">
+                <p class="menu-cuenta-correo" th:if="${cuentaActual != null}" th:text="${cuentaActual.email}"></p>
+                <a th:href="@{/mi-cuenta}"><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg> Mi cuenta</a>
+                <a th:href="@{/mis-inmuebles}"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg> Mis inmuebles</a>
+                <a th:href="@{/mi-registro}"><svg th:replace="~{fragmentos/base :: ic('candado')}"></svg> Registro de anunciante</a>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"><svg th:replace="~{fragmentos/base :: ic('lista')}"></svg> Panel</a>
+                <form th:action="@{/logout}" method="post">
+                    <button class="enlace" type="submit"><svg th:replace="~{fragmentos/base :: ic('atras')}"></svg> Cerrar sesión</button>
+                </form>
+            </div>
+        </details>
         <th:block sec:authorize="!isAuthenticated()">
             <a th:href="@{/login}">Ingresar</a>
             <a th:href="@{/registro}">Crear cuenta</a>
@@ -82,6 +91,16 @@
     <a th:href="@{/admin/anunciantes}" th:classappend="${activo == 'anunciantes'} ? 'activo'" th:attr="aria-current=${activo == 'anunciantes'} ? 'page'">
         <svg th:replace="~{fragmentos/base :: ic('personas')}"></svg><span>Registro de anunciantes</span></a>
 </nav>
+
+<aside th:fragment="accesoMarca(titulo)" class="acceso-marca">
+    <img th:src="@{/img/logo.svg}" alt="" width="56" height="56">
+    <h2 th:text="${titulo}">Bienvenido</h2>
+    <ul>
+        <li><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg><span>Publica tu inmueble gratis, con hasta 10 fotos.</span></li>
+        <li><svg th:replace="~{fragmentos/base :: ic('gorro')}"></svg><span>Vivienda para estudiantes cerca de su universidad.</span></li>
+        <li><svg th:replace="~{fragmentos/base :: ic('candado')}"></svg><span>Tu dirección exacta y tus documentos no se publican.</span></li>
+    </ul>
+</aside>
 
 <a th:fragment="volver(url, texto)" th:href="@{${url}}" class="volver" data-volver>
     <svg th:replace="~{fragmentos/base :: ic('atras')}"></svg><span th:text="${texto}"></span></a>
