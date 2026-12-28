@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 
 /**
  * En producción no hay cuenta "admin123": el primer administrador se crea con las variables APP_ADMIN_EMAIL y
- * APP_ADMIN_CLAVE (mínimo 12 caracteres), solo si todavía no existe ninguna cuenta con ese correo.
+ * APP_ADMIN_CLAVE (mismas reglas que cualquier contraseña del portal: 8 a 64, no común), solo si todavía no existe ninguna cuenta con ese correo.
  * Después de crearlo conviene borrar APP_ADMIN_CLAVE de Railway.
  */
 @Component
@@ -43,7 +43,7 @@ public class AdministradorInicial implements CommandLineRunner {
         if (email.isBlank()) return;
         String correo = email.trim().toLowerCase();
         if (usuarios.findByEmailIgnoreCase(correo).isPresent()) return;
-        String problema = clave.length() < 12 ? "debe tener mínimo 12 caracteres" : validador.revisar(clave, correo);
+        String problema = validador.revisar(clave, correo);
         if (problema != null) {
             log.error("No se creó el administrador inicial: la clave de APP_ADMIN_CLAVE no sirve ({}).", problema);
             return;
