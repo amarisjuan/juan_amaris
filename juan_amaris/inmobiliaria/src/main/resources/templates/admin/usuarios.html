@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Usuarios')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="panel">
+    <nav th:replace="~{fragmentos/base :: adminNav('usuarios')}"></nav>
+    <h1>Usuarios</h1>
+    <p class="alerta aviso"><svg th:replace="~{fragmentos/base :: ic('candado')}"></svg>
+        <span>Datos personales (Ley 1581 de 2012). Úsalos solo para administrar el portal: no los copies ni los
+        compartas.</span></p>
+    <form class="buscador-admin" method="get" th:action="@{/admin/usuarios}">
+        <input name="q" th:value="${q}" placeholder="Buscar por nombre, correo o celular" aria-label="Buscar usuario">
+        <button class="boton" type="submit">Buscar</button>
+        <a th:if="${!#strings.isEmpty(q)}" th:href="@{/admin/usuarios}">Ver todos</a>
+    </form>
+    <p class="conteo">
+        <span th:text="${lista.size()}"></span> <span th:text="${lista.size() == 1} ? 'usuario' : 'usuarios'"></span>
+        <span th:if="${!#strings.isEmpty(q)}" th:text="'de ' + ${total}"></span>
+    </p>
+    <table class="tabla" th:unless="${lista.empty}">
+        <thead><tr><th>Usuario</th><th>Celular</th><th>Registro</th><th>Ingreso</th><th>Inmuebles</th><th>Política</th><th>Estado</th></tr></thead>
+        <tbody>
+        <tr th:each="u : ${lista}">
+            <td><span th:text="${u.nombre}"></span> <b class="etiqueta" th:if="${u.rol == 'ADMIN'}">Admin</b>
+                <br><small th:text="${u.email}"></small></td>
+            <td th:text="${u.celular}"></td>
+            <td th:text="${u.fechaRegistro != null} ? ${#temporals.format(u.fechaRegistro, 'yyyy-MM-dd')} : '-'"></td>
+            <td th:text="${u.googleId != null} ? 'Google y correo' : 'Correo'"></td>
+            <td th:text="${inmueblesPorUsuario.getOrDefault(u.id, 0L)}"></td>
+            <td th:text="${u.fechaAutorizacion != null} ? ${'Aceptó ' + #temporals.format(u.fechaAutorizacion, 'yyyy-MM-dd')} : 'Pendiente'"></td>
+            <td th:text="${u.bloqueado} ? 'Bloqueado' : 'Activo'"></td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${lista.empty}">No hay usuarios con esa búsqueda.</p>
+</main>
+</body>
+</html>

@@ -430,3 +430,8 @@ select:disabled { background:var(--fondo); color:var(--gris); cursor:not-allowed
 .casilla-mas p { margin:6px 0 0; }
 .aviso-google { font-size:.85rem; margin:6px 0 0; }
 .politica h2 { margin-top:28px; }
+
+/* Lista de usuarios del administrador */
+.buscador-admin { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+.buscador-admin input { flex:1; min-width:220px; }
+.etiqueta { font-size:.72rem; background:var(--acento); color:#0A2540; padding:1px 6px; border-radius:6px; }

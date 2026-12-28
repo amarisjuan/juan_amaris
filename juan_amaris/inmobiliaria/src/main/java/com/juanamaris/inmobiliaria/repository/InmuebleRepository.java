@@ -15,6 +15,10 @@ public interface InmuebleRepository extends JpaRepository<Inmueble, Long>, JpaSp
 
     long countByActivoTrue();
 
+    /** Cuántos inmuebles tiene cada propietario: [usuarioId, total]. Para la lista de usuarios del administrador. */
+    @org.springframework.data.jpa.repository.Query("select i.propietario.id, count(i) from Inmueble i group by i.propietario.id")
+    List<Object[]> contarPorPropietario();
+
     /** Inmuebles visibles de un anunciante (perfil público). */
     List<Inmueble> findByPropietarioAndActivoTrueAndEnRevisionFalseOrderByFechaPublicacionDesc(Usuario propietario);
 

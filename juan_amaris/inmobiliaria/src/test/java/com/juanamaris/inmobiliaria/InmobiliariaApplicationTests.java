@@ -873,4 +873,16 @@ class InmobiliariaApplicationTests {
                 usuariosRepo.findByEmailIgnoreCase("vieja.cuenta@test.co").orElseThrow().getCanalAutorizacion());
         mvc.perform(get("/mis-inmuebles").with(como("vieja.cuenta@test.co"))).andExpect(status().isOk());
     }
+
+    @Test
+    void elAdministradorVeLaListaDeUsuariosYPuedeBuscar() throws Exception {
+        crearUsuario("lista.usuarios@test.co");
+        var admin = org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("admin@inmobiliaria.co").roles("ADMIN");
+        mvc.perform(get("/admin/usuarios").with(admin)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("lista.usuarios@test.co")));
+        mvc.perform(get("/admin/usuarios").param("q", "LISTA.usuarios").with(admin)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("lista.usuarios@test.co")))
+                .andExpect(content().string(not(containsString("laura@ejemplo.co"))));
+        mvc.perform(get("/admin/usuarios").with(como("lista.usuarios@test.co"))).andExpect(status().isForbidden());
+    }
 }

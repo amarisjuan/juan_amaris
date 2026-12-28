@@ -19,6 +19,8 @@ public class AdminController {
     private final com.juanamaris.inmobiliaria.service.ReporteService reportes;
     private final com.juanamaris.inmobiliaria.service.BloqueoService bloqueos;
     private final com.juanamaris.inmobiliaria.repository.UsuarioRepository usuarios;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.juanamaris.inmobiliaria.repository.InmuebleRepository inmueblesRepo;
 
     public AdminController(PanelService panel, RegistroAnuncianteService registros,
                            com.juanamaris.inmobiliaria.service.ReporteService reportes,
@@ -53,6 +55,28 @@ public class AdminController {
     private static java.util.List<java.util.Map<String, Object>> paraGrafica(java.util.List<PanelService.Dia> serie) {
         return serie.stream().map(d -> java.util.Map.<String, Object>of(
                 "etiqueta", d.fecha().format(CORTA).replace(".", ""), "valor", d.valor())).toList();
+    }
+
+    // ---------- Usuarios ----------
+
+    @GetMapping("/usuarios")
+    public String usuarios(@RequestParam(defaultValue = "") String q, Model model) {
+        String b = q.trim().toLowerCase(java.util.Locale.ROOT);
+        var conteo = new java.util.HashMap<Long, Long>();
+        for (Object[] f : inmueblesRepo.contarPorPropietario()) conteo.put((Long) f[0], (Long) f[1]);
+        var lista = usuarios.findAll(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "id"))
+                .stream()
+                .filter(u -> b.isEmpty() || contiene(u.getNombre(), b) || contiene(u.getEmail(), b) || contiene(u.getCelular(), b))
+                .toList();
+        model.addAttribute("lista", lista);
+        model.addAttribute("total", usuarios.count());
+        model.addAttribute("inmueblesPorUsuario", conteo);
+        model.addAttribute("q", q);
+        return "admin/usuarios";
+    }
+
+    private static boolean contiene(String campo, String b) {
+        return campo != null && campo.toLowerCase(java.util.Locale.ROOT).contains(b);
     }
 
     // ---------- Reportes ----------

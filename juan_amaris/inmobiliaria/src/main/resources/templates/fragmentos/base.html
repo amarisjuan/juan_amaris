@@ -72,6 +72,8 @@
 <nav th:fragment="adminNav(activo)" class="admin-nav" aria-label="Secciones del administrador">
     <a th:href="@{/admin}" th:classappend="${activo == 'panel'} ? 'activo'" th:attr="aria-current=${activo == 'panel'} ? 'page'">
         <svg th:replace="~{fragmentos/base :: ic('lista')}"></svg><span>Resumen</span></a>
+    <a th:href="@{/admin/usuarios}" th:classappend="${activo == 'usuarios'} ? 'activo'" th:attr="aria-current=${activo == 'usuarios'} ? 'page'">
+        <svg th:replace="~{fragmentos/base :: ic('personas')}"></svg><span>Usuarios</span></a>
     <a th:href="@{/admin/reportes}" th:classappend="${activo == 'reportes'} ? 'activo'" th:attr="aria-current=${activo == 'reportes'} ? 'page'">
         <svg th:replace="~{fragmentos/base :: ic('bandera')}"></svg><span>Reportes</span>
         <b class="admin-nav-cuenta" th:if="${reportesPendientes != null and reportesPendientes > 0}" th:text="${reportesPendientes}"></b></a>
