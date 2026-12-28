@@ -24,6 +24,8 @@ public class MiCuentaController {
     private final PasswordEncoder encoder;
     private final ValidadorContrasena validador;
     private final com.juanamaris.inmobiliaria.service.EliminacionCuentaService eliminacion;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.juanamaris.inmobiliaria.service.IntentosIngreso intentos;
 
     public MiCuentaController(UsuarioRepository usuarios, PasswordEncoder encoder, ValidadorContrasena validador,
                               com.juanamaris.inmobiliaria.service.EliminacionCuentaService eliminacion) {
@@ -67,7 +69,12 @@ public class MiCuentaController {
     public String clave(Principal p, @RequestParam String actual, @RequestParam String nueva,
                         HttpServletRequest req, RedirectAttributes ra) {
         Usuario u = cuenta(p);
+        if (intentos.bloqueado(u.getEmail(), req.getRemoteAddr())) {
+            ra.addFlashAttribute("errorClave", "Hubo demasiados intentos fallidos. Espera 15 minutos y vuelve a intentar.");
+            return "redirect:/mi-cuenta#clave";
+        }
         if (!encoder.matches(actual, u.getPassword())) {
+            intentos.fallo(u.getEmail(), req.getRemoteAddr());
             ra.addFlashAttribute("errorClave", "La contraseña actual no es correcta.");
             return "redirect:/mi-cuenta#clave";
         }

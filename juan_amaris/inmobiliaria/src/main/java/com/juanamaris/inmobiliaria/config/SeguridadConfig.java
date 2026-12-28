@@ -33,6 +33,14 @@ public class SeguridadConfig {
                 cadena.doFilter(req, res);
             }
         }, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class);
+        // Cabeceras (informe JDoor 001). La CSP va primero en modo "solo reporte" para ver qué rompería.
+        http.headers(h -> h
+                .referrerPolicy(r -> r.policy(org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                .permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(self), payment=()"))
+                .contentSecurityPolicy(c -> c.policyDirectives("default-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; "
+                        + "script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; "
+                        + "frame-ancestors 'none'; form-action 'self' https://accounts.google.com; base-uri 'self'; object-src 'none'")
+                        .reportOnly()));
         http.authorizeHttpRequests(auth -> auth
                         // Cualquiera puede buscar y ver inmuebles
                         .requestMatchers(HttpMethod.GET, "/", "/estudiantes", "/companeros", "/inmuebles/{id:\\d+}", "/fotos/**",

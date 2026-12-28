@@ -21,6 +21,8 @@ public class InmuebleService {
     public static final int POR_PAGINA = 12;
 
     private final InmuebleRepository repo;
+    /** Tope por cuenta (informe JDoor 001: evitar que una cuenta llene el disco). */
+    public static final int MAXIMO_POR_CUENTA = 20;
     private final AlmacenFotosService fotos;
     @org.springframework.beans.factory.annotation.Autowired
     private com.juanamaris.inmobiliaria.repository.FavoritoRepository favoritos;
@@ -118,6 +120,10 @@ public class InmuebleService {
 
     @Transactional
     public Inmueble publicar(Inmueble datos, List<MultipartFile> nuevasFotos, Usuario u) {
+        if (!"ADMIN".equals(u.getRol()) && repo.findByPropietarioOrderByFechaPublicacionDesc(u).size() >= MAXIMO_POR_CUENTA) {
+            throw new IllegalArgumentException("Puedes tener hasta " + MAXIMO_POR_CUENTA
+                    + " inmuebles publicados. Elimina alguno o escríbenos si eres inmobiliaria.");
+        }
         datos.setId(null);
         datos.setPropietario(u);
         if (datos.getUniversidadCercana() == null) datos.setMinutosAPie(null);
