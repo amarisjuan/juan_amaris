@@ -71,14 +71,17 @@ alianzas con oficinas de bienestar universitario.
   los barrios se sugieren de `barrios` (se aprenden de las publicaciones). La universidad de un inmueble debe estar
   en la misma ciudad (`PublicacionController.validarUbicacion`).
 - **Pendiente:** barrios oficiales por ciudad (la fuente OpenStreetMap/Overpass no está permitida en el entorno actual).
-- Base H2 en archivo por defecto (`./data`); perfil `mysql` opcional.
+- Base H2 en archivo por defecto (`./data`); perfil `mysql` opcional. **PostgreSQL**: si existe la variable `DATABASE_URL`
+  (formato `postgresql://usuario:clave@host:puerto/base`, la de Railway), `config/BaseDatosRailway` la convierte a JDBC y el
+  portal usa esa base (probado con PostgreSQL 16). Las fotos siguen en el volumen `/datos/uploads`.
+- Panel `/admin/usuarios`: lista de cuentas con buscador (nombre, correo, celular), solo ADMIN.
 - Datos demo: usuario `admin@inmobiliaria.co` / `admin123` (cambiar antes de producción).
 
 ## Comandos
 ```bash
 cd juan_amaris/inmobiliaria
 ./mvnw spring-boot:run   # http://localhost:8080
-./mvnw test              # 55 pruebas con MockMvc
+./mvnw test              # 58 pruebas con MockMvc
 ```
 
 ## Cuidado (errores ya vistos)
