@@ -3,66 +3,97 @@
 <head th:replace="~{fragmentos/base :: head('Mis inmuebles')}"></head>
 <body>
 <header th:replace="~{fragmentos/base :: menu}"></header>
-<main>
-    <h1>Mis inmuebles</h1>
-    <p class="ayuda"><a th:href="@{/mi-registro}">Mis datos de anunciante</a> (privados, exigidos por la ley a los portales)</p>
+<main class="mis">
+    <div class="mis-cabecera">
+        <div>
+            <h1>Mis inmuebles</h1>
+            <p class="ayuda">Publica, edita, pausa o elimina tus anuncios cuando quieras.</p>
+        </div>
+        <a class="boton acento" th:href="@{/publicar}"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg> Publicar inmueble</a>
+    </div>
     <div th:replace="~{fragmentos/base :: mensajes}"></div>
-    <p th:if="${inmuebles.empty}" class="vacio">Aún no has publicado nada.
-        <a th:href="@{/publicar}">Publica tu primer inmueble</a>.</p>
 
-    <table class="tabla" th:unless="${inmuebles.empty}">
-        <thead><tr><th>Inmueble</th><th>Precio</th><th>Estado</th><th></th></tr></thead>
-        <tbody>
-        <tr th:each="i : ${inmuebles}">
-            <td><a th:href="@{/inmuebles/{id}(id=${i.id})}" th:text="${i.titulo}"></a><br>
-                <small th:text="${i.operacion.etiqueta} + ' · ' + ${i.ciudad}"></small></td>
-            <td>$<span th:text="${#numbers.formatInteger(i.precio, 1, 'POINT')}"></span></td>
-            <td>
-                <span th:if="${!i.enRevision}" th:text="${i.activo ? 'Publicado' : 'Pausado'}"></span>
+    <div class="mis-resumen">
+        <div><strong th:text="${#lists.size(inmuebles.?[activo and !enRevision])}">0</strong><span>Publicados</span></div>
+        <div><strong th:text="${#lists.size(inmuebles.?[!activo and !enRevision])}">0</strong><span>Pausados</span></div>
+        <div><strong th:text="${#lists.size(inmuebles.?[enRevision])}">0</strong><span>En revisión</span></div>
+        <a th:href="@{/mi-registro}" class="mis-registro" th:classappend="${tieneRegistro} ? 'listo' : 'pendiente'">
+            <svg th:replace="~{fragmentos/base :: ic('candado')}"></svg>
+            <span><b>Datos de anunciante</b>
+                <small th:text="${tieneRegistro} ? 'Completos. Son privados.' : 'Pendientes: los pide la ley antes de publicar.'"></small></span>
+        </a>
+    </div>
+
+    <section th:if="${inmuebles.empty}" class="mis-vacio">
+        <span class="mis-vacio-icono"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg></span>
+        <h2>Aún no has publicado inmuebles</h2>
+        <p>Sube fotos, el precio y la ubicación aproximada. Es gratis y tu dirección exacta no se publica.</p>
+        <a class="boton" th:href="@{/publicar}">Publicar mi primer inmueble</a>
+    </section>
+
+    <div class="mis-lista" th:unless="${inmuebles.empty}">
+        <article class="mis-item" th:each="i : ${inmuebles}">
+            <a class="mis-foto" th:href="@{/inmuebles/{id}(id=${i.id})}">
+                <img th:if="${i.fotoPrincipal}" th:src="@{/fotos/{f}(f=${i.fotoPrincipal})}" alt="" loading="lazy">
+                <span th:unless="${i.fotoPrincipal}" class="sin-foto"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg></span>
+            </a>
+            <div class="mis-info">
+                <span class="estado" th:classappend="${i.enRevision} ? 'revision' : (${i.activo} ? 'activo' : 'pausado')"
+                      th:text="${i.enRevision} ? 'En revisión' : (${i.activo} ? 'Publicado' : 'Pausado')"></span>
+                <h3><a th:href="@{/inmuebles/{id}(id=${i.id})}" th:text="${i.titulo}"></a></h3>
+                <p class="ayuda" th:text="${i.operacion.etiqueta} + ' · ' + ${i.barrio != null ? i.barrio + ', ' : ''} + ${i.ciudad}"></p>
+                <strong class="precio">$<span th:text="${#numbers.formatInteger(i.precio, 1, 'POINT')}"></span>
+                    <small th:if="${i.operacion.name() == 'ARRIENDO'}">/mes</small></strong>
                 <div th:if="${i.enRevision}" class="revision">
                     <strong>En revisión: no visible al público</strong>
                     <small th:text="${i.motivoRevision}"></small>
                     <small>Puedes responder y aportar pruebas (por ejemplo, certificado de tradición y libertad o autorización
                         del dueño). Una persona revisará tu caso.</small>
                     <form th:action="@{/inmuebles/{id}/respuesta-revision(id=${i.id})}" method="post">
-                        <textarea name="respuesta" rows="3" maxlength="2000" required
-                                  th:text="${i.respuestaAnunciante}"></textarea>
+                        <textarea name="respuesta" rows="3" maxlength="2000" required th:text="${i.respuestaAnunciante}"></textarea>
                         <button class="boton secundario" type="submit">Enviar respuesta</button>
                     </form>
                 </div>
-            </td>
-            <td class="acciones">
-                <a th:href="@{/inmuebles/{id}/editar(id=${i.id})}">Editar</a>
-                <form th:action="@{/inmuebles/{id}/estado(id=${i.id})}" method="post" class="en-linea">
-                    <button class="enlace" th:text="${i.activo ? 'Pausar' : 'Activar'}"></button></form>
-                <form th:action="@{/inmuebles/{id}/eliminar(id=${i.id})}" method="post" class="en-linea"
-                      onsubmit="return confirm('¿Eliminar este inmueble?')">
-                    <button class="enlace peligro">Eliminar</button></form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+            </div>
+            <div class="mis-acciones">
+                <a class="boton secundario" th:href="@{/inmuebles/{id}/editar(id=${i.id})}">Editar</a>
+                <form th:action="@{/inmuebles/{id}/estado(id=${i.id})}" method="post">
+                    <button class="boton secundario" th:text="${i.activo ? 'Pausar' : 'Activar'}"></button></form>
+                <form th:action="@{/inmuebles/{id}/eliminar(id=${i.id})}" method="post"
+                      onsubmit="return confirm('¿Eliminar este inmueble? No se puede deshacer.')">
+                    <button class="boton peligro-suave">Eliminar</button></form>
+            </div>
+        </article>
+    </div>
 
-    <h2>Mis publicaciones de compañero de cuarto</h2>
-    <p th:if="${misCompaneros.empty}" class="ayuda">No tienes publicaciones.
-        <a th:href="@{/companeros/nuevo}">Busca compañero de cuarto</a>.</p>
-    <table class="tabla" th:unless="${misCompaneros.empty}">
-        <thead><tr><th>Publicación</th><th>Estado</th><th></th></tr></thead>
-        <tbody>
-        <tr th:each="c : ${misCompaneros}">
-            <td><span th:text="${c.tipo.etiqueta}"></span><br>
-                <small th:text="${c.universidad.nombreCorto} + ' · ' + ${c.carrera}"></small></td>
-            <td th:text="${c.enRevision ? 'En revisión: no visible al público' : (c.activo ? 'Publicado' : 'Pausado')}"></td>
-            <td class="acciones">
-                <form th:action="@{/companeros/{id}/estado(id=${c.id})}" method="post" class="en-linea">
-                    <button class="enlace" th:text="${c.activo ? 'Pausar' : 'Activar'}"></button></form>
-                <form th:action="@{/companeros/{id}/eliminar(id=${c.id})}" method="post" class="en-linea"
+    <div class="mis-cabecera segunda">
+        <div>
+            <h2>Compañero de cuarto</h2>
+            <p class="ayuda">Tus publicaciones en el tablero de compañeros (máximo 3).</p>
+        </div>
+        <a class="boton secundario" th:href="@{/companeros/nuevo}"><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg> Nueva publicación</a>
+    </div>
+    <section th:if="${misCompaneros.empty}" class="mis-vacio pequeno">
+        <p>No tienes publicaciones. Si buscas con quién compartir vivienda cerca de tu universidad,
+            <a th:href="@{/companeros/nuevo}">crea una aquí</a>.</p>
+    </section>
+    <div class="mis-lista" th:unless="${misCompaneros.empty}">
+        <article class="mis-item sin-foto-item" th:each="c : ${misCompaneros}">
+            <div class="mis-info">
+                <span class="estado" th:classappend="${c.enRevision} ? 'revision' : (${c.activo} ? 'activo' : 'pausado')"
+                      th:text="${c.enRevision} ? 'En revisión' : (${c.activo} ? 'Publicado' : 'Pausado')"></span>
+                <h3 th:text="${c.tipo.etiqueta}"></h3>
+                <p class="ayuda" th:text="${c.universidad.nombreCorto} + ' · ' + ${c.carrera}"></p>
+            </div>
+            <div class="mis-acciones">
+                <form th:action="@{/companeros/{id}/estado(id=${c.id})}" method="post">
+                    <button class="boton secundario" th:text="${c.activo ? 'Pausar' : 'Activar'}"></button></form>
+                <form th:action="@{/companeros/{id}/eliminar(id=${c.id})}" method="post"
                       onsubmit="return confirm('¿Eliminar esta publicación?')">
-                    <button class="enlace peligro">Eliminar</button></form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+                    <button class="boton peligro-suave">Eliminar</button></form>
+            </div>
+        </article>
+    </div>
 </main>
 </body>
 </html>

@@ -83,6 +83,7 @@ public class PublicacionController {
         Usuario u = usuario(yo);
         model.addAttribute("inmuebles", inmuebles.deUsuario(u));
         model.addAttribute("misCompaneros", companeros.deUsuario(u));
+        model.addAttribute("tieneRegistro", registros.tieneRegistro(u));
         return "inmuebles/mis_inmuebles";
     }
 

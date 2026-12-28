@@ -492,3 +492,56 @@ main.acceso { display:grid; grid-template-columns:minmax(320px, 55%) 1fr; min-he
 .datos-cuenta { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:16px 0 0; color:var(--gris); font-size:.92rem; }
 .datos-cuenta dt { font-weight:600; }
 .datos-cuenta dd { margin:0; }
+
+/* Mis inmuebles */
+main.mis { max-width:1040px; padding-top:28px; }
+.mis-cabecera { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.mis-cabecera h1, .mis-cabecera h2 { margin:0; }
+.mis-cabecera .ayuda { margin:4px 0 0; }
+.mis-cabecera .boton { display:inline-flex; align-items:center; gap:8px; }
+.mis-cabecera.segunda { margin-top:40px; }
+.mis-resumen { display:grid; grid-template-columns:repeat(3, 1fr) 2fr; gap:12px; margin-bottom:22px; }
+.mis-resumen > div, .mis-registro { background:var(--blanco); border:1px solid var(--borde); border-radius:12px; padding:14px 16px; }
+.mis-resumen > div strong { display:block; font-size:1.7rem; color:var(--marca-900); line-height:1.1; }
+.mis-resumen > div span { color:var(--gris); font-size:.9rem; }
+.mis-registro { display:flex; gap:12px; align-items:center; text-decoration:none; color:var(--tinta); }
+.mis-registro .ic { width:26px; height:26px; flex:none; }
+.mis-registro b { display:block; }
+.mis-registro small { color:var(--gris); }
+.mis-registro.listo .ic { color:#1E7B4F; }
+.mis-registro.pendiente { border-color:var(--acento); background:var(--acento-100); }
+.mis-registro.pendiente .ic { color:var(--acento-texto); }
+.mis-vacio { background:var(--blanco); border:1px dashed var(--borde); border-radius:16px; padding:44px 24px; text-align:center; }
+.mis-vacio h2 { margin:12px 0 6px; }
+.mis-vacio p { color:var(--gris); max-width:460px; margin:0 auto 18px; }
+.mis-vacio.pequeno { padding:20px; text-align:left; }
+.mis-vacio.pequeno p { margin:0; max-width:none; }
+.mis-vacio-icono { display:inline-flex; width:64px; height:64px; border-radius:50%; background:var(--marca-100); align-items:center; justify-content:center; }
+.mis-vacio-icono .ic { width:30px; height:30px; color:var(--marca); }
+.mis-lista { display:grid; gap:12px; }
+.mis-item { display:grid; grid-template-columns:160px 1fr auto; gap:18px; align-items:center; background:var(--blanco);
+  border:1px solid var(--borde); border-radius:14px; padding:12px; }
+.mis-item.sin-foto-item { grid-template-columns:1fr auto; padding:16px 18px; }
+.mis-foto { display:block; width:160px; height:110px; border-radius:10px; overflow:hidden; background:var(--marca-100); }
+.mis-foto img { width:100%; height:100%; object-fit:cover; }
+.mis-foto .sin-foto { display:flex; width:100%; height:100%; align-items:center; justify-content:center; }
+.mis-info h3 { margin:6px 0 2px; font-size:1.1rem; }
+.mis-info h3 a { text-decoration:none; color:var(--marca-900); }
+.mis-info .ayuda { margin:0 0 4px; }
+.mis-info .precio { color:var(--marca); }
+.estado { display:inline-block; font-size:.78rem; font-weight:700; padding:2px 10px; border-radius:999px; }
+.estado.activo { background:#E3F4EA; color:#1E7B4F; }
+.estado.pausado { background:#EEF1F4; color:var(--gris); }
+.estado.revision { background:var(--acento-100); color:var(--acento-texto); }
+.mis-acciones { display:flex; flex-direction:column; gap:8px; min-width:120px; }
+.mis-acciones form { margin:0; }
+.mis-acciones .boton { width:100%; text-align:center; padding:8px 12px; }
+.boton.peligro-suave { background:var(--blanco); color:#B42318 !important; border:1px solid #F1C4C0; }
+.boton.peligro-suave:hover { background:#FDECEA; }
+@media (max-width:760px) {
+  .mis-resumen { grid-template-columns:repeat(3, 1fr); }
+  .mis-registro { grid-column:1 / -1; }
+  .mis-item { grid-template-columns:1fr; }
+  .mis-foto { width:100%; height:170px; }
+  .mis-acciones { flex-direction:row; }
+}
