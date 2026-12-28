@@ -34,6 +34,7 @@ public class GoogleController {
     public String formulario(HttpSession s, Model model) {
         if (!(s.getAttribute(PENDIENTE) instanceof PerfilGoogle p)) return "redirect:/login";
         model.addAttribute("perfil", p);
+        model.addAttribute("textoAutorizacion", com.juanamaris.inmobiliaria.service.AutorizacionDatos.TEXTO_GOOGLE);
         model.addAttribute("nombres", p.nombres());
         model.addAttribute("apellidos", p.apellidos());
         return "auth/completar_registro";
@@ -41,7 +42,8 @@ public class GoogleController {
 
     @PostMapping("/completar-registro")
     public String guardar(@RequestParam(defaultValue = "") String nombres, @RequestParam(defaultValue = "") String apellidos,
-                          @RequestParam(defaultValue = "") String celular, HttpSession s, Model model,
+                          @RequestParam(defaultValue = "") String celular, @RequestParam(defaultValue = "false") boolean autorizo,
+                          HttpSession s, Model model,
                           HttpServletRequest req, HttpServletResponse res) {
         if (!(s.getAttribute(PENDIENTE) instanceof PerfilGoogle p)) return "redirect:/login";
         nombres = nombres.trim();
@@ -52,6 +54,7 @@ public class GoogleController {
         else if (apellidos.isEmpty() || apellidos.length() > 60) error = "Escribe tus apellidos.";
         else if (!celular.matches("3\\d{9}")) error = "Celular colombiano de 10 dígitos, ej. 3001234567.";
         else if (bloqueos.correoBloqueado(p.email())) error = "No es posible crear una cuenta con este correo.";
+        else if (!autorizo) error = com.juanamaris.inmobiliaria.service.AutorizacionDatos.MENSAJE_FALTA;
         else if (usuarios.existeEmail(p.email())) error = "Ya existe una cuenta con este correo. Ingresa con Google o con tu contraseña.";
         if (error != null) {
             model.addAttribute("perfil", p);
@@ -59,6 +62,7 @@ public class GoogleController {
             model.addAttribute("apellidos", apellidos);
             model.addAttribute("celular", celular);
             model.addAttribute("error", error);
+            model.addAttribute("textoAutorizacion", com.juanamaris.inmobiliaria.service.AutorizacionDatos.TEXTO_GOOGLE);
             return "auth/completar_registro";
         }
         google.crear(p, nombres, apellidos, celular);

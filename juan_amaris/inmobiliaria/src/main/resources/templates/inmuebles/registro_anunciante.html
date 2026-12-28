@@ -33,6 +33,9 @@
         <p class="ayuda">Teléfono registrado: <strong th:text="${celular}"></strong> (el de tu cuenta).</p>
         <label class="check"><input type="checkbox" name="declaro" value="true" required>
             Declaro que estos datos son verdaderos y que tengo facultad para ofrecer los inmuebles que publique.</label>
+        <p class="ayuda">Te pedimos tu documento y dirección de notificaciones porque la ley exige a los portales identificar a
+            quienes ofrecen inmuebles (Ley 1480 de 2011, art. 53). No se publican: solo los ven los administradores.
+            <a th:href="@{/politica-de-datos}" target="_blank" rel="noopener">Política de datos</a>.</p>
         <button class="boton" type="submit">Guardar mis datos</button>
     </form>
 </main>

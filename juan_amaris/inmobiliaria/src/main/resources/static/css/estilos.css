@@ -419,3 +419,11 @@ select:disabled { background:var(--fondo); color:var(--gris); cursor:not-allowed
 .boton-google:hover { background:#F2F2F2; }
 .separador { display:flex; align-items:center; gap:12px; color:var(--gris); font-size:.9rem; margin:14px 0; }
 .separador::before, .separador::after { content:""; flex:1; border-top:1px solid var(--borde); }
+
+/* Casilla de autorización de datos */
+.formulario label.casilla-datos, .casilla-datos { display:flex; flex-direction:row; gap:10px; align-items:flex-start; font-weight:400; font-size:.92rem; line-height:1.45; margin:6px 0 14px; }
+.formulario .casilla-datos input, .casilla-datos input { width:auto; min-height:0; margin-top:4px; flex:none; }
+.casilla-datos span { font-weight:400; color:var(--texto, #1d2b36); }
+.casilla-datos a { white-space:nowrap; font-weight:600; }
+.aviso-google { font-size:.85rem; margin:6px 0 0; }
+.politica h2 { margin-top:28px; }

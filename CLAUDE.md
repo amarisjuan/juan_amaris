@@ -34,6 +34,10 @@ alianzas con oficinas de bienestar universitario.
   `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` en el `.env`. Solo correos verificados por Google; une con la cuenta del mismo
   correo una vez (`Usuario.googleId`) y rechaza otra cuenta de Google; las cuentas nuevas completan celular y apellidos en
   `/completar-registro`. No se guarda la foto. Tras Google se inicia una sesión normal del portal (`SesionService`).
+- **Política de datos y autorización** (Ley 1581/2012, Decreto 1377/2013): página `/politica-de-datos` (generada del borrador
+  de Argenis, versión 1.0, responsable "Nidal Inmuebles", Medellín, `nidalinmuebles@gmail.com`), casilla obligatoria en
+  `/registro` y `/completar-registro` (`AutorizacionDatos`), prueba en `Usuario` (fecha, versión, canal, hash del texto; sin IP).
+  Cuentas sin autorización vigente van a `/autorizacion` (`SesionBloqueada`). Si cambia el texto, subir `VERSION`.
 - **Seguridad del ingreso** (JDoor): máx. 5 intentos fallidos por cuenta y 30 por IP en 15 min (`IntentosIngreso`, en memoria),
   sesión de 30 min, cookie HttpOnly/SameSite=Lax (`APP_COOKIE_SEGURA=true` en producción), contraseñas 8-64 sin las
   comunes de `datos/contrasenas_comunes.txt` (`ValidadorContrasena`). Spring Boot 3.5.16 + Tomcat 10.1.61.
@@ -74,7 +78,7 @@ alianzas con oficinas de bienestar universitario.
 ```bash
 cd juan_amaris/inmobiliaria
 ./mvnw spring-boot:run   # http://localhost:8080
-./mvnw test              # 53 pruebas con MockMvc
+./mvnw test              # 55 pruebas con MockMvc
 ```
 
 ## Cuidado (errores ya vistos)
@@ -106,4 +110,6 @@ cd juan_amaris/inmobiliaria
   Brevo: dominio autenticado (DKIM, DMARC, subdominio de marca `em`). En Railway los correos salen por la **API HTTPS**
   (`BREVO_API_KEY`, acceso restringido a "Emails transaccionales"); Railway bloquea SMTP en Trial/Hobby.
   **La clave de Brevo vence el 2027-12-28** (o tras 90 días sin uso): renovarla antes.
-  Pendiente: región US East, `www`, política de datos y casilla de autorización antes de quitar el candado.
+  Pendiente: región US East, `www`. Antes de quitar el candado: revisar la política publicada.
+  Pendiente legal: nombre del responsable (persona natural o empresa), teléfono y dirección física en la política
+  (Decreto 1377 art. 13), revisión de abogado, eliminar cuenta desde "Mi cuenta", acuerdos DPA con Railway y Brevo.

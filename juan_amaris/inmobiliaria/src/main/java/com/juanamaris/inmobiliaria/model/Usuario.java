@@ -57,6 +57,24 @@ public class Usuario {
     /** Última vez que se cambió la contraseña: las sesiones abiertas antes de esa hora se cierran. */
     private java.time.LocalDateTime credencialesCambiadasEn;
 
+    // Prueba de la autorización de datos (Decreto 1377 de 2013, art. 8). Sin IP.
+    private java.time.LocalDateTime fechaAutorizacion;
+    @Column(length = 10) private String versionPolitica;
+    @Column(length = 20) private String canalAutorizacion;
+    @Column(length = 64) private String textoAutorizacionHash;
+    private java.time.LocalDateTime fechaRevocacion;
+
+    public java.time.LocalDateTime getFechaAutorizacion() { return fechaAutorizacion; }
+    public void setFechaAutorizacion(java.time.LocalDateTime v) { this.fechaAutorizacion = v; }
+    public String getVersionPolitica() { return versionPolitica; }
+    public void setVersionPolitica(String v) { this.versionPolitica = v; }
+    public String getCanalAutorizacion() { return canalAutorizacion; }
+    public void setCanalAutorizacion(String v) { this.canalAutorizacion = v; }
+    public String getTextoAutorizacionHash() { return textoAutorizacionHash; }
+    public void setTextoAutorizacionHash(String v) { this.textoAutorizacionHash = v; }
+    public java.time.LocalDateTime getFechaRevocacion() { return fechaRevocacion; }
+    public void setFechaRevocacion(java.time.LocalDateTime v) { this.fechaRevocacion = v; }
+
     public java.time.LocalDateTime getCredencialesCambiadasEn() { return credencialesCambiadasEn; }
     public void setCredencialesCambiadasEn(java.time.LocalDateTime v) { this.credencialesCambiadasEn = v; }
 

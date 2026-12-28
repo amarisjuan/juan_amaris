@@ -87,7 +87,7 @@ class InmobiliariaApplicationTests {
 
     @Test
     void registroCreaCuenta() throws Exception {
-        mvc.perform(post("/registro").with(csrf())
+        mvc.perform(post("/registro").with(csrf()).param("autorizo", "true")
                         .param("nombres", "Ana María").param("apellidos", "Pérez Rojas").param("email", "ana@correo.co")
                         .param("celular", "3109876543").param("clave", "secreta123"))
                 .andExpect(redirectedUrl("/login"));
@@ -406,11 +406,13 @@ class InmobiliariaApplicationTests {
 
     @Autowired com.juanamaris.inmobiliaria.repository.UsuarioRepository usuariosRepo;
     @Autowired org.springframework.security.crypto.password.PasswordEncoder encoder;
+    @Autowired com.juanamaris.inmobiliaria.service.AutorizacionDatos autorizacionDatos;
 
     private com.juanamaris.inmobiliaria.model.Usuario crearUsuario(String email) {
         var u = new com.juanamaris.inmobiliaria.model.Usuario();
         u.setNombres("Prueba"); u.setApellidos("Usuario Test"); u.setNombre("Prueba Usuario Test");
         u.setEmail(email); u.setCelular("3110000000"); u.setPassword(encoder.encode("clave12345"));
+        autorizacionDatos.anotar(u, com.juanamaris.inmobiliaria.service.AutorizacionDatos.Canal.DEMO);
         return usuariosRepo.save(u);
     }
 
@@ -524,7 +526,7 @@ class InmobiliariaApplicationTests {
         // Sus anuncios dejan de verse
         mvc.perform(get("/inmuebles/" + i.getId())).andExpect(status().isNotFound());
         // No puede crear otra cuenta con el mismo correo
-        mvc.perform(post("/registro").with(csrf()).param("nombres", "Otro").param("apellidos", "Nombre")
+        mvc.perform(post("/registro").with(csrf()).param("autorizo", "true").param("nombres", "Otro").param("apellidos", "Nombre")
                         .param("email", "ESTAFADOR@test.co").param("celular", "3120000000").param("clave", "clave12345"))
                 .andExpect(content().string(containsString("No es posible crear una cuenta con este correo")));
         // Con otra cuenta y la misma cédula (escrita distinto) queda bloqueado al registrarse como anunciante
@@ -677,6 +679,7 @@ class InmobiliariaApplicationTests {
         u.setNombres("Rosa"); u.setApellidos("Prueba Recuperar"); u.setNombre("Rosa Prueba Recuperar");
         u.setEmail(email); u.setCelular("3001112233"); u.setRol("USER");
         u.setPassword(encoder.encode("vieja-clave-1"));
+        autorizacionDatos.anotar(u, com.juanamaris.inmobiliaria.service.AutorizacionDatos.Canal.DEMO);
         return usuariosRepo.save(u);
     }
 
@@ -770,13 +773,13 @@ class InmobiliariaApplicationTests {
     @Test
     void noSeAceptanContrasenasComunesNiElPropioCorreo() throws Exception {
         for (String clave : new String[] {"12345678", "Contraseña123", "aaaaaaaaaa", "comun.registro@test.co"}) {
-            mvc.perform(post("/registro").with(csrf()).param("nombres", "Pepe").param("apellidos", "Prueba Clave")
+            mvc.perform(post("/registro").with(csrf()).param("autorizo", "true").param("nombres", "Pepe").param("apellidos", "Prueba Clave")
                             .param("email", "comun.registro@test.co").param("celular", "3004445566").param("clave", clave))
                     .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.anyOf(
                             containsString("muy común"), containsString("no puede ser tu correo"))));
         }
         org.junit.jupiter.api.Assertions.assertFalse(usuariosRepo.findByEmailIgnoreCase("comun.registro@test.co").isPresent());
-        mvc.perform(post("/registro").with(csrf()).param("nombres", "Pepe").param("apellidos", "Prueba Clave")
+        mvc.perform(post("/registro").with(csrf()).param("autorizo", "true").param("nombres", "Pepe").param("apellidos", "Prueba Clave")
                 .param("email", "comun.registro@test.co").param("celular", "3004445566").param("clave", "tres palabras faciles"))
                 .andExpect(redirectedUrl("/login"));
     }
@@ -818,10 +821,10 @@ class InmobiliariaApplicationTests {
                 new com.juanamaris.inmobiliaria.service.IngresoGoogleService.PerfilGoogle("sub-333", "completa.google@test.co", "Lina", "Gómez Ruiz"));
         mvc.perform(get("/completar-registro").session(sesion)).andExpect(status().isOk())
                 .andExpect(content().string(containsString("completa.google@test.co")));
-        mvc.perform(post("/completar-registro").session(sesion).with(csrf()).param("nombres", "Lina")
+        mvc.perform(post("/completar-registro").session(sesion).with(csrf()).param("autorizo", "true").param("nombres", "Lina")
                         .param("apellidos", "Gómez Ruiz").param("celular", "123"))
                 .andExpect(status().isOk()).andExpect(content().string(containsString("Celular colombiano")));
-        var r = mvc.perform(post("/completar-registro").session(sesion).with(csrf()).param("nombres", "Lina")
+        var r = mvc.perform(post("/completar-registro").session(sesion).with(csrf()).param("autorizo", "true").param("nombres", "Lina")
                         .param("apellidos", "Gómez Ruiz").param("celular", "300 111 2233"))
                 .andExpect(redirectedUrl("/mis-inmuebles")).andReturn();
         var u = usuariosRepo.findByEmailIgnoreCase("completa.google@test.co").orElseThrow();
@@ -830,5 +833,44 @@ class InmobiliariaApplicationTests {
         org.junit.jupiter.api.Assertions.assertEquals("Lina G.", u.getNombrePublico());
         var nueva = (org.springframework.mock.web.MockHttpSession) r.getRequest().getSession(false);
         mvc.perform(get("/mis-inmuebles").session(nueva)).andExpect(status().isOk());
+    }
+
+    @Test
+    void laPoliticaEsPublicaYElRegistroExigeLaCasilla() throws Exception {
+        mvc.perform(get("/politica-de-datos")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Política de tratamiento de datos personales")))
+                .andExpect(content().string(containsString("nidalinmuebles@gmail.com")))
+                .andExpect(content().string(not(containsString("PENDIENTE"))));
+        mvc.perform(get("/privacidad")).andExpect(redirectedUrl("/politica-de-datos"));
+        mvc.perform(get("/registro")).andExpect(content().string(containsString("name=\"autorizo\"")));
+        mvc.perform(post("/registro").with(csrf()).param("nombres", "Sin").param("apellidos", "Casilla Prueba")
+                        .param("email", "sin.casilla@test.co").param("celular", "3004445566").param("clave", "Nido-largo-2026"))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("debes aceptar la Política")));
+        org.junit.jupiter.api.Assertions.assertTrue(usuariosRepo.findByEmailIgnoreCase("sin.casilla@test.co").isEmpty());
+        mvc.perform(post("/registro").with(csrf()).param("autorizo", "true").param("nombres", "Con").param("apellidos", "Casilla Prueba")
+                        .param("email", "con.casilla@test.co").param("celular", "3004445567").param("clave", "Nido-largo-2026"))
+                .andExpect(redirectedUrl("/login"));
+        var u = usuariosRepo.findByEmailIgnoreCase("con.casilla@test.co").orElseThrow();
+        org.junit.jupiter.api.Assertions.assertNotNull(u.getFechaAutorizacion());
+        org.junit.jupiter.api.Assertions.assertEquals("1.0", u.getVersionPolitica());
+        org.junit.jupiter.api.Assertions.assertEquals("REGISTRO_CORREO", u.getCanalAutorizacion());
+        org.junit.jupiter.api.Assertions.assertEquals(64, u.getTextoAutorizacionHash().length());
+    }
+
+    @Test
+    void unaCuentaSinAutorizacionDebeAceptarAntesDeSeguir() throws Exception {
+        var u = new com.juanamaris.inmobiliaria.model.Usuario();
+        u.setNombres("Vieja"); u.setApellidos("Cuenta Prueba"); u.setNombre("Vieja Cuenta Prueba");
+        u.setEmail("vieja.cuenta@test.co"); u.setCelular("3001119999"); u.setRol("USER"); u.setPassword(encoder.encode("clave12345"));
+        usuariosRepo.save(u);
+        mvc.perform(get("/mis-inmuebles").with(como("vieja.cuenta@test.co"))).andExpect(redirectedUrl("/autorizacion"));
+        mvc.perform(get("/politica-de-datos").with(como("vieja.cuenta@test.co"))).andExpect(status().isOk());
+        mvc.perform(post("/autorizacion").with(csrf()).with(como("vieja.cuenta@test.co")))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("debes aceptar")));
+        mvc.perform(post("/autorizacion").with(csrf()).with(como("vieja.cuenta@test.co")).param("autorizo", "true"))
+                .andExpect(redirectedUrl("/mis-inmuebles"));
+        org.junit.jupiter.api.Assertions.assertEquals("REAUTORIZACION",
+                usuariosRepo.findByEmailIgnoreCase("vieja.cuenta@test.co").orElseThrow().getCanalAutorizacion());
+        mvc.perform(get("/mis-inmuebles").with(como("vieja.cuenta@test.co"))).andExpect(status().isOk());
     }
 }

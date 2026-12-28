@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Autorización de datos')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="angosto">
+    <h1>Antes de continuar</h1>
+    <p>Publicamos nuestra <a th:href="@{/politica-de-datos}" target="_blank" rel="noopener">Política de tratamiento de
+        datos</a>. Para seguir usando tu cuenta necesitamos tu autorización.</p>
+    <form class="formulario" th:action="@{/autorizacion}" method="post">
+        <p class="alerta error" th:if="${error}" th:text="${error}"></p>
+        <th:block th:replace="~{fragmentos/base :: casillaDatos(${texto})}"></th:block>
+        <button class="boton" type="submit">Continuar</button>
+    </form>
+    <form th:action="@{/logout}" method="post"><button class="enlace" type="submit">Salir</button></form>
+</main>
+</body>
+</html>

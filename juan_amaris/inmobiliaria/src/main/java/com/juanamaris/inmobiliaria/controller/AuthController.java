@@ -35,6 +35,9 @@ public class AuthController {
     }
 
     /** Muestra el botón de Google solo si está configurado. */
+    @ModelAttribute("textoAutorizacion")
+    public String textoAutorizacion() { return com.juanamaris.inmobiliaria.service.AutorizacionDatos.TEXTO_CORREO; }
+
     @ModelAttribute("googleActivo")
     public boolean googleActivo() { return googleActivo; }
 
@@ -49,7 +52,8 @@ public class AuthController {
 
     @PostMapping("/registro")
     public String registrar(@Valid @ModelAttribute Usuario usuario, BindingResult errores,
-                            @RequestParam String clave, RedirectAttributes flash) {
+                            @RequestParam String clave, @RequestParam(defaultValue = "false") boolean autorizo,
+                            RedirectAttributes flash) {
         String problemaClave = validador.revisar(clave, usuario.getEmail());
         if (problemaClave != null) errores.reject("clave", problemaClave);
         if (!errores.hasFieldErrors("email") && bloqueos.correoBloqueado(usuario.getEmail())) {
@@ -58,6 +62,7 @@ public class AuthController {
         if (!errores.hasFieldErrors("email") && usuarios.existeEmail(usuario.getEmail())) {
             errores.rejectValue("email", "duplicado", "Ya existe una cuenta con ese correo");
         }
+        if (!autorizo) errores.reject("autorizacion", com.juanamaris.inmobiliaria.service.AutorizacionDatos.MENSAJE_FALTA);
         if (errores.hasErrors()) return "auth/registro";
         usuarios.registrar(usuario, clave);
         flash.addFlashAttribute("ok", "Cuenta creada. Ya puedes iniciar sesión.");

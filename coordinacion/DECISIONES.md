@@ -3,6 +3,11 @@
 Registro de decisiones de producto con efecto legal. Más recientes arriba.
 Formato: fecha, decisión, razón, consulta relacionada, quién la confirmó.
 
+- **2026-12-28 — Política de datos publicada y casilla de autorización.** Se usa el borrador de Argenis (versión 1.0) con
+  responsable "Nidal Inmuebles", domicilio Medellín, Antioquia, y correo nidalinmuebles@gmail.com. El usuario prefirió no
+  publicar cédula ni dirección física por ahora. **Pendiente:** completar nombre del responsable, teléfono y dirección
+  (Decreto 1377 de 2013, art. 13) y revisión de abogado. **Confirmó:** el usuario (fundador).
+
 - **2026-12-28 — Hosting: Railway.** Plan Hobby (unos US$5 al mes, que incluyen US$5 de consumo; se puede poner límite
   de gasto). Se publica desde GitHub con el `Dockerfile` de `juan_amaris/inmobiliaria`, disco permanente en `/datos` y
   candado temporal (`APP_ACCESO_CLAVE`) hasta tener la política de datos y la revisión de JDoor. Se empieza con el

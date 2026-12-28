@@ -17,6 +17,7 @@
             apellidos completos no se publican. De Google solo guardamos tu correo y tu nombre (no tu foto).</p>
         <label>Celular (WhatsApp) <input name="celular" th:value="${celular}" placeholder="3001234567" inputmode="numeric"
                                          required autocomplete="tel-national" autofocus></label>
+        <th:block th:replace="~{fragmentos/base :: casillaDatos(${textoAutorizacion})}"></th:block>
         <button class="boton" type="submit">Crear mi cuenta</button>
     </form>
     <form th:action="@{/logout}" method="post"><button class="enlace" type="submit">Cancelar</button></form>

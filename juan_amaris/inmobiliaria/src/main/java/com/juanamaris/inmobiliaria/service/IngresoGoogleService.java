@@ -35,6 +35,7 @@ public class IngresoGoogleService {
     private final PasswordEncoder encoder;
     private final Clock reloj;
     private final SecureRandom azar = new SecureRandom();
+    @org.springframework.beans.factory.annotation.Autowired private AutorizacionDatos autorizacion;
 
     public IngresoGoogleService(UsuarioRepository usuarios, BloqueoService bloqueos, PasswordEncoder encoder, Clock reloj) {
         this.usuarios = usuarios;
@@ -83,6 +84,7 @@ public class IngresoGoogleService {
         u.setPassword(encoder.encode(Base64.getEncoder().encodeToString(b)));
         u.setRol("USER");
         u.setFechaRegistro(LocalDateTime.now(reloj));
+        autorizacion.anotar(u, AutorizacionDatos.Canal.GOOGLE); // el controlador ya verificó la casilla
         return usuarios.save(u);
     }
 }

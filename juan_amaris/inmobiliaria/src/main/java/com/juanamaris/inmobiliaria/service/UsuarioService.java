@@ -13,6 +13,9 @@ public class UsuarioService implements UserDetailsService {
     private final UsuarioRepository repo;
     private final PasswordEncoder encoder;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private AutorizacionDatos autorizacion;
+
     public UsuarioService(UsuarioRepository repo, PasswordEncoder encoder) {
         this.repo = repo;
         this.encoder = encoder;
@@ -35,6 +38,7 @@ public class UsuarioService implements UserDetailsService {
         u.setPassword(encoder.encode(passwordPlano));
         u.setRol("USER");
         u.setFechaRegistro(java.time.LocalDateTime.now());
+        autorizacion.anotar(u, AutorizacionDatos.Canal.REGISTRO_CORREO); // el controlador ya verificó la casilla
         return repo.save(u);
     }
 

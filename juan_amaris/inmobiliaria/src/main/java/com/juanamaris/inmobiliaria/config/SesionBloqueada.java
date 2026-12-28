@@ -34,10 +34,23 @@ public class SesionBloqueada implements HandlerInterceptor {
             Object ingreso = sesion == null ? null : sesion.getAttribute(INGRESO);
             if (!(ingreso instanceof java.time.LocalDateTime t) || t.isBefore(cuenta.getCredencialesCambiadasEn())) destino = "/login?sesion";
         }
-        if (destino == null) return true;
+        if (destino == null) {
+            if (com.juanamaris.inmobiliaria.service.AutorizacionDatos.vigente(cuenta) || libreDeAutorizacion(req)) return true;
+            res.sendRedirect(req.getContextPath() + "/autorizacion");
+            return false;
+        }
         SecurityContextHolder.clearContext();
         if (sesion != null) sesion.invalidate();
         res.sendRedirect(req.getContextPath() + destino);
         return false;
+    }
+
+    /** Lo que se puede ver sin haber aceptado la política (la propia política, salir, estáticos). */
+    private static boolean libreDeAutorizacion(HttpServletRequest req) {
+        String r = req.getRequestURI().substring(req.getContextPath().length());
+        if (!"GET".equals(req.getMethod()) && !r.equals("/autorizacion") && !r.equals("/logout")) return false;
+        return r.equals("/autorizacion") || r.equals("/logout") || r.equals("/politica-de-datos") || r.equals("/privacidad")
+                || r.equals("/salud") || r.startsWith("/css/") || r.startsWith("/js/") || r.startsWith("/img/")
+                || r.startsWith("/webjars/") || r.startsWith("/fotos/") || r.startsWith("/error") || r.equals("/favicon.ico");
     }
 }

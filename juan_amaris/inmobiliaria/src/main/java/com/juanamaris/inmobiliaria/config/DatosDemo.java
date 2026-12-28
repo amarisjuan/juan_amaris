@@ -19,6 +19,7 @@ public class DatosDemo implements CommandLineRunner {
     private final UsuarioRepository usuarios;
     private final InmuebleRepository inmuebles;
     private final PasswordEncoder encoder;
+    @org.springframework.beans.factory.annotation.Autowired private com.juanamaris.inmobiliaria.service.AutorizacionDatos autorizacion;
     private final UniversidadRepository universidades;
     private final com.juanamaris.inmobiliaria.repository.RegistroAnuncianteRepository registros;
     private final com.juanamaris.inmobiliaria.repository.CompaneroRepository companeros;
@@ -97,6 +98,10 @@ public class DatosDemo implements CommandLineRunner {
         companero(admin, TipoBusquedaCompanero.TENGO_CUARTO, "UNAL Bogotá", "Economía", 6, Genero.HOMBRE,
                 null, 700_000L, "Teusaquillo", "Ibagué",
                 "Tengo una habitación libre en mi apartamento a 10 minutos de la Nacional. Servicios incluidos.");
+        // Cuentas de ejemplo (ficticias): se marcan como autorizadas para poder navegar el demo.
+        for (var u : usuarios.findAll()) {
+            if (u.getFechaAutorizacion() == null) { autorizacion.anotar(u, com.juanamaris.inmobiliaria.service.AutorizacionDatos.Canal.DEMO); usuarios.save(u); }
+        }
     }
 
     private void companero(Usuario autor, TipoBusquedaCompanero tipo, String sigla, String carrera, int semestre,
