@@ -18,7 +18,7 @@
         <p>Cuando veas uno que te guste, toca <strong>Guardar</strong> en su página y aparecerá aquí.</p>
         <a class="boton" th:href="@{/}">Buscar inmuebles</a>
     </section>
-    <div class="tarjetas" th:unless="${inmuebles.empty}">
+    <div class="rejilla" th:unless="${inmuebles.empty}">
         <div class="guardado" th:each="i : ${inmuebles}">
             <th:block th:replace="~{fragmentos/base :: tarjeta(${i})}"></th:block>
             <form th:action="@{/guardados/{id}(id=${i.id})}" method="post">
