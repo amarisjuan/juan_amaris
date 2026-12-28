@@ -59,3 +59,7 @@ Formato: fecha, decisión, razón, consulta relacionada, quién la confirmó.
 - **2026-11-06 — No publicar la dirección exacta de los inmuebles.** Se muestra ciudad, barrio y una zona aproximada de 400 m; las coordenadas exactas no salen del servidor; se bloquean direcciones en los textos y se quitan los metadatos GPS de las fotos.
   **Razón:** proteger dónde viven personas identificables (muchas, estudiantes) y cumplir los principios de circulación restringida y seguridad de la Ley 1581 de 2012 (art. 4 lit. f y g). Riesgo pasa de alto a bajo según Argenis.
   **Consulta:** `consultas/001-direccion-exacta-de-los-inmuebles.md`. **Confirmó:** el usuario (fundador).
+
+
+## 2026-12-28 — Base de datos de producción: PostgreSQL en Railway
+Se eligió PostgreSQL de Railway (no Supabase): misma red privada, sin pausas, un proveedor menos para la Ley 1581, costo dentro del plan. El portal la usa con `DATABASE_URL`. Confirmado por el usuario.

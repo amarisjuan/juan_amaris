@@ -113,6 +113,8 @@ cd juan_amaris/inmobiliaria
   Brevo: dominio autenticado (DKIM, DMARC, subdominio de marca `em`). En Railway los correos salen por la **API HTTPS**
   (`BREVO_API_KEY`, acceso restringido a "Emails transaccionales"); Railway bloquea SMTP en Trial/Hobby.
   **La clave de Brevo vence el 2027-12-28** (o tras 90 días sin uso): renovarla antes.
-  Pendiente: región US East, `www`. Antes de quitar el candado: revisar la política publicada.
+  **Base de datos en producción: PostgreSQL de Railway** (US East, variable `DATABASE_URL=${{Postgres.DATABASE_URL}}`,
+  red privada) desde el 2026-12-28; el volumen `/datos` guarda las fotos y la H2 vieja como respaldo.
+  Pendiente: pasar juan_amaris a US East (la base ya está ahí), `www`, respaldos automáticos de Postgres. Antes de quitar el candado: revisar la política publicada.
   Pendiente legal: nombre del responsable (persona natural o empresa), teléfono y dirección física en la política
   (Decreto 1377 art. 13), revisión de abogado, eliminar cuenta desde "Mi cuenta", acuerdos DPA con Railway y Brevo.
