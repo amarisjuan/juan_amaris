@@ -30,6 +30,10 @@ alianzas con oficinas de bienestar universitario.
   las demás sesiones (`SesionBloqueada`) y llega un aviso. Correos por **Brevo** (SMTP, `CorreoService`, plantillas en
   `templates/correo/`). Credenciales en `juan_amaris/inmobiliaria/.env` (ver `.env.example`, no se sube); sin ellas el
   enlace sale en la consola.
+- **Continuar con Google** (OpenID Connect, `GoogleConfig`, `IngresoGoogleService`, `GoogleController`): solo aparece si hay
+  `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` en el `.env`. Solo correos verificados por Google; une con la cuenta del mismo
+  correo una vez (`Usuario.googleId`) y rechaza otra cuenta de Google; las cuentas nuevas completan celular y apellidos en
+  `/completar-registro`. No se guarda la foto. Tras Google se inicia una sesión normal del portal (`SesionService`).
 - **Seguridad del ingreso** (JDoor): máx. 5 intentos fallidos por cuenta y 30 por IP en 15 min (`IntentosIngreso`, en memoria),
   sesión de 30 min, cookie HttpOnly/SameSite=Lax (`APP_COOKIE_SEGURA=true` en producción), contraseñas 8-64 sin las
   comunes de `datos/contrasenas_comunes.txt` (`ValidadorContrasena`). Spring Boot 3.5.16 + Tomcat 10.1.61.
@@ -70,7 +74,7 @@ alianzas con oficinas de bienestar universitario.
 ```bash
 cd juan_amaris/inmobiliaria
 ./mvnw spring-boot:run   # http://localhost:8080
-./mvnw test              # 49 pruebas con MockMvc
+./mvnw test              # 53 pruebas con MockMvc
 ```
 
 ## Cuidado (errores ya vistos)

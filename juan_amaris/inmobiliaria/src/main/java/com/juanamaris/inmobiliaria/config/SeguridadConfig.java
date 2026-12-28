@@ -16,7 +16,10 @@ public class SeguridadConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, java.time.Clock reloj,
-                                           com.juanamaris.inmobiliaria.service.IntentosIngreso intentos) throws Exception {
+                                           com.juanamaris.inmobiliaria.service.IntentosIngreso intentos,
+                                           org.springframework.beans.factory.ObjectProvider<org.springframework.security.oauth2.client.registration.ClientRegistrationRepository> clientesOAuth,
+                                           com.juanamaris.inmobiliaria.service.IngresoGoogleService google,
+                                           com.juanamaris.inmobiliaria.service.SesionService sesiones) throws Exception {
         // Antes de revisar la contraseña: si hay demasiados intentos fallidos, ni se intenta.
         http.addFilterBefore(new org.springframework.web.filter.OncePerRequestFilter() {
             @Override
@@ -34,8 +37,8 @@ public class SeguridadConfig {
                         // Cualquiera puede buscar y ver inmuebles
                         .requestMatchers(HttpMethod.GET, "/", "/estudiantes", "/companeros", "/inmuebles/{id:\\d+}", "/fotos/**",
                                 "/css/**", "/js/**", "/img/**", "/favicon.svg", "/webjars/**", "/registro", "/login", "/error",
-                                "/seguridad", "/anunciantes/{id:\\d+}", "/recuperar", "/restablecer").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/registro", "/recuperar", "/restablecer").permitAll()
+                                "/seguridad", "/anunciantes/{id:\\d+}", "/recuperar", "/restablecer", "/completar-registro").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/registro", "/recuperar", "/restablecer", "/completar-registro").permitAll()
                         // Contar el clic de contacto de un inmueble es público (redirige a WhatsApp)
                         .requestMatchers(HttpMethod.GET, "/contacto/inmueble/**").permitAll()
                         // Panel y registro de anunciantes: solo administradores
@@ -65,6 +68,30 @@ public class SeguridadConfig {
                         })
                         .permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/").permitAll());
+        // "Continuar con Google": solo si hay credenciales (GoogleConfig).
+        if (clientesOAuth.getIfAvailable() != null) {
+            http.oauth2Login(o -> o.loginPage("/login")
+                    .successHandler((req, res, auth) -> {
+                        var oidc = (org.springframework.security.oauth2.core.oidc.user.OidcUser) auth.getPrincipal();
+                        var perfil = new com.juanamaris.inmobiliaria.service.IngresoGoogleService.PerfilGoogle(
+                                oidc.getSubject(), oidc.getEmail(), oidc.getGivenName(), oidc.getFamilyName());
+                        // La sesión de Google no se usa tal cual: se reemplaza por la de la cuenta del portal.
+                        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+                        req.getSession().removeAttribute(
+                                org.springframework.security.web.context.HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY);
+                        String destino = switch (google.resolver(perfil, Boolean.TRUE.equals(oidc.getEmailVerified()))) {
+                            case INGRESAR -> sesiones.iniciar(google.correoDeCuenta(perfil), req, res) ? "/mis-inmuebles" : "/login?bloqueado";
+                            case COMPLETAR -> {
+                                req.getSession().setAttribute(com.juanamaris.inmobiliaria.controller.GoogleController.PENDIENTE, perfil);
+                                yield "/completar-registro";
+                            }
+                            case BLOQUEADO -> "/login?bloqueado";
+                            case NO_VERIFICADO, CONFLICTO -> "/login?google";
+                        };
+                        res.sendRedirect(req.getContextPath() + destino);
+                    })
+                    .failureHandler((req, res, ex) -> res.sendRedirect(req.getContextPath() + "/login?google")));
+        }
         return http.build();
     }
 }

@@ -5,6 +5,7 @@
 <header th:replace="~{fragmentos/base :: menu}"></header>
 <main class="angosto">
     <h1>Crea tu cuenta y publica gratis</h1>
+    <th:block th:replace="~{fragmentos/base :: google('Registrarme con Google')}"></th:block>
     <form class="formulario" th:action="@{/registro}" method="post" th:object="${usuario}">
         <p class="alerta error" th:if="${#fields.hasGlobalErrors()}" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
         <div class="dos">

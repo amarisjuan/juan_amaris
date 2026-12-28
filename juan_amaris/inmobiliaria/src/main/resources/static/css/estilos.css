@@ -411,3 +411,11 @@ select:disabled { background:var(--fondo); color:var(--gris); cursor:not-allowed
 @media (prefers-reduced-motion: reduce) { .punto-vivo { animation:none; } }
 
 .olvido { margin:-4px 0 4px; text-align:right; font-size:.92rem; }
+
+/* Botón de Google (colores y logo según las pautas de marca de Google) */
+.boton-google { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; box-sizing:border-box;
+    padding:11px 16px; margin:8px 0 4px; background:#fff; color:#1F1F1F; border:1px solid #747775; border-radius:8px;
+    font-weight:600; text-decoration:none; }
+.boton-google:hover { background:#F2F2F2; }
+.separador { display:flex; align-items:center; gap:12px; color:var(--gris); font-size:.9rem; margin:14px 0; }
+.separador::before, .separador::after { content:""; flex:1; border-top:1px solid var(--borde); }

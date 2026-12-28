@@ -780,4 +780,55 @@ class InmobiliariaApplicationTests {
                 .param("email", "comun.registro@test.co").param("celular", "3004445566").param("clave", "tres palabras faciles"))
                 .andExpect(redirectedUrl("/login"));
     }
+
+    @Autowired com.juanamaris.inmobiliaria.service.IngresoGoogleService ingresoGoogle;
+
+    @Test
+    void googleSinCredencialesNoMuestraElBoton() throws Exception {
+        mvc.perform(get("/login")).andExpect(content().string(not(containsString("Continuar con Google"))));
+        mvc.perform(get("/completar-registro")).andExpect(redirectedUrl("/login"));
+    }
+
+    @Test
+    void googleUneLaCuentaSoloConCorreoVerificadoYNoAceptaOtraCuentaDeGoogle() {
+        var u = cuentaParaRecuperar("google.unir@test.co");
+        var R = com.juanamaris.inmobiliaria.service.IngresoGoogleService.Resultado.class;
+        var perfil = new com.juanamaris.inmobiliaria.service.IngresoGoogleService.PerfilGoogle("sub-111", "Google.Unir@test.co", "Rosa", "Prueba");
+        org.junit.jupiter.api.Assertions.assertEquals("NO_VERIFICADO", ingresoGoogle.resolver(perfil, false).name());
+        org.junit.jupiter.api.Assertions.assertNull(usuariosRepo.findById(u.getId()).orElseThrow().getGoogleId(), "Sin verificar no se une");
+        org.junit.jupiter.api.Assertions.assertEquals("INGRESAR", ingresoGoogle.resolver(perfil, true).name());
+        org.junit.jupiter.api.Assertions.assertEquals("sub-111", usuariosRepo.findById(u.getId()).orElseThrow().getGoogleId());
+        org.junit.jupiter.api.Assertions.assertEquals("google.unir@test.co", ingresoGoogle.correoDeCuenta(perfil));
+        // Otra cuenta de Google con el mismo correo: rechazada
+        var otra = new com.juanamaris.inmobiliaria.service.IngresoGoogleService.PerfilGoogle("sub-999", "google.unir@test.co", "X", "Y");
+        org.junit.jupiter.api.Assertions.assertEquals("CONFLICTO", ingresoGoogle.resolver(otra, true).name());
+        // Cuenta bloqueada: no entra
+        var b = usuariosRepo.findById(u.getId()).orElseThrow(); b.setBloqueado(true); usuariosRepo.save(b);
+        org.junit.jupiter.api.Assertions.assertEquals("BLOQUEADO", ingresoGoogle.resolver(perfil, true).name());
+        // Correo nuevo: pide completar el registro, no crea nada todavía
+        var nuevo = new com.juanamaris.inmobiliaria.service.IngresoGoogleService.PerfilGoogle("sub-222", "nuevo.google@test.co", "Ana", null);
+        org.junit.jupiter.api.Assertions.assertEquals("COMPLETAR", ingresoGoogle.resolver(nuevo, true).name());
+        org.junit.jupiter.api.Assertions.assertTrue(usuariosRepo.findByEmailIgnoreCase("nuevo.google@test.co").isEmpty());
+    }
+
+    @Test
+    void completarRegistroConGoogleCreaLaCuentaEIniciaSesion() throws Exception {
+        var sesion = new org.springframework.mock.web.MockHttpSession();
+        sesion.setAttribute(com.juanamaris.inmobiliaria.controller.GoogleController.PENDIENTE,
+                new com.juanamaris.inmobiliaria.service.IngresoGoogleService.PerfilGoogle("sub-333", "completa.google@test.co", "Lina", "Gómez Ruiz"));
+        mvc.perform(get("/completar-registro").session(sesion)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("completa.google@test.co")));
+        mvc.perform(post("/completar-registro").session(sesion).with(csrf()).param("nombres", "Lina")
+                        .param("apellidos", "Gómez Ruiz").param("celular", "123"))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("Celular colombiano")));
+        var r = mvc.perform(post("/completar-registro").session(sesion).with(csrf()).param("nombres", "Lina")
+                        .param("apellidos", "Gómez Ruiz").param("celular", "300 111 2233"))
+                .andExpect(redirectedUrl("/mis-inmuebles")).andReturn();
+        var u = usuariosRepo.findByEmailIgnoreCase("completa.google@test.co").orElseThrow();
+        org.junit.jupiter.api.Assertions.assertEquals("sub-333", u.getGoogleId());
+        org.junit.jupiter.api.Assertions.assertEquals("3001112233", u.getCelular());
+        org.junit.jupiter.api.Assertions.assertEquals("Lina G.", u.getNombrePublico());
+        var nueva = (org.springframework.mock.web.MockHttpSession) r.getRequest().getSession(false);
+        mvc.perform(get("/mis-inmuebles").session(nueva)).andExpect(status().isOk());
+    }
 }

@@ -17,9 +17,13 @@ public class AuthController {
     private final com.juanamaris.inmobiliaria.service.BloqueoService bloqueos;
 
     private final com.juanamaris.inmobiliaria.service.ValidadorContrasena validador;
+    private final boolean googleActivo;
 
     public AuthController(UsuarioService usuarios, com.juanamaris.inmobiliaria.service.BloqueoService bloqueos,
-                          com.juanamaris.inmobiliaria.service.ValidadorContrasena validador) {
+                          com.juanamaris.inmobiliaria.service.ValidadorContrasena validador,
+                          org.springframework.beans.factory.ObjectProvider<
+                                  org.springframework.security.oauth2.client.registration.ClientRegistrationRepository> clientes) {
+        this.googleActivo = clientes.getIfAvailable() != null;
         this.usuarios = usuarios;
         this.bloqueos = bloqueos;
         this.validador = validador;
@@ -29,6 +33,10 @@ public class AuthController {
     public void protegerCampos(WebDataBinder binder) {
         binder.setAllowedFields("nombres", "apellidos", "email", "celular");
     }
+
+    /** Muestra el botón de Google solo si está configurado. */
+    @ModelAttribute("googleActivo")
+    public boolean googleActivo() { return googleActivo; }
 
     @GetMapping("/login")
     public String login() { return "auth/login"; }

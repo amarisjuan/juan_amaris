@@ -13,6 +13,9 @@
     <p class="alerta aviso" th:if="${param.sesion}">Tu contraseña se cambió, así que cerramos esta sesión. Ingresa con la contraseña nueva.</p>
     <p class="alerta error" th:if="${param.bloqueado}">Esta cuenta está bloqueada por incumplir los términos de uso.
         Si crees que es un error, escríbenos.</p>
+    <p class="alerta error" th:if="${param.google}">No pudimos ingresar con Google. Usa una cuenta de Google con el
+        correo verificado, o ingresa con tu correo y contraseña.</p>
+    <th:block th:replace="~{fragmentos/base :: google('Continuar con Google')}"></th:block>
     <form class="formulario" th:action="@{/login}" method="post">
         <label>Correo <input type="email" name="email" required autofocus></label>
         <label>Contraseña <input type="password" name="password" required autocomplete="current-password"></label>

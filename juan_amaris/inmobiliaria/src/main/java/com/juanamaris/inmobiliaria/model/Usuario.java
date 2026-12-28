@@ -47,6 +47,13 @@ public class Usuario {
 
     private java.time.LocalDateTime fechaRegistro;
 
+    /** Identificador de la cuenta de Google unida ("sub" de Google). Nunca se muestra. */
+    @Column(unique = true, length = 64)
+    private String googleId;
+
+    public String getGoogleId() { return googleId; }
+    public void setGoogleId(String googleId) { this.googleId = googleId; }
+
     /** Última vez que se cambió la contraseña: las sesiones abiertas antes de esa hora se cierran. */
     private java.time.LocalDateTime credencialesCambiadasEn;
 

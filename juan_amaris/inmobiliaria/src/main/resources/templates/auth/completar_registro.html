@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Completa tu registro')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="angosto">
+    <h1>Ya casi terminas</h1>
+    <p>Entraste con Google como <strong th:text="${perfil.email}"></strong>. Para publicar y que te contacten por
+        WhatsApp necesitamos tu celular.</p>
+    <form class="formulario" th:action="@{/completar-registro}" method="post">
+        <p class="alerta error" th:if="${error}" th:text="${error}"></p>
+        <div class="dos">
+            <label>Nombres <input name="nombres" th:value="${nombres}" maxlength="60" required autocomplete="given-name"></label>
+            <label>Apellidos <input name="apellidos" th:value="${apellidos}" maxlength="60" required autocomplete="family-name"></label>
+        </div>
+        <p class="ayuda">En tus anuncios se mostrará tu nombre y la inicial de tu apellido. Tu correo, documento y
+            apellidos completos no se publican. De Google solo guardamos tu correo y tu nombre (no tu foto).</p>
+        <label>Celular (WhatsApp) <input name="celular" th:value="${celular}" placeholder="3001234567" inputmode="numeric"
+                                         required autocomplete="tel-national" autofocus></label>
+        <button class="boton" type="submit">Crear mi cuenta</button>
+    </form>
+    <form th:action="@{/logout}" method="post"><button class="enlace" type="submit">Cancelar</button></form>
+</main>
+</body>
+</html>

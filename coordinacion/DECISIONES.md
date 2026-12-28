@@ -3,6 +3,13 @@
 Registro de decisiones de producto con efecto legal. Más recientes arriba.
 Formato: fecha, decisión, razón, consulta relacionada, quién la confirmó.
 
+- **2026-12-28 — Ingresar y registrarse con Google.**
+  Gratis (solo openid, email y profile). Solo se aceptan correos verificados por Google; si ya hay una cuenta con ese
+  correo se une una sola vez; otra cuenta de Google con el mismo correo se rechaza; cuentas y correos bloqueados no entran.
+  Las cuentas nuevas completan celular y apellidos. De Google se guarda correo, nombre, apellido e identificador; no la foto.
+  **Pendiente:** revisión de JDoor del flujo y de Argenis sobre el aviso de datos (política de privacidad, requisito de
+  Google para abrirlo al público). **Confirmó:** el usuario (fundador).
+
 - **2026-11-10 — Zona aproximada definitiva: 300 m (deja sin efecto la de 200 m).** El usuario volvió a 300 m, el
   mínimo recomendado por Argenis para ciudad (consulta 001). Desplazamiento del centro: 80 a 220 m.
   **Confirmó:** el usuario (fundador).
