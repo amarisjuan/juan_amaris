@@ -443,7 +443,7 @@ main.acceso { display:grid; grid-template-columns:minmax(320px, 55%) 1fr; min-he
 .acceso-marca ul { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:18px; max-width:420px; }
 .acceso-marca li { display:flex; gap:12px; align-items:flex-start; line-height:1.45; color:#DCE7EF; font-size:1.05rem; }
 .acceso-marca .ic { width:24px; height:24px; flex:none; color:var(--acento); }
-.acceso-form { width:100%; max-width:460px; margin:0 auto 0 4vw; padding:48px 24px; align-self:center; }
+.acceso-form { width:100%; max-width:460px; margin:0 auto; padding:48px 24px; align-self:center; justify-self:center; }
 .acceso-form h1 { margin:0 0 4px; }
 .acceso-form > .ayuda { margin:0 0 18px; }
 .acceso-form .formulario { border:none; box-shadow:none; padding:0; background:transparent; }
