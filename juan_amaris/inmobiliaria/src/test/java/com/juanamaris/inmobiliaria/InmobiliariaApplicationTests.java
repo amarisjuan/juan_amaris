@@ -911,4 +911,25 @@ class InmobiliariaApplicationTests {
         u = usuariosRepo.findByEmailIgnoreCase("micuenta@test.co").orElseThrow();
         org.junit.jupiter.api.Assertions.assertTrue(encoder.matches("Nueva-Clave-2027", u.getPassword()));
     }
+
+    @Test
+    void unaPersonaPuedeEliminarSuCuentaYSusAnuncios() throws Exception {
+        var u = crearUsuario("borrar@test.co");
+        var i = crearInmueble(u, "Inmueble que se borra");
+        mvc.perform(post("/mi-cuenta/eliminar").with(csrf()).with(como("borrar@test.co"))
+                        .param("confirmacion", "otra").param("clave", "clave12345"))
+                .andExpect(flash().attributeExists("errorEliminar"));
+        mvc.perform(post("/mi-cuenta/eliminar").with(csrf()).with(como("borrar@test.co"))
+                        .param("confirmacion", "ELIMINAR").param("clave", "equivocada"))
+                .andExpect(flash().attributeExists("errorEliminar"));
+        mvc.perform(post("/mi-cuenta/eliminar").with(csrf()).with(como("borrar@test.co"))
+                        .param("confirmacion", "eliminar").param("clave", "clave12345"))
+                .andExpect(redirectedUrl("/login?eliminada"));
+        org.junit.jupiter.api.Assertions.assertTrue(usuariosRepo.findByEmailIgnoreCase("borrar@test.co").isEmpty());
+        var anon = usuariosRepo.findById(u.getId()).orElseThrow();
+        org.junit.jupiter.api.Assertions.assertNotNull(anon.getEliminadaEn());
+        org.junit.jupiter.api.Assertions.assertNotNull(anon.getFechaAutorizacion());
+        org.junit.jupiter.api.Assertions.assertEquals("3000000000", anon.getCelular());
+        org.junit.jupiter.api.Assertions.assertTrue(inmuebles.findById(i.getId()).isEmpty());
+    }
 }

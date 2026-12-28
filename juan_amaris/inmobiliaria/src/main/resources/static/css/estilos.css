@@ -545,3 +545,12 @@ main.mis { max-width:1040px; padding-top:28px; }
   .mis-foto { width:100%; height:170px; }
   .mis-acciones { flex-direction:row; }
 }
+
+/* Mi cuenta: eliminar */
+.zona-peligro { border-color:#F1C4C0 !important; }
+.zona-peligro h2 { color:#B42318; }
+.eliminar-detalle summary { list-style:none; display:inline-block; cursor:pointer; }
+.eliminar-detalle summary::-webkit-details-marker { display:none; }
+.eliminar-detalle[open] summary { display:none; }
+.boton.peligro { background:#B42318; color:#fff !important; border:1px solid #B42318; }
+.boton.peligro:hover { background:#912018; }

@@ -23,8 +23,11 @@ public class MiCuentaController {
     private final UsuarioRepository usuarios;
     private final PasswordEncoder encoder;
     private final ValidadorContrasena validador;
+    private final com.juanamaris.inmobiliaria.service.EliminacionCuentaService eliminacion;
 
-    public MiCuentaController(UsuarioRepository usuarios, PasswordEncoder encoder, ValidadorContrasena validador) {
+    public MiCuentaController(UsuarioRepository usuarios, PasswordEncoder encoder, ValidadorContrasena validador,
+                              com.juanamaris.inmobiliaria.service.EliminacionCuentaService eliminacion) {
+        this.eliminacion = eliminacion;
         this.usuarios = usuarios;
         this.encoder = encoder;
         this.validador = validador;
@@ -81,5 +84,30 @@ public class MiCuentaController {
         req.getSession().setAttribute(SesionBloqueada.INGRESO, ahora);
         ra.addFlashAttribute("okClave", "Cambiamos tu contraseña. Cerramos las sesiones abiertas en otros dispositivos.");
         return "redirect:/mi-cuenta#clave";
+    }
+
+    /** Eliminar la cuenta: hay que escribir ELIMINAR y, si la cuenta tiene contraseña propia, confirmarla. */
+    @PostMapping("/eliminar")
+    public String eliminar(Principal p, @RequestParam(defaultValue = "") String confirmacion,
+                           @RequestParam(defaultValue = "") String clave,
+                           HttpServletRequest req, RedirectAttributes ra) {
+        Usuario u = cuenta(p);
+        if ("ADMIN".equals(u.getRol())) {
+            ra.addFlashAttribute("errorEliminar", "La cuenta de administrador no se puede eliminar desde aquí.");
+            return "redirect:/mi-cuenta#eliminar";
+        }
+        if (!"ELIMINAR".equals(confirmacion.trim().toUpperCase(java.util.Locale.ROOT))) {
+            ra.addFlashAttribute("errorEliminar", "Para confirmar, escribe la palabra ELIMINAR.");
+            return "redirect:/mi-cuenta#eliminar";
+        }
+        if (u.getGoogleId() == null && !encoder.matches(clave, u.getPassword())) {
+            ra.addFlashAttribute("errorEliminar", "La contraseña no es correcta.");
+            return "redirect:/mi-cuenta#eliminar";
+        }
+        eliminacion.eliminar(u.getId());
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+        var sesion = req.getSession(false);
+        if (sesion != null) sesion.invalidate();
+        return "redirect:/login?eliminada";
     }
 }

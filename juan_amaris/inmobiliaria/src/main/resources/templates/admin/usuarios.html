@@ -29,7 +29,7 @@
             <td th:text="${u.googleId != null} ? 'Google y correo' : 'Correo'"></td>
             <td th:text="${inmueblesPorUsuario.getOrDefault(u.id, 0L)}"></td>
             <td th:text="${u.fechaAutorizacion != null} ? ${'Aceptó ' + #temporals.format(u.fechaAutorizacion, 'yyyy-MM-dd')} : 'Pendiente'"></td>
-            <td th:text="${u.bloqueado} ? 'Bloqueado' : 'Activo'"></td>
+            <td th:text="${u.eliminadaEn != null} ? 'Eliminada' : (${u.bloqueado} ? 'Bloqueado' : 'Activo')"></td>
         </tr>
         </tbody>
     </table>

@@ -13,6 +13,8 @@ public interface TokenRecuperacionRepository extends JpaRepository<TokenRecupera
     @EntityGraph(attributePaths = "usuario")
     Optional<TokenRecuperacion> findByHash(String hash);
 
+    void deleteByUsuario(Usuario usuario);
+
     long countByUsuarioAndCreadoEnAfter(Usuario usuario, LocalDateTime desde);
 
     List<TokenRecuperacion> findByUsuarioAndUsadoEnIsNull(Usuario usuario);

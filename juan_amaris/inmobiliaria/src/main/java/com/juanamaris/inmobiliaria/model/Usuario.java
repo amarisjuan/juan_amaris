@@ -64,6 +64,11 @@ public class Usuario {
     @Column(length = 64) private String textoAutorizacionHash;
     private java.time.LocalDateTime fechaRevocacion;
 
+    /** Cuando la persona eliminó su cuenta desde "Mi cuenta" (los datos quedan anonimizados). */
+    private java.time.LocalDateTime eliminadaEn;
+    public java.time.LocalDateTime getEliminadaEn() { return eliminadaEn; }
+    public void setEliminadaEn(java.time.LocalDateTime v) { this.eliminadaEn = v; }
+
     public java.time.LocalDateTime getFechaAutorizacion() { return fechaAutorizacion; }
     public void setFechaAutorizacion(java.time.LocalDateTime v) { this.fechaAutorizacion = v; }
     public String getVersionPolitica() { return versionPolitica; }
