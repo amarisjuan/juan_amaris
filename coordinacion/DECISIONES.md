@@ -3,6 +3,11 @@
 Registro de decisiones de producto con efecto legal. Más recientes arriba.
 Formato: fecha, decisión, razón, consulta relacionada, quién la confirmó.
 
+- **2026-12-28 — Hosting: Railway.** Plan Hobby (unos US$5 al mes, que incluyen US$5 de consumo; se puede poner límite
+  de gasto). Se publica desde GitHub con el `Dockerfile` de `juan_amaris/inmobiliaria`, disco permanente en `/datos` y
+  candado temporal (`APP_ACCESO_CLAVE`) hasta tener la política de datos y la revisión de JDoor. Se empieza con el
+  crédito de prueba. **Confirmó:** el usuario (fundador).
+
 - **2026-12-28 — Dominio nidalinmuebles.com comprado en Spaceship.** US$9.68 el primer año (renueva cerca de US$10.68),
   renovación automática y privacidad WHOIS incluidas; sin productos adicionales. **Confirmó:** el usuario (fundador).
 

@@ -99,4 +99,6 @@ cd juan_amaris/inmobiliaria
 
 ## Dominio
 - **nidalinmuebles.com** comprado en **Spaceship** el 2026-12-28 (1 año, renovación automática, privacidad WHOIS incluida).
+  Hosting decidido: **Railway** (`Dockerfile`, `railway.json`, perfil `prod`, volumen en `/datos`, candado `APP_ACCESO_CLAVE`,
+  primer admin con `APP_ADMIN_EMAIL`/`APP_ADMIN_CLAVE`).
   Pendiente: registros DNS de Brevo (remitente `no-responder@nidalinmuebles.com`) y apuntarlo al hosting.
