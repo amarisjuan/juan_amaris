@@ -95,4 +95,8 @@ cd juan_amaris/inmobiliaria
 2. Anuncios destacados pagos (pasarela: Wompi, ePayco o Mercado Pago).
 3. Verificación de propietarios.
 4. Producción: fotos en la nube (Cloudinary/S3), proveedor de mapas (MapTiler/Stadia),
-   política de tratamiento de datos (Ley 1581 de 2012), dominio .co y hosting.
+   política de tratamiento de datos (Ley 1581 de 2012) y hosting.
+
+## Dominio
+- **nidalinmuebles.com** comprado en **Spaceship** el 2026-12-28 (1 año, renovación automática, privacidad WHOIS incluida).
+  Pendiente: registros DNS de Brevo (remitente `no-responder@nidalinmuebles.com`) y apuntarlo al hosting.

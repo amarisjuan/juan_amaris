@@ -3,6 +3,9 @@
 Registro de decisiones de producto con efecto legal. Más recientes arriba.
 Formato: fecha, decisión, razón, consulta relacionada, quién la confirmó.
 
+- **2026-12-28 — Dominio nidalinmuebles.com comprado en Spaceship.** US$9.68 el primer año (renueva cerca de US$10.68),
+  renovación automática y privacidad WHOIS incluidas; sin productos adicionales. **Confirmó:** el usuario (fundador).
+
 - **2026-12-28 — Ingresar y registrarse con Google.**
   Gratis (solo openid, email y profile). Solo se aceptan correos verificados por Google; si ya hay una cuenta con ese
   correo se une una sola vez; otra cuenta de Google con el mismo correo se rechaza; cuentas y correos bloqueados no entran.
