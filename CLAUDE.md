@@ -103,4 +103,7 @@ cd juan_amaris/inmobiliaria
   primer admin con `APP_ADMIN_EMAIL`/`APP_ADMIN_CLAVE`).
   **En línea desde el 2026-12-28** en https://nidalinmuebles.com (CNAME `@` → Railway, con candado privado mientras no se
   abra al público). También responde en juanamaris-production.up.railway.app.
-  Pendiente: registros DNS de Brevo (remitente `no-responder@nidalinmuebles.com`), región US East, `www`, política de datos.
+  Brevo: dominio autenticado (DKIM, DMARC, subdominio de marca `em`). En Railway los correos salen por la **API HTTPS**
+  (`BREVO_API_KEY`, acceso restringido a "Emails transaccionales"); Railway bloquea SMTP en Trial/Hobby.
+  **La clave de Brevo vence el 2027-12-28** (o tras 90 días sin uso): renovarla antes.
+  Pendiente: región US East, `www`, política de datos y casilla de autorización antes de quitar el candado.
