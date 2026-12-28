@@ -438,7 +438,7 @@ select:disabled { background:var(--fondo); color:var(--gris); cursor:not-allowed
 
 /* Ingreso y registro: pantalla completa, panel de marca a la izquierda y formulario a la derecha */
 main.acceso { display:grid; grid-template-columns:minmax(320px, 42%) 1fr; min-height:calc(100vh - 62px); margin:0; max-width:none; width:100%; padding:0; background:var(--blanco); }
-.acceso-marca { background:var(--marca-900); color:#fff; padding:56px 6vw 40px; display:flex; flex-direction:column; justify-content:center; gap:20px; }
+.acceso-marca { background:linear-gradient(90deg, #0A2540 0%, #0B4A6F 55%, rgba(11,74,111,.55) 80%, rgba(255,255,255,0) 100%); color:#fff; padding:56px 6vw 40px; display:flex; flex-direction:column; justify-content:center; gap:20px; }
 .acceso-marca h2 { color:#fff; margin:0; font-size:2rem; line-height:1.2; max-width:420px; }
 .acceso-marca ul { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:18px; max-width:420px; }
 .acceso-marca li { display:flex; gap:12px; align-items:flex-start; line-height:1.45; color:#DCE7EF; font-size:1.05rem; }
@@ -450,7 +450,7 @@ main.acceso { display:grid; grid-template-columns:minmax(320px, 42%) 1fr; min-he
 .acceso-pie { margin:18px 0 0; text-align:center; }
 @media (max-width:860px) {
   main.acceso { grid-template-columns:1fr; min-height:0; }
-  .acceso-marca { padding:24px 20px; gap:12px; }
+  .acceso-marca { padding:24px 20px 40px; gap:12px; background:linear-gradient(180deg, #0A2540 0%, #0B4A6F 60%, rgba(255,255,255,0) 100%); }
   .acceso-marca h2 { font-size:1.4rem; }
   .acceso-marca ul { display:none; }
   .acceso-form { padding:24px 20px 32px; }
