@@ -93,11 +93,17 @@
     <p class="separador"><span>o con tu correo</span></p>
 </th:block></th:block>
 
-<label th:fragment="casillaDatos(texto)" class="casilla-datos">
-    <input type="checkbox" name="autorizo" value="true" required>
-    <span><th:block th:text="${texto}"></th:block>
-        <a th:href="@{/politica-de-datos}" target="_blank" rel="noopener">Leer la política de datos</a></span>
-</label>
+<div th:fragment="casillaDatos(texto)" class="casilla-datos">
+    <label class="casilla-linea">
+        <input type="checkbox" name="autorizo" value="true" required>
+        <span>Soy mayor de 18 años y acepto la <a th:href="@{/politica-de-datos}" target="_blank" rel="noopener">Política
+            de tratamiento de datos</a>.</span>
+    </label>
+    <details class="casilla-mas">
+        <summary>Leer más</summary>
+        <p th:text="${texto}"></p>
+    </details>
+</div>
 
 <svg th:fragment="ic(n)" class="ic" aria-hidden="true"><use th:href="@{'/img/iconos.svg#' + ${n}}"></use></svg>
 
