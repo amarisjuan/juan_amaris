@@ -16,6 +16,7 @@
 
     <nav class="accesos">
         <a th:href="@{/mis-inmuebles}"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg><span>Mis inmuebles</span></a>
+        <a th:href="@{/guardados}"><svg th:replace="~{fragmentos/base :: ic('corazon')}"></svg><span>Mis guardados</span></a>
         <a th:href="@{/mi-registro}"><svg th:replace="~{fragmentos/base :: ic('candado')}"></svg><span>Registro de anunciante</span></a>
         <a th:href="@{/companeros}"><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg><span>Compañeros de cuarto</span></a>
         <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"><svg th:replace="~{fragmentos/base :: ic('lista')}"></svg><span>Panel del administrador</span></a>

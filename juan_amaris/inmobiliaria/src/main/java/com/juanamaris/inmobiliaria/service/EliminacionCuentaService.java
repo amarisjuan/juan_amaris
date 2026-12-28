@@ -28,6 +28,8 @@ public class EliminacionCuentaService {
     private final TokenRecuperacionRepository tokens;
     private final AlmacenFotosService fotos;
     private final PasswordEncoder encoder;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.juanamaris.inmobiliaria.repository.FavoritoRepository favoritos;
 
     public EliminacionCuentaService(UsuarioRepository usuarios, InmuebleRepository inmuebles, CompaneroRepository companeros,
                                     TokenRecuperacionRepository tokens, AlmacenFotosService fotos, PasswordEncoder encoder) {
@@ -45,10 +47,12 @@ public class EliminacionCuentaService {
         if ("ADMIN".equals(u.getRol())) throw new IllegalStateException("La cuenta de administrador no se puede eliminar desde aquí.");
         for (var i : inmuebles.findByPropietarioOrderByFechaPublicacionDesc(u)) {
             i.getFotos().forEach(fotos::eliminar);
+            favoritos.borrarDeInmueble(i);
             inmuebles.delete(i);
         }
         companeros.deleteAll(companeros.findByAutorOrderByFechaPublicacionDesc(u));
         tokens.deleteByUsuario(u);
+        favoritos.borrarDeUsuario(u);
         LocalDateTime ahora = LocalDateTime.now();
         u.setEmail("eliminada-" + u.getId() + "@cuenta-eliminada.invalid");
         u.setNombres("Cuenta");

@@ -19,6 +19,11 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class BusquedaController {
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.juanamaris.inmobiliaria.service.FavoritoService favoritos;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.juanamaris.inmobiliaria.repository.UsuarioRepository usuariosRepo;
+
 
     private final InmuebleService service;
     private final UniversidadService universidades;
@@ -103,7 +108,7 @@ public class BusquedaController {
     }
 
     @GetMapping("/inmuebles/{id:\\d+}")
-    public String detalle(@PathVariable Long id, Model model) {
+    public String detalle(@PathVariable Long id, Model model, java.security.Principal yo) {
         Inmueble i = service.detallePublico(id);
         actividad.registrar(TipoEvento.VER_INMUEBLE, String.valueOf(id));
         model.addAttribute("inmueble", i);
@@ -111,6 +116,8 @@ public class BusquedaController {
         Universidad u = i.getUniversidadCercana();
         model.addAttribute("puntoUniversidad", u != null && u.isUbicada() ? PuntoMapa.de(u) : null);
         model.addAttribute("distanciaUniversidad", ubicacion.distanciaAproximada(i, u));
+        model.addAttribute("guardado", yo != null && favoritos.guardado(
+                usuariosRepo.findByEmailIgnoreCase(yo.getName()).orElse(null), id));
         return "inmuebles/detalle";
     }
 }

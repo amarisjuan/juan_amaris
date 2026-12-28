@@ -932,4 +932,28 @@ class InmobiliariaApplicationTests {
         org.junit.jupiter.api.Assertions.assertEquals("3000000000", anon.getCelular());
         org.junit.jupiter.api.Assertions.assertTrue(inmuebles.findById(i.getId()).isEmpty());
     }
+
+    @Test
+    void unUsuarioGuardaYQuitaInmueblesDeSusGuardados() throws Exception {
+        var dueno = crearUsuario("dueno.fav@test.co");
+        crearUsuario("fan@test.co");
+        var i = crearInmueble(dueno, "Apartamento para guardar");
+        mvc.perform(post("/guardados/" + i.getId()).with(csrf())).andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrlPattern("**/login"));
+        mvc.perform(post("/guardados/" + i.getId()).with(csrf()).with(como("fan@test.co")))
+                .andExpect(redirectedUrl("/inmuebles/" + i.getId()));
+        mvc.perform(get("/guardados").with(como("fan@test.co"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Apartamento para guardar")));
+        mvc.perform(get("/inmuebles/" + i.getId()).with(como("fan@test.co")))
+                .andExpect(content().string(containsString("Guardado")));
+        mvc.perform(post("/guardados/" + i.getId()).with(csrf()).with(como("fan@test.co")).param("volver", "guardados"))
+                .andExpect(redirectedUrl("/guardados"));
+        mvc.perform(get("/guardados").with(como("fan@test.co")))
+                .andExpect(content().string(not(containsString("Apartamento para guardar"))));
+        // Si el dueño elimina el inmueble estando guardado, no falla
+        mvc.perform(post("/guardados/" + i.getId()).with(csrf()).with(como("fan@test.co")));
+        mvc.perform(post("/inmuebles/" + i.getId() + "/eliminar").with(csrf()).with(como("dueno.fav@test.co")))
+                .andExpect(status().is3xxRedirection());
+        org.junit.jupiter.api.Assertions.assertTrue(inmuebles.findById(i.getId()).isEmpty());
+    }
 }

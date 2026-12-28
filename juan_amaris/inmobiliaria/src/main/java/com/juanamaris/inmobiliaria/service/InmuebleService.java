@@ -22,6 +22,8 @@ public class InmuebleService {
 
     private final InmuebleRepository repo;
     private final AlmacenFotosService fotos;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.juanamaris.inmobiliaria.repository.FavoritoRepository favoritos;
     private final UbicacionPrivadaService ubicacion;
     private final int maxFotos;
 
@@ -174,6 +176,7 @@ public class InmuebleService {
     public void eliminar(Long id, Usuario u) {
         Inmueble i = paraEditar(id, u);
         i.getFotos().forEach(fotos::eliminar);
+        favoritos.borrarDeInmueble(i);
         repo.delete(i);
     }
 

@@ -80,13 +80,16 @@ alianzas con oficinas de bienestar universitario.
   Ingreso y registro con panel de marca (`accesoMarca`). **Eliminar mi cuenta** (`EliminacionCuentaService`): pide escribir
   ELIMINAR (+ contraseña si no es cuenta de Google); borra inmuebles, fotos, compañeros y tokens y anonimiza el usuario
   (`eliminadaEn`, bloqueado); conserva prueba de autorización, registro de anunciante y reportes según la política. El ADMIN no puede.
+- **Guardados (favoritos)**: botón "Guardar" en el detalle, página `/guardados` (máx. 100, solo inmuebles visibles;
+  `Favorito`, `FavoritoService`). Al eliminar un inmueble o una cuenta se borran sus favoritos. Alertas por correo: pendientes
+  (necesitan autorización aparte en la política, Argenis).
 - Datos demo: usuario `admin@inmobiliaria.co` / `admin123` (cambiar antes de producción).
 
 ## Comandos
 ```bash
 cd juan_amaris/inmobiliaria
 ./mvnw spring-boot:run   # http://localhost:8080
-./mvnw test              # 60 pruebas con MockMvc
+./mvnw test              # 61 pruebas con MockMvc
 ```
 
 ## Cuidado (errores ya vistos)
@@ -103,7 +106,7 @@ cd juan_amaris/inmobiliaria
 - Rutas públicas nuevas (estáticos, páginas) hay que agregarlas en `config/SeguridadConfig.java`.
 
 ## Próximos pasos sugeridos
-1. Favoritos y alertas por correo/WhatsApp.
+1. Alertas por correo/WhatsApp (los favoritos ya están).
 2. Anuncios destacados pagos (pasarela: Wompi, ePayco o Mercado Pago).
 3. Verificación de propietarios.
 4. Producción: fotos en la nube (Cloudinary/S3), proveedor de mapas (MapTiler/Stadia),

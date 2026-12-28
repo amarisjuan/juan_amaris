@@ -554,3 +554,17 @@ main.mis { max-width:1040px; padding-top:28px; }
 .eliminar-detalle[open] summary { display:none; }
 .boton.peligro { background:#B42318; color:#fff !important; border:1px solid #B42318; }
 .boton.peligro:hover { background:#912018; }
+
+/* Guardar (favoritos) */
+.titulo-guardar { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; }
+.titulo-guardar h1 { margin-right:auto; }
+.guardar-form { margin:6px 0 0; flex:none; }
+.boton-guardar { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--borde); background:var(--blanco); color:var(--marca-900); font-weight:600; font:inherit; }
+.boton-guardar .ic { width:20px; height:20px; color:var(--marca); }
+.boton-guardar:hover { border-color:var(--marca); }
+.boton-guardar.activo { background:var(--acento-100); border-color:var(--acento); color:var(--acento-texto); }
+.boton-guardar.activo .ic { fill:var(--acento); color:var(--acento-700); }
+.guardado { display:flex; flex-direction:column; gap:6px; }
+.guardado form { margin:0; text-align:right; }
+.quitar-guardado { font-size:.88rem; color:var(--gris); }

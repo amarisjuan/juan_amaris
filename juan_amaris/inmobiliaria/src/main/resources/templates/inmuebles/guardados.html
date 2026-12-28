@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Mis guardados')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="mis">
+    <div class="mis-cabecera">
+        <div>
+            <h1>Mis guardados</h1>
+            <p class="ayuda">Los inmuebles que guardaste para ver después. Si el anunciante lo pausa o lo elimina, deja de aparecer aquí.</p>
+        </div>
+        <a class="boton secundario" th:href="@{/}">Seguir buscando</a>
+    </div>
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+    <section th:if="${inmuebles.empty}" class="mis-vacio">
+        <span class="mis-vacio-icono"><svg th:replace="~{fragmentos/base :: ic('corazon')}"></svg></span>
+        <h2>Aún no has guardado inmuebles</h2>
+        <p>Cuando veas uno que te guste, toca <strong>Guardar</strong> en su página y aparecerá aquí.</p>
+        <a class="boton" th:href="@{/}">Buscar inmuebles</a>
+    </section>
+    <div class="tarjetas" th:unless="${inmuebles.empty}">
+        <div class="guardado" th:each="i : ${inmuebles}">
+            <th:block th:replace="~{fragmentos/base :: tarjeta(${i})}"></th:block>
+            <form th:action="@{/guardados/{id}(id=${i.id})}" method="post">
+                <input type="hidden" name="volver" value="guardados">
+                <button class="enlace quitar-guardado" type="submit">Quitar de guardados</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -15,6 +15,11 @@ public interface InmuebleRepository extends JpaRepository<Inmueble, Long>, JpaSp
 
     long countByActivoTrue();
 
+    /** Para "Mis guardados": con todo lo que usa la tarjeta. */
+    @EntityGraph(attributePaths = {"fotos", "propietario", "universidadCercana"})
+    @org.springframework.data.jpa.repository.Query("select distinct i from Inmueble i where i.id in :ids")
+    List<Inmueble> conDetalle(java.util.Collection<Long> ids);
+
     /** Cuántos inmuebles tiene cada propietario: [usuarioId, total]. Para la lista de usuarios del administrador. */
     @org.springframework.data.jpa.repository.Query("select i.propietario.id, count(i) from Inmueble i group by i.propietario.id")
     List<Object[]> contarPorPropietario();

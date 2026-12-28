@@ -33,7 +33,15 @@
     <div class="detalle-columnas">
         <section>
             <span class="etiqueta" th:text="${i.operacion.etiqueta} + ' · ' + ${i.tipo.etiqueta}"></span>
-            <h1 th:text="${i.titulo}"></h1>
+            <div class="titulo-guardar">
+                <h1 th:text="${i.titulo}"></h1>
+                <form th:action="@{/guardados/{id}(id=${i.id})}" method="post" class="guardar-form">
+                    <button type="submit" class="boton-guardar" th:classappend="${guardado} ? 'activo'"
+                            th:attr="aria-pressed=${guardado}">
+                        <svg th:replace="~{fragmentos/base :: ic('corazon')}"></svg>
+                        <span th:text="${guardado} ? 'Guardado' : 'Guardar'">Guardar</span></button>
+                </form>
+            </div>
             <p class="ubicacion" th:text="${i.barrio != null ? i.barrio + ', ' + i.ciudad : i.ciudad}"></p>
             <p class="estudiante grande" th:if="${i.universidadCercana}"><svg th:replace="~{fragmentos/base :: ic('gorro')}"></svg>
                 <span th:text="${i.universidadCercana != null ? 'Cerca de ' : ''}"></span><strong
