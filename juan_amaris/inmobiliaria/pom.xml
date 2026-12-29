@@ -30,6 +30,14 @@
         <!-- Leaflet (mapas) servido desde la propia app, sin depender de un CDN -->
         <dependency><groupId>org.webjars.npm</groupId><artifactId>leaflet</artifactId><version>1.9.4</version></dependency>
         <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>runtime</scope></dependency>
+        <!-- Fotos en la nube: cualquier almacenamiento compatible con S3 (Railway Buckets, Cloudflare R2, AWS S3) -->
+        <dependency><groupId>software.amazon.awssdk</groupId><artifactId>s3</artifactId><version>2.61.8</version>
+            <exclusions>
+                <exclusion><groupId>software.amazon.awssdk</groupId><artifactId>netty-nio-client</artifactId></exclusion>
+                <exclusion><groupId>software.amazon.awssdk</groupId><artifactId>apache-client</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency><groupId>software.amazon.awssdk</groupId><artifactId>url-connection-client</artifactId><version>2.61.8</version></dependency>
         <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
         <dependency><groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId><scope>runtime</scope></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-devtools</artifactId><scope>runtime</scope><optional>true</optional></dependency>

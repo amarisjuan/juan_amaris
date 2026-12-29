@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** Sirve las fotos subidas en /fotos/{archivo}. */
+/** Interceptores del portal. Las fotos las sirve FotosController. */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
@@ -24,11 +24,5 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(org.springframework.web.servlet.config.annotation.InterceptorRegistry registry) {
         registry.addInterceptor(new ContadorVisitas(actividad));
         registry.addInterceptor(new SesionBloqueada(usuarios));
-    }
-
-    @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/fotos/**")
-                .addResourceLocations(fotos.getCarpeta().toUri().toString());
     }
 }
