@@ -124,5 +124,8 @@ cd juan_amaris/inmobiliaria
   **Base de datos en producción: PostgreSQL de Railway** (US East, variable `DATABASE_URL=${{Postgres.DATABASE_URL}}`,
   red privada) desde el 2026-12-28; el volumen `/datos` guarda las fotos y la H2 vieja como respaldo.
   Pendiente: pasar juan_amaris a US East (la base ya está ahí), `www`, respaldos automáticos de Postgres. Antes de quitar el candado: revisar la política publicada.
+  **Términos y condiciones:** borrador de Argenis en `legal/.tmp/terminos_condiciones.md` (responsable "Nidal Inmuebles",
+  empresa sin NIT aún; plazos aceptados). Se publican después: faltan fecha de vigencia, NIT, dirección, teléfono y el
+  procedimiento del art. 53 (abogado). Luego: página `/terminos`, casilla en registro y enlace en el pie.
   Pendiente legal: nombre del responsable (persona natural o empresa), teléfono y dirección física en la política
   (Decreto 1377 art. 13), revisión de abogado, eliminar cuenta desde "Mi cuenta", acuerdos DPA con Railway y Brevo.
