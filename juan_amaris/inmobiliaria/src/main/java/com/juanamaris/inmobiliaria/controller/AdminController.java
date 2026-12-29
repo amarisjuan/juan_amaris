@@ -34,7 +34,9 @@ public class AdminController {
     }
 
     @GetMapping
-    public String inicio(Model model) {
+    public String inicio(Model model, jakarta.servlet.http.HttpServletRequest req) {
+        // Para comprobar que el portal ve la IP real del visitante (y no la del proxy de Railway)
+        model.addAttribute("ipVista", req.getRemoteAddr());
         var inmuebles = panel.rendimientoInmuebles();
         model.addAttribute("periodos", panel.periodos());
         model.addAttribute("totales", panel.totales());

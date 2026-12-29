@@ -10,6 +10,7 @@
         <p class="ayuda en-vivo" id="estado-vivo"><span class="punto-vivo" aria-hidden="true"></span>
             <span id="texto-vivo">En vivo</span> · <span th:text="${#temporals.format(hoy, 'd ''de'' MMMM yyyy', new java.util.Locale('es','CO'))}"></span>
             · actualizado a las <span id="hora-vivo"></span></p>
+        <p class="ayuda">Su IP vista por el portal: <strong th:text="${ipVista}"></strong></p>
     </div>
     <div id="panel-vivo">
         <p class="alerta aviso" th:if="${reportesPendientes > 0}"><svg th:replace="~{fragmentos/base :: ic('bandera')}"></svg>
