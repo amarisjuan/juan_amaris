@@ -87,7 +87,12 @@ input:focus, select:focus, textarea:focus { outline:2px solid var(--marca); outl
 .formulario { display:flex; flex-direction:column; gap:14px; background:var(--blanco); border:1px solid var(--borde);
               border-radius:var(--radio); padding:18px; }
 .formulario label { display:flex; flex-direction:column; gap:6px; font-weight:600; }
-fieldset { border:1px solid var(--borde); border-radius:var(--radio-sm); display:flex; flex-direction:column; gap:10px; }
+fieldset { border:1px solid var(--borde); border-radius:var(--radio-sm); display:flex; flex-direction:column; gap:10px;
+           margin:0; padding:12px 14px 14px; min-width:0; }
+/* Los nombres largos de universidades no deben estirar la caja fuera del formulario */
+.formulario select, .formulario input { max-width:100%; min-width:0; }
+.formulario .dos > *, .formulario .cuatro > * { min-width:0; }
+.no-se { font-size:.85rem; color:var(--gris); }
 legend { font-weight:700; color:var(--marca-900); display:flex; align-items:center; gap:6px; padding:0 4px; }
 legend .ic { color:var(--marca); }
 fieldset.estudiantes { background:var(--acento-100); border-color:#F3D9AE; }
@@ -568,3 +573,5 @@ main.mis { max-width:1040px; padding-top:28px; }
 .guardado { display:flex; flex-direction:column; gap:6px; }
 .guardado form { margin:0; text-align:right; }
 .quitar-guardado { font-size:.88rem; color:var(--gris); }
+
+.campo-area { display:flex; flex-direction:column; gap:6px; min-width:0; }

@@ -38,7 +38,7 @@ public class SeguridadConfig {
                 .referrerPolicy(r -> r.policy(org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                 .permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(self), payment=()"))
                 .contentSecurityPolicy(c -> c.policyDirectives("default-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; "
-                        + "script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; "
+                        + "script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://nominatim.openstreetmap.org; "
                         + "frame-ancestors 'none'; form-action 'self' https://accounts.google.com; base-uri 'self'; object-src 'none'")
                         .reportOnly()));
         http.authorizeHttpRequests(auth -> auth

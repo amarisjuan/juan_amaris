@@ -40,7 +40,8 @@ alianzas con oficinas de bienestar universitario.
   Cuentas sin autorización vigente van a `/autorizacion` (`SesionBloqueada`). Si cambia el texto, subir `VERSION`.
 - **Seguridad del ingreso** (JDoor; informe 001 solo local, no se sube): en `prod` la IP real sale de la derecha de
   `X-Forwarded-For` (`forward-headers-strategy=native`); el panel muestra "Su IP vista por el portal" para comprobarlo. máx. 5 intentos fallidos por cuenta y 30 por IP en 15 min (`IntentosIngreso`, en memoria),
-  sesión de 30 min, cookie HttpOnly/SameSite=Lax (`APP_COOKIE_SEGURA=true` en producción), contraseñas 8-64 sin las
+  sesión de 30 min guardada en la base (Spring Session JDBC, tablas `SPRING_SESSION*`: no se cierra al publicar una versión;
+  las pruebas MockMvc la excluyen), cookie HttpOnly/SameSite=Lax (`APP_COOKIE_SEGURA=true` en producción), contraseñas 8-64 sin las
   comunes de `datos/contrasenas_comunes.txt` (`ValidadorContrasena`). Spring Boot 3.5.16 + Tomcat 10.1.61.
 - Publicar, editar, pausar y eliminar inmuebles con hasta 10 fotos (máx. 20 inmuebles por cuenta, salvo ADMIN). Fotos en `uploads/`
   o, si hay variables `FOTOS_S3_*` (bucket compatible con S3: Railway Buckets, R2, AWS), en la nube bajo `fotos/`

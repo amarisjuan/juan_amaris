@@ -13,6 +13,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /** Con credenciales de Google (de prueba): aparece el botón y lleva a Google con los permisos mínimos. */
 @SpringBootTest(properties = {
+        // MockMvc usa sesiones simuladas: aquí se prueban sin Spring Session JDBC (en el portal real sí se usa)
+        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.session.SessionAutoConfiguration",
         "spring.datasource.url=jdbc:h2:mem:google;DB_CLOSE_DELAY=-1",
         "app.uploads.dir=target/test-uploads",
         "spring.mail.username=",

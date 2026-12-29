@@ -16,6 +16,8 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = {
+        // MockMvc usa sesiones simuladas: aquí se prueban sin Spring Session JDBC (en el portal real sí se usa)
+        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.session.SessionAutoConfiguration",
         "spring.datasource.url=jdbc:h2:mem:test;DB_CLOSE_DELAY=-1",
         "app.uploads.dir=target/test-uploads",
         // Las pruebas nunca envían correos reales, aunque exista un .env con credenciales.

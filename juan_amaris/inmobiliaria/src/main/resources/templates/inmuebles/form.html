@@ -51,7 +51,10 @@
         </div>
 
         <div class="cuatro">
-            <label>Área (m²) <input type="number" min="0" th:field="*{areaM2}"></label>
+            <div class="campo-area">
+                <label>Área (m²) <input type="number" min="0" th:field="*{areaM2}" placeholder="Opcional"></label>
+                <label class="check no-se"><input type="checkbox" id="sinArea"> No sé el área</label>
+            </div>
             <label>Habitaciones <input type="number" min="0" th:field="*{habitaciones}"></label>
             <label>Baños <input type="number" min="0" th:field="*{banos}"></label>
             <label>Parqueaderos <input type="number" min="0" th:field="*{parqueaderos}"></label>
@@ -203,28 +206,53 @@
                     if (u) mapa.setView([u.lat, u.lng], 13);
                 });
 
+                // Ubicación actual en dos pasos: primero una aproximada rápida (red/wifi), luego la precisa (GPS)
+                // durante máx. 15 s. Así el pin aparece en 1-2 segundos en vez de esperar al GPS.
                 $('mi-ubicacion').addEventListener('click', () => {
                     if (!navigator.geolocation) return alert('Tu navegador no permite obtener la ubicación');
-                    navigator.geolocation.getCurrentPosition(
-                        pos => {
-                            const punto = L.latLng(pos.coords.latitude, pos.coords.longitude);
-                            ponerPin(punto, true);
-                            // Si no hay dirección escrita, la completamos con la de tu ubicación actual
-                            const campo = $('direccion-privada');
-                            if (!campo.value.trim()) {
-                                fetch('https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&accept-language=es&lat='
-                                        + punto.lat + '&lon=' + punto.lng)
-                                    .then((r) => r.json())
-                                    .then((j) => {
-                                        const a = j.address || {};
-                                        const via = [a.road, a.house_number].filter(Boolean).join(' ');
-                                        const partes = [via, a.neighbourhood || a.suburb, a.city || a.town || a.village].filter(Boolean);
-                                        if (partes.length) campo.value = partes.join(', ');
-                                    })
-                                    .catch(() => {});
-                            }
-                        },
-                        () => alert('No pudimos obtener tu ubicación. Haz clic en el mapa.'));
+                    const boton = $('mi-ubicacion'), texto = boton.textContent;
+                    let mejor = null, vigilancia = null, corte = null, direccionPedida = false;
+                    boton.disabled = true; boton.textContent = 'Buscando tu ubicación...';
+                    const terminar = () => {
+                        if (vigilancia !== null) navigator.geolocation.clearWatch(vigilancia);
+                        clearTimeout(corte); vigilancia = null;
+                        boton.disabled = false; boton.textContent = texto;
+                    };
+                    const completarDireccion = (punto) => {
+                        const campo = $('direccion-privada');
+                        if (direccionPedida || campo.value.trim()) return;
+                        direccionPedida = true;
+                        fetch('https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&accept-language=es&lat='
+                                + punto.lat + '&lon=' + punto.lng)
+                            .then((r) => r.json())
+                            .then((j) => {
+                                const a = j.address || {};
+                                const via = [a.road, a.house_number].filter(Boolean).join(' ');
+                                const partes = [via, a.neighbourhood || a.suburb, a.city || a.town || a.village].filter(Boolean);
+                                if (partes.length && !campo.value.trim()) campo.value = partes.join(', ');
+                            })
+                            .catch(() => {});
+                    };
+                    const usar = (pos) => {
+                        if (mejor && pos.coords.accuracy >= mejor.coords.accuracy) return;
+                        mejor = pos;
+                        const punto = L.latLng(pos.coords.latitude, pos.coords.longitude);
+                        ponerPin(punto, true);
+                        if (pos.coords.accuracy <= 100) completarDireccion(punto);
+                        if (pos.coords.accuracy <= 30) terminar();
+                    };
+                    navigator.geolocation.getCurrentPosition(usar, () => {}, { enableHighAccuracy: false, maximumAge: 300000, timeout: 5000 });
+                    vigilancia = navigator.geolocation.watchPosition(usar, (err) => {
+                        if (!mejor) alert(err.code === 1
+                            ? 'Para usar tu ubicación, permite el acceso a la ubicación en el navegador. También puedes hacer clic en el mapa.'
+                            : 'No pudimos obtener tu ubicación. Haz clic en el mapa o escribe la dirección.');
+                        terminar();
+                    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+                    corte = setTimeout(() => {
+                        if (mejor) completarDireccion(L.latLng(mejor.coords.latitude, mejor.coords.longitude));
+                        else alert('Tu ubicación está tardando. Haz clic en el mapa o escribe la dirección.');
+                        terminar();
+                    }, 15000);
                 });
 
                 $('quitar-ubicacion').addEventListener('click', () => {
@@ -255,6 +283,14 @@
 
         <button type="submit" class="boton" th:text="${inmueble.id == null ? 'Publicar' : 'Guardar cambios'}"></button>
     </form>
+    <script>
+        // "No sé el área": deja el campo vacío y sin enviar (el área es opcional)
+        (function () {
+            var c = document.getElementById('sinArea'), a = document.getElementById('areaM2');
+            if (!c || !a) return;
+            c.addEventListener('change', function () { a.disabled = c.checked; if (c.checked) a.value = ''; });
+        })();
+    </script>
 <script th:src="@{/js/geo.js}"></script>
 <script th:inline="javascript">
     Geo.enlazar({
