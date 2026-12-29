@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"></head>
+<body style="margin:0;background:#F4F7FA;font-family:Arial,Helvetica,sans-serif;color:#0A2540;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F7FA;padding:24px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid #DCE5EC;">
+    <tr><td style="background:#0B4A6F;padding:18px 24px;border-bottom:4px solid #E9A23B;">
+        <span style="color:#FFFFFF;font-size:20px;font-weight:bold;">Nidal Inmuebles</span></td></tr>
+    <tr><td style="padding:24px 24px 8px;">
+        <p style="margin:0 0 10px;font-size:16px;">Hola<span th:if="${nombre != ''}" th:text="' ' + ${nombre}"></span>,</p>
+        <p style="margin:0 0 16px;font-size:15px;line-height:1.5;">Se publicaron inmuebles que coinciden con tu alerta
+            <strong th:text="${resumen}"></strong>:</p>
+    </td></tr>
+    <tr th:each="i : ${inmuebles}"><td style="padding:0 24px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #DCE5EC;border-radius:10px;">
+            <tr><td style="padding:14px 16px;">
+                <p style="margin:0 0 4px;font-size:17px;font-weight:bold;color:#0A2540;" th:text="${i.precio}"></p>
+                <p style="margin:0 0 4px;font-size:15px;font-weight:bold;" th:text="${i.titulo}"></p>
+                <p style="margin:0 0 10px;font-size:14px;color:#55687A;" th:text="${i.lugar}"></p>
+                <a th:href="${i.enlace}" style="display:inline-block;background:#0B4A6F;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:9px 16px;border-radius:8px;font-size:14px;">Ver inmueble</a>
+            </td></tr>
+        </table>
+    </td></tr>
+    <tr><td style="padding:6px 24px 22px;font-size:13px;color:#55687A;line-height:1.5;">
+        Antes de pagar, visita el inmueble y firma un contrato. No consignes "reservas" ni anticipos.
+    </td></tr>
+    <tr><td style="background:#F4F7FA;padding:14px 24px;font-size:12px;color:#7A8D9C;line-height:1.6;">
+        Recibes este correo porque creaste la alerta "<span th:text="${resumen}"></span>" en Nidal Inmuebles y autorizaste los avisos.
+        <a th:href="${baja}" style="color:#0B4A6F;">Dejar de recibir esta alerta</a> ·
+        <a th:href="${enlace}" style="color:#0B4A6F;">Ver o borrar mis alertas</a> ·
+        <a th:href="${politica}" style="color:#0B4A6F;">Política de datos</a>
+    </td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>

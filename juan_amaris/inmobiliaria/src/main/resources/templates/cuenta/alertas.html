@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Mis alertas')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="mis">
+    <div class="mis-cabecera">
+        <div>
+            <h1>Mis alertas</h1>
+            <p class="ayuda">Te avisamos por correo cuando se publique un inmueble que coincida. Máximo un correo al día por alerta.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+
+    <section class="caja alerta-nueva" th:if="${#lists.size(alertas) < maximo}">
+        <h2>Crear una alerta</h2>
+        <form th:action="@{/alertas}" method="post" class="formulario formulario-plano">
+            <div class="dos">
+                <label>Ciudad
+                    <select id="al-ciudad" name="ciudad" required>
+                        <option value="">Elige la ciudad...</option>
+                        <optgroup th:each="d : ${municipios}" th:label="${d.key}">
+                            <option th:each="m : ${d.value}" th:value="${m.nombre()}" th:text="${m.nombre()}"
+                                    th:selected="${pCiudad == m.nombre()}"></option>
+                        </optgroup>
+                    </select></label>
+                <label>Cerca de la universidad (opcional)
+                    <select id="al-universidad" name="universidad" th:attr="data-seleccionada=${pUniversidad}"></select></label>
+            </div>
+            <div class="tres">
+                <label>Operación
+                    <select name="operacion">
+                        <option value="">Arriendo o venta</option>
+                        <option th:each="o : ${operaciones}" th:value="${o}" th:text="${o.etiqueta}" th:selected="${pOperacion == o}"></option>
+                    </select></label>
+                <label>Tipo
+                    <select name="tipo">
+                        <option value="">Cualquier tipo</option>
+                        <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}" th:selected="${pTipo == t}"></option>
+                    </select></label>
+                <label>Precio máximo (opcional)
+                    <input type="number" name="precioMax" min="0" step="50000" placeholder="Ej: 900000" th:value="${pPrecioMax}"></label>
+            </div>
+            <div class="casilla-datos" th:unless="${autorizada}">
+                <label class="check"><input type="checkbox" name="autorizo" value="true">
+                    <span><span th:text="${textoAutorizacion}"></span> <a th:href="@{/politica-de-datos#alertas}" target="_blank">Política de datos</a></span></label>
+                <details class="casilla-mas"><summary>Leer más</summary><p th:text="${leerMas}"></p></details>
+            </div>
+            <button class="boton" type="submit">Crear alerta</button>
+        </form>
+    </section>
+    <p class="ayuda" th:unless="${#lists.size(alertas) < maximo}" th:text="'Tienes ' + ${maximo} + ' alertas, el máximo. Borra alguna para crear otra.'"></p>
+
+    <section class="caja" th:unless="${alertas.empty}">
+        <h2>Tus alertas</h2>
+        <ul class="lista-alertas">
+            <li th:each="a : ${alertas}">
+                <span class="alerta-icono"><svg th:replace="~{fragmentos/base :: ic('campana')}"></svg></span>
+                <div>
+                    <strong th:text="${a.resumen}"></strong>
+                    <span class="ayuda" th:text="'Creada el ' + ${#temporals.format(a.creada, 'dd/MM/yyyy')}
+                        + (${a.ultimoEnvio != null} ? ' · último aviso el ' + ${#temporals.format(a.ultimoEnvio, 'dd/MM/yyyy')} : ' · aún sin avisos')"></span>
+                </div>
+                <form th:action="@{/alertas/{id}/eliminar(id=${a.id})}" method="post">
+                    <button class="boton peligro-suave" type="submit">Borrar</button>
+                </form>
+            </li>
+        </ul>
+        <form th:action="@{/alertas/eliminar-todas}" method="post" onsubmit="return confirm('¿Borrar todas tus alertas? Dejarás de recibir estos correos.')">
+            <button class="enlace" type="submit">Dejar de recibir todas</button>
+        </form>
+    </section>
+</main>
+<script th:src="@{/js/geo.js}"></script>
+<script th:inline="javascript">
+    Geo.enlazar({
+        ciudad: document.getElementById('al-ciudad'),
+        universidad: document.getElementById('al-universidad'),
+        universidades: /*[[${universidadesGeo}]]*/ {},
+        barrios: {},
+        textoVacio: 'Cualquier universidad'
+    });
+</script>
+<footer th:replace="~{fragmentos/base :: pie}"></footer>
+</body>
+</html>

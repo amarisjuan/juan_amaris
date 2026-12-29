@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Dejar de recibir alertas')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="mis">
+    <section class="caja baja-alerta">
+        <th:block th:if="${hecho == null}">
+            <th:block th:if="${valido}">
+                <h1>Dejar de recibir esta alerta</h1>
+                <p>Alerta: <strong th:text="${resumen}"></strong></p>
+                <form th:action="@{/alertas/baja}" method="post">
+                    <input type="hidden" name="t" th:value="${token}">
+                    <button class="boton" type="submit">Dejar de recibir esta alerta</button>
+                    <button class="boton secundario" type="submit" name="todas" value="true">Dejar de recibir todas</button>
+                </form>
+            </th:block>
+            <th:block th:unless="${valido}">
+                <h1>Este enlace ya no sirve</h1>
+                <p>La alerta ya se borró, o el enlace es de un correo anterior (cada aviso trae uno nuevo). Usa el enlace del
+                    correo más reciente, entra a <a th:href="@{/alertas}">Mis alertas</a> o escríbenos a nidalinmuebles@gmail.com.</p>
+            </th:block>
+        </th:block>
+        <th:block th:if="${hecho != null}">
+            <th:block th:if="${hecho}">
+                <h1>Listo</h1>
+                <p th:text="${todas} ? 'Borramos todas tus alertas y retiramos tu autorización. Ya no recibirás estos correos.'
+                    : 'Ya no recibirás esta alerta.'"></p>
+            </th:block>
+            <th:block th:unless="${hecho}">
+                <h1>Este enlace ya no sirve</h1>
+                <p>Entra a <a th:href="@{/alertas}">Mis alertas</a> o escríbenos a nidalinmuebles@gmail.com.</p>
+            </th:block>
+        </th:block>
+    </section>
+</main>
+<footer th:replace="~{fragmentos/base :: pie}"></footer>
+</body>
+</html>

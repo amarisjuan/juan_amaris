@@ -26,6 +26,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class InmobiliariaApplicationTests {
 
     @Autowired MockMvc mvc;
+    @Autowired com.juanamaris.inmobiliaria.service.AlertaService alertaService;
+    @Autowired com.juanamaris.inmobiliaria.repository.AlertaRepository alertasRepo;
+    @org.springframework.test.context.bean.override.mockito.MockitoSpyBean
+    com.juanamaris.inmobiliaria.service.CorreoService correoEspia;
     @Autowired com.juanamaris.inmobiliaria.repository.UniversidadRepository universidades;
 
     @Test
@@ -854,7 +858,7 @@ class InmobiliariaApplicationTests {
                 .andExpect(redirectedUrl("/login"));
         var u = usuariosRepo.findByEmailIgnoreCase("con.casilla@test.co").orElseThrow();
         org.junit.jupiter.api.Assertions.assertNotNull(u.getFechaAutorizacion());
-        org.junit.jupiter.api.Assertions.assertEquals("1.0", u.getVersionPolitica());
+        org.junit.jupiter.api.Assertions.assertEquals(com.juanamaris.inmobiliaria.service.AutorizacionDatos.VERSION, u.getVersionPolitica());
         org.junit.jupiter.api.Assertions.assertEquals("REGISTRO_CORREO", u.getCanalAutorizacion());
         org.junit.jupiter.api.Assertions.assertEquals(64, u.getTextoAutorizacionHash().length());
     }
@@ -957,5 +961,71 @@ class InmobiliariaApplicationTests {
         mvc.perform(post("/inmuebles/" + i.getId() + "/eliminar").with(csrf()).with(como("dueno.fav@test.co")))
                 .andExpect(status().is3xxRedirection());
         org.junit.jupiter.api.Assertions.assertTrue(inmuebles.findById(i.getId()).isEmpty());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void unaAlertaPideAutorizacionAparteAvisaUnaVezYSeDaDeBajaConElEnlace() throws Exception {
+        var fan = crearUsuario("alerta.fan@test.co");
+        var dueno = crearUsuario("alerta.dueno@test.co");
+        // Sin marcar la casilla no se crea
+        mvc.perform(post("/alertas").with(csrf()).with(como("alerta.fan@test.co")).param("ciudad", "Montería"))
+                .andExpect(redirectedUrl("/alertas")).andExpect(flash().attribute("error",
+                        com.juanamaris.inmobiliaria.service.AutorizacionAlertas.MENSAJE_FALTA));
+        org.junit.jupiter.api.Assertions.assertEquals(0, alertasRepo.countByUsuario(fan));
+        mvc.perform(post("/alertas").with(csrf()).with(como("alerta.fan@test.co"))
+                        .param("ciudad", "Montería").param("operacion", "ARRIENDO").param("precioMax", "1200000").param("autorizo", "true"))
+                .andExpect(flash().attributeExists("ok"));
+        var u = usuariosRepo.findById(fan.getId()).orElseThrow();
+        org.junit.jupiter.api.Assertions.assertEquals("ALERTAS-1", u.getAlertasVersionTexto());
+        org.junit.jupiter.api.Assertions.assertNotNull(u.getAlertasTextoHash());
+        mvc.perform(get("/alertas").with(como("alerta.fan@test.co")))
+                .andExpect(content().string(containsString("Arriendo en Montería, hasta $1.200.000")))
+                .andExpect(content().string(not(containsString("Autorizo a Nidal Inmuebles a usar mi correo"))));
+
+        // Se publica algo que coincide (y algo que no) -> un correo
+        var alerta = alertasRepo.findByUsuarioOrderByCreadaDesc(fan).get(0);
+        var si = crearInmueble(dueno, "Casa que coincide con la alerta");
+        si.setFechaPublicacion(alerta.getRevisadaHasta().plusMinutes(1)); inmuebles.save(si);
+        var caro = crearInmueble(dueno, "Casa demasiado cara");
+        caro.setPrecio(5_000_000L); caro.setFechaPublicacion(alerta.getRevisadaHasta().plusMinutes(1)); inmuebles.save(caro);
+        org.mockito.Mockito.clearInvocations(correoEspia);
+        alertaService.revisar();
+        var datos = org.mockito.ArgumentCaptor.forClass(java.util.Map.class);
+        org.mockito.Mockito.verify(correoEspia).enviar(org.mockito.ArgumentMatchers.eq("alerta.fan@test.co"),
+                org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.eq("alerta"), datos.capture());
+        var lista = (java.util.List<java.util.Map<String, Object>>) datos.getValue().get("inmuebles");
+        org.junit.jupiter.api.Assertions.assertEquals(1, lista.size());
+        org.junit.jupiter.api.Assertions.assertEquals("Casa que coincide con la alerta", lista.get(0).get("titulo"));
+        // El mismo día no se repite
+        org.mockito.Mockito.clearInvocations(correoEspia);
+        alertaService.revisar();
+        org.mockito.Mockito.verify(correoEspia, org.mockito.Mockito.never()).enviar(org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.eq("alerta"), org.mockito.ArgumentMatchers.anyMap());
+
+        // Enlace del correo: GET solo muestra el botón; POST borra y retira la autorización
+        String baja = (String) datos.getValue().get("baja");
+        String token = baja.substring(baja.indexOf("t=") + 2);
+        mvc.perform(get("/alertas/baja").param("t", token)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Dejar de recibir esta alerta")));
+        org.junit.jupiter.api.Assertions.assertEquals(1, alertasRepo.countByUsuario(fan));
+        mvc.perform(post("/alertas/baja").with(csrf()).param("t", token)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Ya no recibirás esta alerta")));
+        org.junit.jupiter.api.Assertions.assertEquals(0, alertasRepo.countByUsuario(fan));
+        u = usuariosRepo.findById(fan.getId()).orElseThrow();
+        org.junit.jupiter.api.Assertions.assertEquals("ENLACE_CORREO", u.getAlertasMedioRevocacion());
+        org.junit.jupiter.api.Assertions.assertNotNull(u.getAlertasAutorizadasEn());   // la prueba se conserva
+        mvc.perform(get("/alertas/baja").param("t", token)).andExpect(content().string(containsString("Este enlace ya no sirve")));
+    }
+
+    @Test
+    void lasCuentasConLaPolitica10SiguenVigentesYVenElAvisoDeLa11() throws Exception {
+        var u = crearUsuario("politica10@test.co");
+        u.setVersionPolitica("1.0"); usuariosRepo.save(u);
+        mvc.perform(get("/mi-cuenta").with(como("politica10@test.co"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("a la versión 1.1")));
+        mvc.perform(post("/aviso-politica").with(csrf()).with(como("politica10@test.co"))).andExpect(redirectedUrl("/"));
+        mvc.perform(get("/mi-cuenta").with(como("politica10@test.co")))
+                .andExpect(content().string(not(containsString("a la versión 1.1"))));
     }
 }

@@ -4,9 +4,9 @@
 <body>
 <header th:replace="~{fragmentos/base :: menu}"></header>
 <main class="angosto texto-largo politica">
-<!-- Generado del borrador de Argenis (legal/.tmp/politica_tratamiento_datos.md), versión 1.0. Requiere revisión de abogado. -->
+<!-- Generado del borrador de Argenis (legal/.tmp/politica_tratamiento_datos.md y legal/.tmp/alertas_autorizacion.md), versión 1.1. Requiere revisión de abogado. -->
     <h1>Política de tratamiento de datos personales de Nidal Inmuebles</h1>
-    <p><strong>Versión 1.0</strong> · Vigente desde: 28 de diciembre de 2026</p>
+    <p><strong>Versión 1.1</strong> · Vigente desde: 29 de diciembre de 2026</p>
     <p>En Nidal Inmuebles (https://nidalinmuebles.com) las personas publican inmuebles en arriendo o venta, sobre todo vivienda para estudiantes, y otras los buscan. Esta política explica, en palabras sencillas, qué datos personales tratamos, para qué, con quién los compartimos, cuánto tiempo los guardamos y cómo puedes ejercer tus derechos. Aplica a todos los datos que tratamos a través del portal y de sus canales de atención.</p>
     <h2>1. Responsable del tratamiento</h2>
     <ul>
@@ -65,11 +65,18 @@
     </ul>
     <p><strong>3.7 Datos técnicos y de seguridad</strong></p>
     <ul>
-        <li>Cookie de sesión: identifica tu sesión mientras navegas (dura 30 minutos de inactividad). No usamos cookies de publicidad ni de analítica de terceros.</li>
+        <li>Cookie de sesión: identifica tu sesión mientras navegas (dura 30 minutos de inactividad). La sesión se guarda en nuestra base de datos para que no se cierre cuando actualizamos el portal, y se borra al cerrar sesión o al vencer. No usamos cookies de publicidad ni de analítica de terceros.</li>
         <li>Estadísticas de uso agregadas por día (visitas, inmuebles vistos, clics en contactar y búsquedas realizadas con sus filtros), sin guardar la dirección IP ni identificar a quién visita. Para contar visitantes distintos en un día usamos una huella cifrada que se descarta al terminar el día y no se guarda.</li>
         <li>Para proteger las cuentas contra ataques limitamos los intentos fallidos de ingreso por cuenta y por dirección IP durante 15 minutos. Esa información está solo en la memoria del servidor, no se guarda en la base de datos y se borra sola.</li>
         <li>Para la recuperación de contraseña guardamos solo una huella cifrada del enlace, su fecha de creación, vencimiento (30 minutos) y uso.</li>
         <li>Los registros técnicos (logs) del servidor que genera nuestro proveedor de alojamiento.</li>
+    </ul>
+    <p id="alertas"><strong>3.8 Si creas alertas por correo</strong></p>
+    <ul>
+        <li>Los criterios de cada alerta: ciudad, universidad, operación (arriendo o venta), tipo de inmueble y precio máximo. También la fecha en que la creaste y la fecha del último aviso que te enviamos. La segunda sirve para no enviarte más de un correo al día por alerta.</li>
+        <li>El correo de tu cuenta, al que enviamos los avisos.</li>
+        <li>Una huella cifrada del enlace para dejar de recibir la alerta. No guardamos el enlace mismo.</li>
+        <li>La prueba de tu autorización para las alertas: fecha y hora, versión de esta política, versión y huella cifrada del texto que aceptaste y, si la retiras, la fecha y el medio por el que lo hiciste. No guardamos tu dirección IP.</li>
     </ul>
     <h2>4. Para qué usamos tus datos (finalidades)</h2>
     <p>Recolectamos, almacenamos, usamos, circulamos y, cuando corresponde, suprimimos tus datos solo para estas finalidades:</p>
@@ -83,10 +90,11 @@
         <li>Prevenir fraudes, suplantaciones y anuncios falsos, engañosos o discriminatorios; recibir y revisar reportes; ocultar publicaciones en revisión y bloquear cuentas que incumplan los términos.</li>
         <li>Proteger la seguridad de las cuentas y del portal (límite de intentos de ingreso, cierre de sesiones al cambiar la contraseña).</li>
         <li>Enviarte correos necesarios para el servicio: recuperación de contraseña, avisos de seguridad de tu cuenta y avisos sobre tus publicaciones. No enviamos publicidad sin una autorización adicional y separada.</li>
+        <li><strong>Solo si lo autorizas por aparte al crear una alerta:</strong> enviarte por correo alertas de inmuebles nuevos que coincidan con los criterios que elegiste, a lo sumo un correo al día por alerta. Esta autorización es opcional, es distinta de la que diste al crear tu cuenta y puedes retirarla en cualquier momento sin afectar tu cuenta.</li>
         <li>Atender tus consultas, reclamos y solicitudes como titular.</li>
         <li>Medir de forma agregada el uso del portal para mejorarlo, sin identificar a las personas.</li>
     </ul>
-    <p>Si en el futuro queremos usar tus datos para otra finalidad (por ejemplo, enviarte ofertas o alertas de inmuebles), te pediremos una nueva autorización antes de hacerlo.</p>
+    <p>Si en el futuro queremos usar tus datos para otra finalidad (por ejemplo, enviarte ofertas o publicidad), te pediremos una nueva autorización antes de hacerlo.</p>
     <p>No vendemos, alquilamos ni cedemos tus datos personales a terceros.</p>
     <h2>5. Qué ven los demás usuarios</h2>
     <ul>
@@ -102,7 +110,7 @@
     <p><strong>7.1 Encargados del tratamiento.</strong> Usamos proveedores que tratan los datos por nuestra cuenta, solo para prestarnos su servicio y bajo nuestras instrucciones:</p>
     <ul>
         <li>Railway Corporation (Estados Unidos): alojamiento del portal, de la base de datos y de las fotos. Sus centros de datos están en Estados Unidos, Países Bajos o Singapur según la región que elijamos, y sus registros técnicos (logs) se guardan en Estados Unidos.</li>
-        <li>Brevo (Sendinblue SAS, Francia): envío de los correos del portal. Recibe tu correo, tu nombre y el contenido del mensaje. Según Brevo, sus servidores están en la Unión Europea (Francia, Alemania y Bélgica).</li>
+        <li>Brevo (Sendinblue SAS, Francia): envío de los correos del portal. Recibe tu correo, tu nombre y el contenido del mensaje (incluidos, si creas alertas, los inmuebles que coinciden con tus criterios). Según Brevo, sus servidores están en la Unión Europea (Francia, Alemania y Bélgica).</li>
     </ul>
     <p>Región de alojamiento: Estados Unidos o Países Bajos (Unión Europea), según la configuración vigente del proveedor.</p>
     <p><strong>7.2 Transmisión internacional.</strong> Como estos proveedores tienen servidores fuera de Colombia, tus datos se transmiten a otros países (Estados Unidos y países de la Unión Europea, y los demás que correspondan según la región elegida). Esta entrega a encargados es una transmisión, no una venta ni una cesión. Se hará bajo contratos de transmisión de datos que obligan al proveedor a proteger los datos, tratarlos solo para el servicio contratado y respetar esta política (Decreto 1377 de 2013, arts. 24 y 25). Además, al aceptar esta política autorizas expresamente esa transmisión internacional.</p>
@@ -124,6 +132,8 @@
         <li>Anuncios y perfiles eliminados: se suprimen con sus fotos en un plazo máximo de 30 días calendario.</li>
         <li>Reportes: hasta 2 años después de resueltos. Lista de bloqueos: mientras el bloqueo esté vigente; se revisa cada 2 años.</li>
         <li>Enlaces de recuperación de contraseña: se pueden eliminar una vez vencidos o usados. Límite de intentos de ingreso: 15 minutos, solo en memoria. Estadísticas: agregadas y sin datos personales, se conservan sin límite.</li>
+        <li><strong>Alertas por correo:</strong> cada alerta se guarda solo mientras esté activa. Cuando la borras, cuando usas el enlace para dejar de recibirla o cuando eliminas tu cuenta, se borra de inmediato con sus criterios y la huella de su enlace.</li>
+        <li><strong>Prueba de la autorización para alertas:</strong> mientras tengas alertas activas y hasta por 5 años después de retirar la autorización o de eliminar la cuenta, para poder demostrar ante la SIC que la obtuvimos y que respetamos su retiro.</li>
         <li>Si la ley o una autoridad nos exige conservar un dato por más tiempo, lo conservaremos solo para ese fin.</li>
     </ul>
     <p>Vigencia de las bases de datos: Las bases de datos del portal estarán vigentes mientras Nidal Inmuebles opere el portal. Cada dato se conserva por el tiempo indicado en la sección de conservación.</p>
@@ -135,6 +145,7 @@
         <li>Ser informado, previa solicitud, sobre el uso que les hemos dado a tus datos.</li>
         <li>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por infracciones a la ley, después de agotar el trámite de consulta o reclamo con nosotros.</li>
         <li>Revocar la autorización y pedir la supresión de tus datos cuando no se respeten los principios, derechos y garantías legales. La revocatoria y la supresión no proceden cuando tengas un deber legal o contractual de permanecer en la base de datos (Decreto 1377 de 2013, art. 9).</li>
+        <li>Retirar en cualquier momento solo la autorización para las alertas por correo, sin afectar tu cuenta ni la autorización general. Es gratis y lo puedes hacer de tres formas: (a) con el enlace "Dejar de recibir esta alerta" que trae cada correo, sin iniciar sesión; (b) borrando tus alertas en "Mis alertas"; o (c) escribiendo a nidalinmuebles@gmail.com. Cuando borras tu última alerta o eliges "Dejar de recibir todas", entendemos que retiraste la autorización. Si después creas una alerta nueva, te la pediremos otra vez.</li>
         <li>Acceder en forma gratuita a tus datos.</li>
     </ul>
     <h2>11. Área responsable de atender tus solicitudes</h2>
@@ -143,14 +154,14 @@
     <p>Puedes hacerlo tú, tus causahabientes, tu representante o apoderado. Escribe al correo indicado con: tu nombre, el correo de tu cuenta, lo que pides y, si es un reclamo, los hechos y los documentos que quieras aportar. Para proteger tus datos podremos verificar tu identidad (por ejemplo, pidiéndote que escribas desde el correo de tu cuenta). El trámite es gratuito.</p>
     <p><strong>Consultas.</strong> Responderemos en un máximo de diez (10) días hábiles contados desde que recibamos la solicitud. Si no es posible, te diremos el motivo y la nueva fecha, que no superará cinco (5) días hábiles adicionales (Ley 1581 de 2012, art. 14).</p>
     <p><strong>Reclamos</strong> (corregir, actualizar o suprimir datos, revocar la autorización o denunciar un incumplimiento). Si el reclamo está incompleto, te pediremos completarlo dentro de los cinco (5) días hábiles siguientes a su recibo; si pasan dos (2) meses sin que lo completes, entenderemos que desististe. Si no somos competentes, lo trasladaremos a quien corresponda en máximo dos (2) días hábiles y te avisaremos. Una vez completo, incluiremos en la base de datos la leyenda "reclamo en trámite" en máximo dos (2) días hábiles, y responderemos en máximo quince (15) días hábiles desde el día siguiente a su recibo, prorrogables hasta ocho (8) días hábiles más informándote el motivo (Ley 1581 de 2012, art. 15).</p>
-    <p><strong>Autoservicio.</strong> Desde tu cuenta puedes editar, pausar o eliminar tus anuncios y perfiles en cualquier momento.</p>
+    <p><strong>Autoservicio.</strong> Desde tu cuenta puedes editar, pausar o eliminar tus anuncios y perfiles, y crear o borrar tus alertas por correo, en cualquier momento.</p>
     <p>Antes de acudir a la SIC debes haber agotado este trámite con nosotros (Ley 1581 de 2012, art. 16).</p>
     <h2>13. Seguridad</h2>
     <p>Aplicamos medidas técnicas y administrativas razonables (Ley 1581 de 2012, art. 4 lit. g): contraseñas cifradas, conexión segura (HTTPS), acceso a los datos privados solo para administradores, límite de intentos de ingreso, cierre de las demás sesiones al cambiar la contraseña, eliminación de la ubicación GPS de las fotos y ocultamiento de la ubicación exacta de los inmuebles. Ningún sistema es infalible: si ocurre un incidente que comprometa tus datos, lo informaremos a la SIC (Ley 1581 de 2012, art. 17 lit. n) y, cuando corresponda, a los titulares afectados.</p>
     <h2>14. Cambios a esta política</h2>
     <p>Si cambiamos de forma sustancial esta política (por ejemplo, la identidad del responsable o las finalidades), te lo informaremos en el portal y por correo antes de aplicar el cambio o, a más tardar, al aplicarlo. Si el cambio es de finalidad, te pediremos una nueva autorización (Decreto 1377 de 2013, art. 5). Cada versión queda numerada y fechada; puedes pedirnos la versión que aceptaste.</p>
     <h2>15. Vigencia</h2>
-    <p>Esta política rige desde el 28 de diciembre de 2026 y se publica en https://nidalinmuebles.com/politica-de-datos.</p>
+    <p>Esta versión (1.1) rige desde el 29 de diciembre de 2026 y se publica en https://nidalinmuebles.com/politica-de-datos. La versión 1.0 rigió desde el 28 de diciembre de 2026; puedes pedirnos su texto.</p>
 </main>
 <footer th:replace="~{fragmentos/base :: pie}"></footer>
 </body>

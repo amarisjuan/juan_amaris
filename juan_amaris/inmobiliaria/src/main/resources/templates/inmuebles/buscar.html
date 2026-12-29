@@ -69,6 +69,8 @@
 
     <p class="conteo">
         <span th:text="${resultados.totalElements} + (${resultados.totalElements == 1} ? ' inmueble encontrado' : ' inmuebles encontrados')"></span>
+        <a th:if="${filtro.ciudad != null and !#strings.isEmpty(filtro.ciudad)}" class="crear-alerta"
+           th:href="@{/alertas(ciudad=${filtro.ciudad},universidad=${filtro.universidad},operacion=${filtro.operacion},tipo=${filtro.tipo},precioMax=${filtro.precioMax})}"><svg th:replace="~{fragmentos/base :: ic('campana')}"></svg> Avísame de nuevos así</a>
         <span th:if="${universidadElegida}" th:text="'cerca a ' + ${universidadElegida.nombre}"></span>
     </p>
 

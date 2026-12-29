@@ -16,7 +16,14 @@ import java.util.HexFormat;
 @Service
 public class AutorizacionDatos {
 
-    public static final String VERSION = "1.0";
+    /** Versión publicada de la política (la que acepta quien se registra hoy). */
+    public static final String VERSION = "1.1";
+    /**
+     * Versiones cuya aceptación sigue vigente. La 1.1 solo agregó una finalidad opcional (alertas) que tiene su propia
+     * autorización aparte (AutorizacionAlertas), así que quien aceptó la 1.0 no tiene que aceptar de nuevo (Argenis,
+     * legal/.tmp/alertas_autorizacion.md, sección 3). Si un cambio futuro sí lo exige, quitar la versión vieja de aquí.
+     */
+    public static final java.util.Set<String> VIGENTES = java.util.Set.of("1.0", "1.1");
     public static final String CORREO_DATOS = "nidalinmuebles@gmail.com";
 
     private static final String FINAL = " para crear mi cuenta, publicar lo que yo decida, que otros usuarios me contacten, "
@@ -50,10 +57,10 @@ public class AutorizacionDatos {
     }
 
     public static boolean vigente(Usuario u) {
-        return u.getFechaAutorizacion() != null && u.getFechaRevocacion() == null && VERSION.equals(u.getVersionPolitica());
+        return u.getFechaAutorizacion() != null && u.getFechaRevocacion() == null && VIGENTES.contains(u.getVersionPolitica());
     }
 
-    static String hash(String texto) {
+    public static String hash(String texto) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(texto.getBytes(StandardCharsets.UTF_8)));
         } catch (java.security.NoSuchAlgorithmException e) {

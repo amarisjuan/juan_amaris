@@ -1,9 +1,87 @@
 {
   "portal": {
+    "datos_cuenta": [
+      "Nombres y apellidos, correo electrónico y número de celular (WhatsApp).",
+      "Contraseña: se guarda cifrada con un algoritmo de un solo sentido (BCrypt); nadie, ni siquiera nosotros, puede leerla.",
+      "Fecha de registro, rol de la cuenta y, si la cuenta es de una empresa o inmobiliaria, esa indicación.",
+      "Prueba de tu autorización: fecha y hora, versión de esta política que aceptaste y el medio por el que te registraste."
+    ],
+    "datos_google": [
+      "Si usas \"Continuar con Google\", Google nos entrega tu correo (solo si Google lo tiene verificado), tu nombre, tu apellido y un identificador interno de tu cuenta de Google. Guardamos esos datos y el identificador para reconocerte en los siguientes ingresos.",
+      "No guardamos tu foto de perfil de Google ni accedemos a tus contactos, correos, archivos u otros datos de tu cuenta de Google.",
+      "Si tu cuenta es nueva, te pedimos completar tu celular (y tus apellidos si Google no los entrega)."
+    ],
+    "datos_anunciante": [
+      "Tipo y número de documento de identidad (o NIT), dirección y ciudad de notificaciones. Los pedimos antes de que publiques un inmueble porque la ley exige a los portales de contacto identificar a quienes ofrecen productos (Ley 1480 de 2011, art. 53).",
+      "Estos datos no se publican: solo los ven los administradores del portal y se entregarían a una autoridad competente que los pida."
+    ],
+    "datos_inmuebles": [
+      "Título, descripción, precio, características, reglas de la vivienda y fotos del inmueble.",
+      "A las fotos les quitamos automáticamente los metadatos (EXIF), incluida la ubicación GPS que guardan los celulares.",
+      "Ubicación exacta del inmueble (punto en el mapa) y, si la das, la dirección. No se publican: los visitantes solo ven la ciudad, el barrio y una zona aproximada de 300 metros; los minutos y distancias se muestran redondeados.",
+      "Universidad cercana y minutos a pie aproximados."
+    ],
+    "datos_companeros": [
+      "En el tablero \"Busco compañero de cuarto\": universidad, carrera, semestre, género, género con el que deseas convivir, presupuesto, barrio, ciudad de origen y la descripción que escribas.",
+      "El medio de contacto (WhatsApp) solo se muestra a usuarios con sesión iniciada."
+    ],
+    "datos_reportes_bloqueos": [
+      "Si reportas una publicación o un perfil: el motivo, la descripción que escribas, la fecha y quién reporta. Es confidencial: no se muestra en el sitio ni se le revela a la persona reportada.",
+      "Si te reportan: el reporte, nuestra revisión, tu respuesta o pruebas y el resultado.",
+      "Si una cuenta es bloqueada por incumplir los términos: su correo y su número de documento quedan en una lista interna, con el motivo y la fecha, para impedir nuevas cuentas o publicaciones."
+    ],
+    "datos_tecnicos": [
+      "Cookie de sesión: identifica tu sesión mientras navegas (dura 30 minutos de inactividad). No usamos cookies de publicidad ni de analítica de terceros.",
+      "Estadísticas de uso agregadas por día (visitas, inmuebles vistos, clics en contactar y búsquedas realizadas con sus filtros), sin guardar la dirección IP ni identificar a quién visita. Para contar visitantes distintos en un día usamos una huella cifrada que se descarta al terminar el día y no se guarda.",
+      "Para proteger las cuentas contra ataques limitamos los intentos fallidos de ingreso por cuenta y por dirección IP durante 15 minutos. Esa información está solo en la memoria del servidor, no se guarda en la base de datos y se borra sola.",
+      "Para la recuperación de contraseña guardamos solo una huella cifrada del enlace, su fecha de creación, vencimiento (30 minutos) y uso.",
+      "Los registros técnicos (logs) del servidor que genera nuestro proveedor de alojamiento."
+    ],
+    "finalidades": [
+      "Crear y administrar tu cuenta, permitirte iniciar sesión (con correo y contraseña o con Google) y recuperar tu contraseña.",
+      "Publicar los anuncios de inmuebles y los perfiles de compañero de cuarto que tú decidas publicar, y mostrarlos en las búsquedas y en los mapas.",
+      "Mostrar en los anuncios y en tu perfil público solo tu primer nombre y la inicial de tu apellido (por ejemplo, \"Laura M.\").",
+      "Permitir que otros usuarios te contacten por WhatsApp o llamada, a iniciativa de quien está interesado.",
+      "Cumplir la obligación de los portales de contacto de identificar a quienes ofrecen inmuebles (Ley 1480 de 2011, art. 53) y atender requerimientos de autoridades competentes.",
+      "Proteger la ubicación de las personas: no publicar direcciones exactas, mostrar zonas aproximadas y quitar el GPS de las fotos.",
+      "Prevenir fraudes, suplantaciones y anuncios falsos, engañosos o discriminatorios; recibir y revisar reportes; ocultar publicaciones en revisión y bloquear cuentas que incumplan los términos.",
+      "Proteger la seguridad de las cuentas y del portal (límite de intentos de ingreso, cierre de sesiones al cambiar la contraseña).",
+      "Enviarte correos necesarios para el servicio: recuperación de contraseña, avisos de seguridad de tu cuenta y avisos sobre tus publicaciones. No enviamos publicidad sin una autorización adicional y separada.",
+      "Solo si lo autorizas por aparte al crear una alerta: enviarte por correo alertas de inmuebles nuevos que coincidan con los criterios que elegiste, a lo sumo un correo al día por alerta. Esta autorización es opcional, es distinta de la que diste al crear tu cuenta y puedes retirarla en cualquier momento sin afectar tu cuenta.",
+      "Atender tus consultas, reclamos y solicitudes como titular.",
+      "Medir de forma agregada el uso del portal para mejorarlo, sin identificar a las personas."
+    ],
+    "datos_visibles": [
+      "En los anuncios y en el perfil público: tu nombre público (primer nombre e inicial del apellido), la información del inmueble, las fotos, el barrio, la ciudad y la zona aproximada.",
+      "Tu número de celular se entrega a la persona interesada solo cuando ella pulsa el botón de WhatsApp o de llamada de tu anuncio (después de ver un aviso de seguridad). En el tablero de compañeros, el contacto solo se muestra a usuarios con sesión iniciada.",
+      "Nunca se publican tus apellidos completos, tu correo, tu documento, tu dirección de notificaciones, la dirección o la ubicación exacta del inmueble, ni los reportes.",
+      "Lo que publicas lo decides tú: puedes pausar o eliminar tus anuncios y perfiles en cualquier momento."
+    ],
+    "encargados": [
+      "Railway Corporation (Estados Unidos): alojamiento del portal, de la base de datos y de las fotos. Sus centros de datos están en Estados Unidos, Países Bajos o Singapur según la región que elijamos, y sus registros técnicos (logs) se guardan en Estados Unidos.",
+      "Brevo (Sendinblue SAS, Francia): envío de los correos del portal. Recibe tu correo, tu nombre y el contenido del mensaje (incluidos, si creas alertas, los inmuebles que coinciden con tus criterios). Según Brevo, sus servidores están en la Unión Europea (Francia, Alemania y Bélgica)."
+    ],
+    "terceros_independientes": [
+      "Google: si eliges \"Continuar con Google\", Google procesa tu ingreso según su propia política de privacidad y nos entrega solo los datos descritos arriba.",
+      "WhatsApp (Meta): al pulsar el botón de WhatsApp sales del portal hacia WhatsApp, que trata la conversación según su propia política.",
+      "OpenStreetMap: los mapas se cargan desde los servidores de la Fundación OpenStreetMap (Reino Unido), que reciben la dirección IP de tu navegador para entregar las imágenes del mapa, según su propia política. No les enviamos tus datos de cuenta ni la ubicación exacta de ningún inmueble."
+    ],
+    "conservacion": [
+      "Datos de la cuenta: mientras la cuenta esté activa. Si pides eliminarla, la suprimimos en un plazo máximo de 30 días calendario, salvo lo que debamos conservar por las razones de esta sección.",
+      "Prueba de tu autorización: mientras tratemos tus datos y hasta por 5 años después, para poder demostrar ante la SIC que la obtuvimos.",
+      "Registro de anunciantes (documento y dirección de notificaciones): mientras tengas publicaciones y hasta por 5 años después de la última, para atender requerimientos de autoridades y reclamos de consumidores.",
+      "Anuncios y perfiles eliminados: se suprimen con sus fotos en un plazo máximo de 30 días calendario.",
+      "Reportes: hasta 2 años después de resueltos. Lista de bloqueos: mientras el bloqueo esté vigente; se revisa cada 2 años.",
+      "Enlaces de recuperación de contraseña: se pueden eliminar una vez vencidos o usados. Límite de intentos de ingreso: 15 minutos, solo en memoria. Estadísticas: agregadas y sin datos personales, se conservan sin límite.",
+      "Alertas por correo: cada alerta se guarda solo mientras esté activa. Cuando la borras, cuando usas el enlace para dejar de recibirla o cuando eliminas tu cuenta, se borra de inmediato con sus criterios y la huella de su enlace.",
+      "Prueba de la autorización para alertas: mientras tengas alertas activas y hasta por 5 años después de retirar la autorización o de eliminar la cuenta, para poder demostrar ante la SIC que la obtuvimos y que respetamos su retiro.",
+      "Si la ley o una autoridad nos exige conservar un dato por más tiempo, lo conservaremos solo para ese fin."
+    ],
+    "edad_minima": "18",
     "datos_recolectados": [
       "Nombre, correo electrónico y número de celular al crear la cuenta.",
       "Datos de los inmuebles publicados: ubicación aproximada o exacta, fotos, precio, características y reglas de la vivienda.",
-      "Ubicación exacta del inmueble (punto en el mapa), que no se publica: los visitantes solo ven el barrio y una zona aproximada de unos 400 m. Se usa para dibujar esa zona y calcular distancias aproximadas.",
+      "Ubicación exacta del inmueble (punto en el mapa), que no se publica: los visitantes solo ven el barrio y una zona aproximada de unos 300 m. Se usa para dibujar esa zona y calcular distancias aproximadas.",
       "En el tablero de compañeros de cuarto: universidad, carrera, semestre, género, género con el que se desea convivir, presupuesto, barrio y ciudad de origen.",
       "Datos técnicos de la navegación necesarios para la seguridad del sitio (por ejemplo, la sesión iniciada).",
       "Si publicas inmuebles: tipo y número de documento, dirección y ciudad de notificaciones. No se publican; forman el registro de anunciantes que exige la ley a los portales de contacto (Ley 1480 de 2011, art. 53) y solo lo ven los administradores.",
@@ -11,21 +89,13 @@
       "Si reportas una publicación: el motivo y la descripción que escribas. Es confidencial: no se muestra en el sitio ni se le revela a la persona reportada.",
       "Si tu cuenta es bloqueada: tu correo y tu documento quedan en una lista interna para impedir nuevas cuentas o publicaciones."
     ],
-    "finalidades": [
-      "Crear y administrar la cuenta del usuario y permitirle iniciar sesión.",
-      "Publicar los anuncios de inmuebles y los perfiles de compañero de cuarto que el usuario decida publicar.",
-      "Mostrar en los anuncios solo tu primer nombre y la inicial de tu apellido, para que los interesados sepan con quién hablan sin exponer tus datos completos.",
-      "Permitir que otros usuarios contacten al anunciante por WhatsApp o llamada, a iniciativa de quien está interesado.",
-      "Cumplir la obligación de los portales de contacto de identificar a quienes ofrecen inmuebles (Ley 1480 de 2011, art. 53).",
-      "Prevenir fraudes, anuncios falsos o discriminatorios, y atender requerimientos de autoridades.",
-      "Atender consultas, reclamos y solicitudes de los titulares.",
-      "Proteger la ubicación de las personas: no publicamos direcciones exactas y eliminamos de las fotos los datos de ubicación (GPS) que traen los celulares.",
-      "Medir de forma agregada el uso del portal para mejorarlo (sin identificar a las personas).",
-      "Recibir y revisar reportes de publicaciones falsas, fraudulentas o discriminatorias, y bloquear cuentas que incumplan los términos."
-    ],
     "datos_publicos_por_decision_del_titular": "El nombre, el celular (en los anuncios de inmuebles) y la información de los anuncios y perfiles se muestran a otros usuarios porque el titular decide publicarlos. En el tablero de compañeros, el WhatsApp solo se muestra a usuarios con sesión iniciada.",
-    "edad_minima": "18",
-    "encargados": "PENDIENTE: proveedor de alojamiento (hosting) y de almacenamiento de fotos, con su país"
+    "datos_alertas": [
+      "Los criterios de cada alerta: ciudad, universidad, operación (arriendo o venta), tipo de inmueble y precio máximo. También la fecha en que la creaste y la fecha del último aviso que te enviamos. La segunda sirve para no enviarte más de un correo al día por alerta.",
+      "El correo de tu cuenta, al que enviamos los avisos.",
+      "Una huella cifrada del enlace para dejar de recibir la alerta. No guardamos el enlace mismo.",
+      "La prueba de tu autorización para las alertas: fecha y hora, versión de esta política, versión y huella cifrada del texto que aceptaste y, si la retiras, la fecha y el medio por el que lo hiciste. No guardamos tu dirección IP."
+    ]
   },
   "reportes": {
     "max_por_dia": "5",

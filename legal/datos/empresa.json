@@ -1,17 +1,22 @@
 {
   "empresa": {
-    "nombre": "PENDIENTE: nombre o razón social",
-    "nit": "PENDIENTE: NIT o cédula del responsable",
-    "domicilio": "PENDIENTE: ciudad de domicilio",
+    "nombre_comercial": "Nidal Inmuebles",
+    "nombre": "Nidal Inmuebles",
+    "nit": "PENDIENTE: NIT (empresa) o cédula de ciudadanía (persona natural)",
+    "domicilio": "Medellín, Antioquia, Colombia",
     "direccion": "PENDIENTE: dirección física de notificaciones",
-    "correo_datos": "PENDIENTE: correo para consultas y reclamos de datos",
+    "correo_datos": "nidalinmuebles@gmail.com",
     "telefono": "PENDIENTE: teléfono de contacto",
-    "sitio_web": "PENDIENTE: dominio del portal",
-    "area_pqr": "PENDIENTE: persona o área responsable de atender consultas y reclamos"
+    "sitio_web": "https://nidalinmuebles.com",
+    "ruta_politica": "https://nidalinmuebles.com/politica-de-datos",
+    "area_pqr": "El administrador de Nidal Inmuebles atiende las consultas y reclamos sobre datos personales",
+    "notificaciones": "al correo indicado abajo (Medellín, Antioquia)"
   },
   "politica": {
-    "version": "1.0",
-    "fecha_vigencia": "PENDIENTE: fecha en que entra en vigencia",
-    "vigencia_base_datos": "PENDIENTE: período de conservación (p. ej. mientras la cuenta esté activa y hasta 2 años después de cerrarla)"
+    "version": "1.1",
+    "fecha_vigencia": "29 de diciembre de 2026",
+    "vigencia_base_datos": "Las bases de datos del portal estarán vigentes mientras Nidal Inmuebles opere el portal. Cada dato se conserva por el tiempo indicado en la sección de conservación.",
+    "region_hosting": "Estados Unidos o Países Bajos (Unión Europea), según la configuración vigente del proveedor",
+    "version_anterior": "La versión 1.0 rigió desde el 28 de diciembre de 2026; puedes pedirnos su texto."
   }
 }

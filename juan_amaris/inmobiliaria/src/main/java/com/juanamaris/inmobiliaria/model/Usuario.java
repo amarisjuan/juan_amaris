@@ -69,6 +69,30 @@ public class Usuario {
     public java.time.LocalDateTime getEliminadaEn() { return eliminadaEn; }
     public void setEliminadaEn(java.time.LocalDateTime v) { this.eliminadaEn = v; }
 
+    // Prueba de la autorización APARTE para alertas por correo (AutorizacionAlertas). Sin IP.
+    private java.time.LocalDateTime alertasAutorizadasEn;
+    private String alertasVersionPolitica;
+    private String alertasVersionTexto;
+    private String alertasTextoHash;
+    private java.time.LocalDateTime alertasRevocadasEn;
+    private String alertasMedioRevocacion;
+    /** Versión de la política cuyo aviso de cambio ya vio (para no repetirlo). */
+    private String avisoPoliticaVisto;
+    public String getAvisoPoliticaVisto() { return avisoPoliticaVisto; }
+    public void setAvisoPoliticaVisto(String v) { this.avisoPoliticaVisto = v; }
+    public java.time.LocalDateTime getAlertasAutorizadasEn() { return alertasAutorizadasEn; }
+    public void setAlertasAutorizadasEn(java.time.LocalDateTime v) { this.alertasAutorizadasEn = v; }
+    public String getAlertasVersionPolitica() { return alertasVersionPolitica; }
+    public void setAlertasVersionPolitica(String v) { this.alertasVersionPolitica = v; }
+    public String getAlertasVersionTexto() { return alertasVersionTexto; }
+    public void setAlertasVersionTexto(String v) { this.alertasVersionTexto = v; }
+    public String getAlertasTextoHash() { return alertasTextoHash; }
+    public void setAlertasTextoHash(String v) { this.alertasTextoHash = v; }
+    public java.time.LocalDateTime getAlertasRevocadasEn() { return alertasRevocadasEn; }
+    public void setAlertasRevocadasEn(java.time.LocalDateTime v) { this.alertasRevocadasEn = v; }
+    public String getAlertasMedioRevocacion() { return alertasMedioRevocacion; }
+    public void setAlertasMedioRevocacion(String v) { this.alertasMedioRevocacion = v; }
+
     public java.time.LocalDateTime getFechaAutorizacion() { return fechaAutorizacion; }
     public void setFechaAutorizacion(java.time.LocalDateTime v) { this.fechaAutorizacion = v; }
     public String getVersionPolitica() { return versionPolitica; }

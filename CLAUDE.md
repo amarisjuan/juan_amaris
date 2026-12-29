@@ -85,15 +85,21 @@ alianzas con oficinas de bienestar universitario.
   ELIMINAR (+ contraseña si no es cuenta de Google); borra inmuebles, fotos, compañeros y tokens y anonimiza el usuario
   (`eliminadaEn`, bloqueado); conserva prueba de autorización, registro de anunciante y reportes según la política. El ADMIN no puede.
 - **Guardados (favoritos)**: botón "Guardar" en el detalle, página `/guardados` (máx. 100, solo inmuebles visibles;
-  `Favorito`, `FavoritoService`). Al eliminar un inmueble o una cuenta se borran sus favoritos. Alertas por correo: pendientes
-  (necesitan autorización aparte en la política, Argenis).
+  `Favorito`, `FavoritoService`). Al eliminar un inmueble o una cuenta se borran sus favoritos. 
+- **Alertas por correo** (`/alertas`, `AlertaService`, `AutorizacionAlertas`): ciudad obligatoria + universidad, operación,
+  tipo y precio máximo opcionales; máx. 5 por cuenta; cada hora (minuto 7) se revisan y a cada alerta le llega máx. 1 correo
+  cada 24 h (`correo/alerta.html`). Autorización APARTE y opcional (texto ALERTAS-1, prueba en `Usuario.alertas*`, sin IP);
+  borrar la última alerta, "dejar de recibir todas", el enlace del correo (`/alertas/baja`, GET muestra botón y POST borra; el
+  token cambia en cada correo, solo se guarda su hash) o eliminar la cuenta revocan. Botón "Avísame de nuevos así" en la búsqueda.
+- **Política de datos 1.1** (2026-12-29, alertas). `AutorizacionDatos.VERSION=1.1`, `VIGENTES={1.0,1.1}` (quien aceptó la 1.0
+  no acepta de nuevo); aviso con "Entendido" en la cabecera (`Usuario.avisoPoliticaVisto`). Fuentes en `legal/datos` y `legal/plantillas`.
 - Datos demo: usuario `admin@inmobiliaria.co` / `admin123` (cambiar antes de producción).
 
 ## Comandos
 ```bash
 cd juan_amaris/inmobiliaria
 ./mvnw spring-boot:run   # http://localhost:8080
-./mvnw test              # 61 pruebas con MockMvc
+./mvnw test              # 63 pruebas con MockMvc
 ```
 
 ## Cuidado (errores ya vistos)

@@ -575,3 +575,26 @@ main.mis { max-width:1040px; padding-top:28px; }
 .quitar-guardado { font-size:.88rem; color:var(--gris); }
 
 .campo-area { display:flex; flex-direction:column; gap:6px; min-width:0; }
+
+/* Alertas */
+.tres { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.tres > * { min-width:0; }
+@media (max-width:720px) { .tres { grid-template-columns:1fr; } }
+.formulario-plano { border:0; padding:0; background:transparent; }
+.alerta-nueva h2, .caja h2 { margin-top:0; }
+.lista-alertas { list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:10px; }
+.lista-alertas li { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--borde); border-radius:var(--radio-sm); background:var(--blanco); }
+.lista-alertas li > div { display:flex; flex-direction:column; gap:2px; margin-right:auto; min-width:0; }
+.lista-alertas form { margin:0; }
+.alerta-icono { flex:none; width:38px; height:38px; border-radius:50%; background:var(--acento-100); color:var(--acento-texto);
+  display:grid; place-items:center; }
+.alerta-icono .ic { width:20px; height:20px; }
+.baja-alerta { max-width:560px; margin:40px auto; }
+.baja-alerta form { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.crear-alerta { display:inline-flex; align-items:center; gap:6px; }
+
+.aviso-politica { flex-basis:100%; order:10; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px;
+  background:var(--acento-100); border:1px solid #F3D9AE; border-radius:var(--radio-sm); padding:8px 14px; font-size:.92rem; }
+.aviso-politica form { margin:0; }
+.mis .caja { background:var(--blanco); border:1px solid var(--borde); border-radius:12px; padding:20px; margin:16px 0; }
+.alerta-nueva .formulario > .boton { align-self:flex-start; padding-left:28px; padding-right:28px; }

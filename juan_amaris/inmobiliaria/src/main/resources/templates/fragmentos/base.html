@@ -30,6 +30,7 @@
                 <a th:href="@{/mi-cuenta}"><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg> Mi cuenta</a>
                 <a th:href="@{/mis-inmuebles}"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg> Mis inmuebles</a>
                 <a th:href="@{/guardados}"><svg th:replace="~{fragmentos/base :: ic('corazon')}"></svg> Mis guardados</a>
+                <a th:href="@{/alertas}"><svg th:replace="~{fragmentos/base :: ic('campana')}"></svg> Mis alertas</a>
                 <a th:href="@{/mi-registro}"><svg th:replace="~{fragmentos/base :: ic('candado')}"></svg> Registro de anunciante</a>
                 <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"><svg th:replace="~{fragmentos/base :: ic('lista')}"></svg> Panel</a>
                 <form th:action="@{/logout}" method="post">
@@ -42,6 +43,12 @@
             <a th:href="@{/registro}">Crear cuenta</a>
         </th:block>
     </nav>
+    <div class="aviso-politica" th:if="${cuentaActual != null and cuentaActual.avisoPoliticaVisto != T(com.juanamaris.inmobiliaria.service.AutorizacionDatos).VERSION
+            and cuentaActual.versionPolitica != T(com.juanamaris.inmobiliaria.service.AutorizacionDatos).VERSION}">
+        <span>Actualizamos la <a th:href="@{/politica-de-datos}">Política de datos</a> a la versión 1.1: agregamos alertas
+            opcionales por correo, que solo se activan si tú lo autorizas.</span>
+        <form th:action="@{/aviso-politica}" method="post"><button class="enlace" type="submit">Entendido</button></form>
+    </div>
 </header>
 
 <div th:fragment="mensajes">
