@@ -86,7 +86,12 @@
         <p class="ciudades" th:unless="${buscando}">
             <a th:each="c : ${ {'Medellín','Bogotá','Cali','Barranquilla','Montería'} }" th:href="@{/(ciudad=${c})}" th:text="${c}"></a>
         </p>
-        <img class="barrio" th:unless="${buscando}" th:src="@{/img/barrio.svg}" alt="">
+        <picture class="barrio" th:unless="${buscando}">
+            <source media="(max-width:600px)" th:srcset="@{/img/barrio-celular.svg}" width="460" height="240">
+            <source media="(max-width:1100px)" th:srcset="@{/img/barrio-tableta.svg}" width="960" height="255">
+            <source media="(min-width:2200px)" th:srcset="@{/img/barrio-ancho.svg}" width="2700" height="300">
+            <img th:src="@{/img/barrio.svg}" alt="" width="1800" height="300">
+        </picture>
     </section>
 
     <div class="contenido">

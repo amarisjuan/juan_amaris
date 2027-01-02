@@ -648,7 +648,9 @@ main.sin-margen { max-width:none; padding:0; }
 .inicio > *:not(.barrio, .estrella) { max-width:1200px; margin-left:auto; margin-right:auto; }
 .inicio-texto h1 { color:#fff; font-size:clamp(2.4rem, 6vw, 4.2rem); font-weight:800; letter-spacing:-.025em; word-spacing:.06em; line-height:1.05; margin:0 0 12px; }
 .inicio-texto p { color:#C9DAE6; font-size:1.15rem; line-height:1.5; margin:0 0 28px; max-width:34em; }
-.inicio .barrio { display:block; width:calc(100% + 40px); margin:6px -20px 0; height:max(150px, 16.7vw); object-fit:cover; object-position:50% 100%; }
+/* Un dibujo por tamaño de pantalla (picture): siempre completo, nunca recortado */
+.inicio .barrio { display:block; margin:6px -20px 0; }
+.inicio .barrio img { display:block; width:100%; height:auto; }
 .inicio.compacto { padding:18px 20px; }
 .ciudades { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px; margin-bottom:0; }
 .ciudades a { color:#fff; font-weight:600; text-underline-offset:5px; text-decoration-color:var(--acento); text-decoration-thickness:2px; padding:4px 0; }
@@ -800,8 +802,8 @@ main.sin-margen { max-width:none; padding:0; }
   border-radius:50%; background:var(--superficie); color:var(--enlace); cursor:pointer; flex:none; }
 .boton-tema:hover { background:var(--marca-100); }
 .boton-tema:focus-visible { outline:2px solid var(--enlace); outline-offset:2px; }
-.boton-tema .tema-sol, [data-tema="oscuro"] .boton-tema .tema-luna { display:none; }
-[data-tema="oscuro"] .boton-tema .tema-sol { display:block; }
+.menu .boton-tema .tema-sol, [data-tema="oscuro"] .menu .boton-tema .tema-luna { display:none; }
+[data-tema="oscuro"] .menu .boton-tema .tema-sol { display:block; }
 .camino.estudiar h2, .camino.estudiar span, .companeros-portada h1 { color:#0A2540; }
 
 /* Ajustes que no se resuelven solo con variables */
