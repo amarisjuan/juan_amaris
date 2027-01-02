@@ -57,6 +57,8 @@
             </div>
             <div class="mis-acciones">
                 <a class="boton secundario" th:href="@{/inmuebles/{id}/editar(id=${i.id})}">Editar</a>
+                <a class="boton secundario" th:if="${verContratos and i.operacion.name() == 'ARRIENDO' and #lists.contains({'APARTAMENTO','CASA','APARTAESTUDIO','HABITACION'}, i.tipo.name())}"
+                   th:href="@{/contratos/nuevo(inmueble=${i.id})}">Hacer contrato</a>
                 <form th:action="@{/inmuebles/{id}/estado(id=${i.id})}" method="post">
                     <button class="boton secundario" th:text="${i.activo ? 'Pausar' : 'Activar'}"></button></form>
                 <form th:action="@{/inmuebles/{id}/eliminar(id=${i.id})}" method="post"

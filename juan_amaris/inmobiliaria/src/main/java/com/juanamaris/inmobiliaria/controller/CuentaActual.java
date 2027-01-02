@@ -13,7 +13,20 @@ public class CuentaActual {
 
     private final UsuarioRepository usuarios;
 
-    public CuentaActual(UsuarioRepository usuarios) { this.usuarios = usuarios; }
+    private final boolean contratosAbiertos;
+
+    public CuentaActual(UsuarioRepository usuarios,
+                        @org.springframework.beans.factory.annotation.Value("${app.contratos.abierto}") boolean contratosAbiertos) {
+        this.usuarios = usuarios;
+        this.contratosAbiertos = contratosAbiertos;
+    }
+
+    /** El apartado de contratos está cerrado al público: mientras tanto solo lo ve el administrador. */
+    @ModelAttribute("verContratos")
+    public boolean verContratos() {
+        var a = SecurityContextHolder.getContext().getAuthentication();
+        return contratosAbiertos || (a != null && a.getAuthorities().stream().anyMatch(r -> r.getAuthority().equals("ROLE_ADMIN")));
+    }
 
     @ModelAttribute("cuentaActual")
     public Usuario cuentaActual() {

@@ -36,6 +36,7 @@
                 <a th:href="@{/mis-inmuebles}"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg> Mis inmuebles</a>
                 <a th:href="@{/guardados}"><svg th:replace="~{fragmentos/base :: ic('corazon')}"></svg> Mis guardados</a>
                 <a th:href="@{/alertas}"><svg th:replace="~{fragmentos/base :: ic('campana')}"></svg> Mis alertas</a>
+                <a th:if="${verContratos}" th:href="@{/contratos}"><svg th:replace="~{fragmentos/base :: ic('documento')}"></svg> Mis contratos</a>
                 <a th:href="@{/mi-registro}"><svg th:replace="~{fragmentos/base :: ic('candado')}"></svg> Registro de anunciante</a>
                 <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"><svg th:replace="~{fragmentos/base :: ic('lista')}"></svg> Panel</a>
                 <form th:action="@{/logout}" method="post">

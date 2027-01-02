@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Tu contrato está listo')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="contrato">
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+    <h1>Tu contrato está listo</h1>
+    <p class="contrato-entrada">Documento <strong th:text="${contrato.codigo}"></strong>. Puedes descargarlo hasta el
+        <strong th:text="${#temporals.format(vence, 'dd/MM/yyyy')}"></strong>; ese día lo borramos.</p>
+    <p class="botones"><a class="boton acento" th:href="@{/contratos/{id}/pdf(id=${contrato.id})}"><svg th:replace="~{fragmentos/base :: ic('documento')}"></svg> Descargar PDF</a>
+        <a class="boton secundario" th:href="@{/contratos}">Mis contratos</a></p>
+    <section class="contrato-aviso">
+        <h2>Cómo firmarlo</h2>
+        <h3>Antes de firmar</h3>
+        <ol>
+            <li>Conoce el inmueble en persona y pide ver el documento de identidad de quien firma.</li>
+            <li>Comprueba que quien arrienda puede hacerlo: pide el certificado de tradición reciente o, si no es el dueño, el poder o la autorización escrita.</li>
+            <li>Lean todo el contrato y revisen nombres, documentos, valores y fechas. No dejen espacios en blanco.</li>
+            <li>No entregues dinero antes de ver el inmueble y firmar. Nadie puede pedirte depósito en un arriendo de vivienda.</li>
+        </ol>
+        <h3>Para firmar a mano</h3>
+        <ol>
+            <li>Impriman una copia para cada firmante: arrendador, cada arrendatario y el codeudor, si hay.</li>
+            <li>Firmen todas las copias en la última hoja y pongan iniciales en las demás y en el inventario.</li>
+            <li>Cada persona se queda con una copia con firmas originales. El arrendador debe entregarla dentro de los 10 días siguientes.</li>
+            <li>Ir a la notaría no es obligatorio: el contrato vale con las firmas. Si quieren más seguridad sobre quién firmó, pueden pedir el reconocimiento de firmas en una notaría.</li>
+            <li>La ley no exige testigos.</li>
+        </ol>
+        <h3>Para firmar electrónicamente</h3>
+        <ol>
+            <li>Usen un servicio de firma electrónica que identifique a cada persona y muestre si el documento cambió después.</li>
+            <li>Todos deben firmar el mismo archivo y guardar el PDF firmado y su constancia.</li>
+            <li>Pegar la foto o el dibujo de una firma en el PDF es una prueba débil. Mejor no lo hagan.</li>
+        </ol>
+        <h3>El día de la entrega</h3>
+        <ol>
+            <li>Revisen el inventario, tomen fotos con fecha y anoten las lecturas de los contadores.</li>
+            <li>Guarda todos los recibos de pago.</li>
+        </ol>
+        <h3>Para terminar el contrato</h3>
+        <p>Casi siempre se avisa por escrito con 3 meses de anticipación y por correo postal certificado. En un cuarto tipo pensión bastan 10 días.
+            Revisa la cláusula décima séptima.</p>
+    </section>
+    <p class="contrato-pie" th:text="${avisoCorto}"></p>
+</main>
+</body>
+</html>

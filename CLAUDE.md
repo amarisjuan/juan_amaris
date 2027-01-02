@@ -99,13 +99,20 @@ alianzas con oficinas de bienestar universitario.
   resultados está oculto hasta tocar "Ver mapa" (el dueño no lo quiso fijo) y los círculos de zona solo salen al abrir una tarjeta.
   **Modo oscuro** (`js/tema.js`, `data-tema` en `<html>`, recuerda en localStorage): en CSS usar `--superficie`, `--titulo`, `--enlace`,
   `--texto-2`, `--borde-fuerte`; `--marca-900` y `--blanco` solo para fondos de marca y texto sobre ellos. `antiestafaCorta` en los listados; el aviso completo sigue junto al contacto. Sin degradados ni portadas centradas.
+- **Generador de contratos de vivienda** (`/contratos`, paquete `contrato/`, 2027-01-02): formulario de 9 pasos, vista previa con marca de agua y
+  PDF (OpenPDF) con cláusulas, firmas e inventario. **Cerrado**: `CONTRATOS_ABIERTO=false`, solo lo ve el ADMIN, que genera sin pago para probar.
+  Precio $35.000 (`app.contratos.precio`). Plantilla y preguntas de Argenis en `resources/datos/contratos/` (`vivienda-1.md` y
+  `formulario-vivienda-1.json`): si cambia el texto, crear versión nueva y cambiar `CalculoContrato.VERSION`. Textos aceptados en
+  `AvisosContrato` (prueba con hash, sin IP). Lo que escribe la persona entra siempre como texto. Borradores: 7 días; contenido: 30 días
+  después de generado. El IPC (`CONTRATOS_IPC`) se actualiza cada enero. **Antes de abrir:** forma de pago, datos del vendedor (nombre, NIT,
+  dirección, teléfono), política 1.2, términos, abogado y contador.
 - Datos demo: usuario `admin@inmobiliaria.co` / `admin123` (cambiar antes de producción).
 
 ## Comandos
 ```bash
 cd juan_amaris/inmobiliaria
 ./mvnw spring-boot:run   # http://localhost:8080
-./mvnw test              # 63 pruebas con MockMvc
+./mvnw test              # 70 pruebas con MockMvc
 ```
 
 ## Cuidado (errores ya vistos)

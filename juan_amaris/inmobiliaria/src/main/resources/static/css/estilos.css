@@ -889,3 +889,88 @@ main.sin-margen { max-width:none; padding:0; }
   .menu nav > a .ic { display:none; }
   .menu-cuenta summary > span:not(.avatar) { display:none; }
 }
+
+/* ---------- Contratos ---------- */
+main.contrato { max-width:820px; padding:28px 20px 56px; }
+.contrato h1 { margin:0 0 6px; }
+.contrato-entrada { margin:0 0 20px; color:var(--texto-2); line-height:1.55; }
+.contrato [hidden] { display:none !important; }
+.contrato-aviso { margin-top:32px; line-height:1.6; }
+.contrato-aviso h3 { margin:18px 0 2px; font-size:1rem; }
+.contrato-aviso p { margin:0; color:var(--texto-2); }
+.contrato-aviso ol { margin:4px 0 0; padding-left:22px; color:var(--texto-2); }
+.contrato-aviso li { margin:4px 0; }
+.contrato-mensaje summary, .contrato-corregir summary { cursor:pointer; color:var(--enlace); font-weight:600; }
+.contrato-mensaje p { background:var(--marca-100); padding:12px 14px; border-radius:var(--radio-sm); line-height:1.5; }
+.contrato-pie { margin:18px 0 0; color:var(--gris); font-size:.9rem; line-height:1.5; }
+
+.pasos ol { display:flex; gap:4px; list-style:none; margin:0 0 20px; padding:0; }
+.pasos li { flex:1; min-width:0; border-top:4px solid var(--borde); padding-top:8px; font-size:.78rem; line-height:1.25; color:var(--gris); }
+.pasos li a { color:var(--enlace); text-decoration:none; }
+.pasos li a:hover { text-decoration:underline; }
+.pasos li b { display:block; font-size:.95rem; }
+.pasos li.hecho { border-color:var(--enlace); }
+.pasos li.actual { border-color:var(--acento); color:var(--titulo); font-weight:700; }
+.pasos-cuenta { display:none; margin:0 0 4px; color:var(--gris); font-weight:600; font-size:.9rem; }
+
+.contrato-campos { display:grid; grid-template-columns:1fr 1fr; gap:20px 18px; padding:24px; align-items:start; }
+.contrato-campos .pregunta { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.contrato-campos .ancha, .contrato-campos .grupo, .contrato-botones { grid-column:1 / -1; }
+.contrato-campos .grupo { margin:6px 0 -8px; font-size:1.05rem; }
+.contrato-campos label small { color:var(--gris); font-weight:400; }
+.contrato-campos .ayuda { font-size:.88rem; line-height:1.4; }
+.pregunta-titulo { font-weight:600; }
+.con-error input, .con-error select, .con-error textarea { border-color:var(--error); }
+.opcion-sino { border:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px 8px; }
+.opcion-sino legend { padding:0; margin-bottom:6px; font-weight:600; color:var(--tinta); display:block; }
+.contrato-campos .opcion-sino label { position:relative; display:block; }
+.opcion-sino input { position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.opcion-sino span { display:block; text-align:center; padding:9px; border:1px solid var(--borde); border-radius:var(--radio-sm); font-weight:500; }
+.opcion-sino input:checked + span { background:var(--marca-100); border-color:var(--enlace); color:var(--enlace-fuerte); font-weight:700; }
+.opcion-sino input:focus-visible + span { outline:2px solid var(--enlace); outline-offset:2px; }
+.con-pesos { display:flex; align-items:center; gap:8px; }
+.con-pesos input { flex:1; }
+.inventario { display:flex; flex-direction:column; gap:8px; }
+.inventario-fila { display:grid; grid-template-columns:70px 1fr 1fr 40px; gap:8px; }
+.inventario-quitar { border:1px solid var(--borde); border-radius:var(--radio-sm); background:none; color:var(--error); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+#inventario-agregar { align-self:flex-start; }
+.contrato-botones { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--borde); padding-top:18px; }
+
+.contrato-advertencias ul { margin:6px 0 0; padding-left:20px; line-height:1.5; }
+.contrato-corregir { margin:16px 0; }
+.contrato-corregir p { display:flex; flex-wrap:wrap; gap:8px 18px; margin:10px 0 0; }
+/* La hoja siempre es blanca, como el papel */
+.hoja { position:relative; background:#fff; color:#1A1A1A; border:1px solid var(--borde); border-radius:6px; box-shadow:var(--sombra); padding:56px 60px; margin:16px 0 28px;
+  font-size:.95rem; line-height:1.55; overflow-wrap:anywhere; user-select:none; -webkit-user-select:none; }
+.hoja h2, .hoja h3 { color:#0A2540; }
+.hoja-titulo { text-align:center; font-size:1.25rem; margin:0 0 18px; }
+.hoja h3 { font-size:1rem; margin:22px 0 4px; }
+.hoja p { margin:3px 0; }
+.hoja p.separado { margin-top:12px; }
+.hoja p.vineta { padding-left:18px; position:relative; }
+.hoja p.vineta::before { content:""; position:absolute; left:4px; top:.65em; width:5px; height:5px; border-radius:50%; background:#0B4A6F; }
+.hoja p.numeral { padding-left:20px; text-indent:-16px; }
+.hoja p.firma { margin-top:30px; }
+.hoja-tabla { overflow-x:auto; margin:12px 0; }
+.hoja table { width:100%; border-collapse:collapse; font-size:.9rem; }
+.hoja th, .hoja td { border:1px solid #C5D3DE; padding:7px 10px; text-align:left; background:none; color:inherit; }
+.hoja th { background:#E6F0F6; color:#0A2540; }
+.hoja-pie { border-top:1px solid #C5D3DE; margin-top:28px !important; padding-top:10px; font-size:.75rem; color:#5B6B7C; }
+.hoja-marca { position:absolute; inset:0; pointer-events:none; overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Ctext x='210' y='160' text-anchor='middle' transform='rotate(-28 210 150)' font-family='sans-serif' font-size='40' font-weight='700' fill='%230B4A6F' fill-opacity='.09'%3EVISTA PREVIA%3C/text%3E%3C/svg%3E"); }
+.contrato-compra h2 { margin:0; }
+.contrato-compra ul { margin:0; padding-left:20px; line-height:1.55; }
+.contrato-precio { margin:0; font-size:1.8rem; font-weight:800; color:var(--titulo); }
+.contrato-precio small { font-size:.95rem; font-weight:400; color:var(--gris); }
+@media print { .revisar .hoja { display:none; } }
+@media (max-width:700px) {
+  main.contrato { padding:20px 16px 40px; }
+  .pasos li { font-size:0; padding:0; }
+  .pasos li b { display:none; }
+  .pasos-cuenta { display:block; }
+  .contrato-campos { grid-template-columns:1fr; padding:18px; }
+  .inventario-fila { grid-template-columns:60px 1fr 40px; }
+  .inventario-fila input:nth-child(3) { grid-column:1 / 3; grid-row:2; }
+  .inventario-quitar { grid-row:1; grid-column:3; }
+  .hoja { padding:28px 20px; }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Contrato de arriendo')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="contrato">
+    <nav class="pasos" aria-label="Pasos del contrato">
+        <ol>
+            <li th:each="p, s : ${pasos}" th:classappend="${s.count == n} ? 'actual' : (${s.count < hasta} ? 'hecho' : '')">
+                <a th:if="${s.count <= hasta and s.count != n}" th:href="@{/contratos/{id}/paso/{k}(id=${contrato.id},k=${s.count})}"><b th:text="${s.count}"></b> <span th:text="${p.titulo()}"></span></a>
+                <span th:unless="${s.count <= hasta and s.count != n}" th:attr="aria-current=${s.count == n ? 'step' : null}"><b th:text="${s.count}"></b> <span th:text="${p.titulo()}"></span></span>
+            </li>
+        </ol>
+    </nav>
+    <p class="pasos-cuenta" th:text="'Paso ' + ${n} + ' de ' + ${#lists.size(pasos)}"></p>
+    <h1 th:text="${paso.titulo()}"></h1>
+    <p class="contrato-entrada" th:text="${paso.intro()}"></p>
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+    <p class="alerta error" role="alert" th:unless="${errores.empty}">Revisa los datos marcados en rojo para continuar.</p>
+
+    <form id="form-contrato" class="formulario contrato-campos" method="post" novalidate autocomplete="off"
+          th:action="@{/contratos/{id}/paso/{n}(id=${contrato.id},n=${n})}">
+        <th:block th:each="c : ${campos}" th:with="v=${valores[c.nombre()]}, e=${errores[c.nombre()]}">
+            <h2 class="grupo" th:if="${#strings.startsWith(c.nombre(), 'arrendatario') and #strings.endsWith(c.nombre(), 'Nombre')}" th:attr="data-si=${c.si()}"
+                th:text="'Persona ' + ${#strings.substring(c.nombre(), 12, 13)}"></h2>
+            <div class="pregunta" th:classappend="${(c.ancho() ? 'ancha ' : '') + (e != null ? 'con-error' : '')}" th:attr="data-si=${c.si()}">
+                <label class="casilla-linea" th:if="${c.tipo() == 'casilla'}"><input type="checkbox" th:name="${c.nombre()}" value="si" th:checked="${v == 'si'}">
+                    <span th:text="${c.etiqueta()}"></span></label>
+
+                <fieldset class="opcion-sino" th:if="${c.tipo() == 'sino'}">
+                    <legend th:text="${c.etiqueta()}"></legend>
+                    <label><input type="radio" th:name="${c.nombre()}" value="si" th:checked="${v == 'si'}"><span>Sí</span></label>
+                    <label><input type="radio" th:name="${c.nombre()}" value="no" th:checked="${v == 'no'}"><span>No</span></label>
+                </fieldset>
+
+                <th:block th:if="${c.tipo() == 'tabla'}">
+                    <span class="pregunta-titulo" th:text="${c.etiqueta()}"></span>
+                    <div class="inventario" id="inventario">
+                        <div class="inventario-fila" th:each="f : ${filas}">
+                            <input name="inventarioCantidad" inputmode="numeric" aria-label="Cantidad" placeholder="Cant." th:value="${f[0]}">
+                            <input name="inventarioElemento" maxlength="100" aria-label="Elemento" placeholder="Elemento" th:value="${f[1]}">
+                            <input name="inventarioEstado" maxlength="100" aria-label="Estado" placeholder="Estado" th:value="${f[2]}">
+                            <button type="button" class="inventario-quitar" aria-label="Quitar fila"><svg th:replace="~{fragmentos/base :: ic('no')}"></svg></button>
+                        </div>
+                        <div class="inventario-fila nueva">
+                            <input name="inventarioCantidad" inputmode="numeric" aria-label="Cantidad" placeholder="Cant.">
+                            <input name="inventarioElemento" maxlength="100" aria-label="Elemento" placeholder="Elemento">
+                            <input name="inventarioEstado" maxlength="100" aria-label="Estado" placeholder="Estado">
+                            <button type="button" class="inventario-quitar" aria-label="Quitar fila"><svg th:replace="~{fragmentos/base :: ic('no')}"></svg></button>
+                        </div>
+                    </div>
+                    <button type="button" class="boton secundario" id="inventario-agregar">Agregar otro elemento</button>
+                </th:block>
+
+                <label th:unless="${#lists.contains({'casilla','sino','tabla'}, c.tipo())}">
+                    <span><span th:text="${c.etiqueta()}"></span> <small th:unless="${c.obligatorio()}">(opcional)</small></span>
+                    <select th:if="${c.tipo() == 'lista'}" th:name="${c.nombre()}" th:attr="aria-invalid=${e != null}">
+                        <option value="">Elige...</option>
+                        <option th:each="o : ${c.opciones()}" th:value="${o[0]}" th:text="${o[1]}" th:selected="${v == o[0]}"></option>
+                    </select>
+                    <select th:if="${c.tipo() == 'municipio'}" th:name="${c.nombre()}" th:attr="aria-invalid=${e != null}">
+                        <option value="">Elige la ciudad...</option>
+                        <optgroup th:each="d : ${municipios}" th:label="${d.key}">
+                            <option th:each="m : ${d.value}" th:value="${m.codigo()}" th:text="${m.nombre()}" th:selected="${v == m.codigo()}"></option>
+                        </optgroup>
+                    </select>
+                    <textarea th:if="${c.tipo() == 'parrafo'}" th:name="${c.nombre()}" rows="3" th:attr="maxlength=${c.max()},aria-invalid=${e != null}" th:text="${v}"></textarea>
+                    <span class="con-pesos" th:if="${c.tipo() == 'dinero'}"><b>$</b><input th:name="${c.nombre()}" inputmode="numeric" data-dinero th:value="${v}" th:attr="aria-invalid=${e != null}"></span>
+                    <input th:if="${#lists.contains({'texto','entero','fecha','hora','telefono','correo'}, c.tipo())}" th:name="${c.nombre()}" th:value="${v}"
+                           th:type="${ {'texto':'text','entero':'text','fecha':'date','hora':'time','telefono':'tel','correo':'email'}[c.tipo()] }"
+                           th:attr="maxlength=${c.tipo() == 'texto' ? c.max() : null},inputmode=${c.tipo() == 'entero' ? 'numeric' : null},aria-invalid=${e != null}">
+                </label>
+                <small class="ayuda" th:if="${c.ayuda() != null}" th:text="${c.ayuda()}"></small>
+                <small class="campo-error" th:if="${e != null}" th:text="${e}"></small>
+            </div>
+        </th:block>
+        <div class="contrato-botones">
+            <a class="boton secundario" th:href="${n > 1} ? @{/contratos/{id}/paso/{k}(id=${contrato.id},k=${n - 1})} : @{/contratos}">Volver</a>
+            <button class="boton acento" type="submit" th:text="${n == #lists.size(pasos)} ? 'Ver mi contrato' : 'Guardar y seguir'"></button>
+        </div>
+    </form>
+    <p class="contrato-pie" th:text="${avisoCorto}"></p>
+</main>
+<script th:src="@{/js/contratos.js}" defer></script>
+</body>
+</html>

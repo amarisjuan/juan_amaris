@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Mis contratos')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="mis">
+    <div class="mis-cabecera">
+        <div>
+            <h1>Mis contratos</h1>
+            <p class="ayuda">Contratos de arriendo de vivienda, listos para imprimir y firmar.</p>
+        </div>
+        <a class="boton acento" th:href="@{/contratos/nuevo}"><svg th:replace="~{fragmentos/base :: ic('documento')}"></svg> Nuevo contrato</a>
+    </div>
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+    <p class="alerta aviso" th:unless="${contratosAbierto}">Este apartado está cerrado al público. Solo lo ve el administrador.</p>
+
+    <section th:if="${contratos.empty}" class="mis-vacio">
+        <span class="mis-vacio-icono"><svg th:replace="~{fragmentos/base :: ic('documento')}"></svg></span>
+        <h2>Aún no tienes contratos</h2>
+        <p>Respondes unas preguntas, revisas el contrato completo y descargas el PDF.</p>
+        <a class="boton" th:href="@{/contratos/nuevo}">Hacer mi primer contrato</a>
+    </section>
+
+    <div class="mis-lista" th:unless="${contratos.empty}">
+        <article class="mis-item sin-foto-item" th:each="c : ${contratos}">
+            <div class="mis-info">
+                <span class="estado" th:classappend="${c.borrador} ? 'pausado' : 'activo'" th:text="${c.borrador} ? 'Borrador' : 'Listo'"></span>
+                <h3 th:text="'Contrato ' + ${c.codigo}"></h3>
+                <p class="ayuda" th:if="${c.borrador}" th:text="'Último cambio: ' + ${#temporals.format(c.actualizado, 'dd/MM/yyyy')} + '. Se borra a los 7 días sin cambios.'"></p>
+                <p class="ayuda" th:if="${!c.borrador and c.datos != null}" th:text="'Disponible hasta el ' + ${#temporals.format(c.generado.plusDays(30), 'dd/MM/yyyy')}"></p>
+                <p class="ayuda" th:if="${c.datos == null}">El contenido ya se borró.</p>
+            </div>
+            <div class="mis-acciones" th:if="${c.datos != null}">
+                <a class="boton" th:href="@{/contratos/{id}(id=${c.id})}" th:text="${c.borrador} ? 'Continuar' : 'Ver'"></a>
+                <form th:action="@{/contratos/{id}/eliminar(id=${c.id})}" method="post" onsubmit="return confirm('¿Borrar este contrato y sus datos? No se puede deshacer.')">
+                    <button class="boton peligro-suave">Borrar</button></form>
+            </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

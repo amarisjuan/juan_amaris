@@ -32,6 +32,8 @@ public class EliminacionCuentaService {
     private com.juanamaris.inmobiliaria.repository.FavoritoRepository favoritos;
     @org.springframework.beans.factory.annotation.Autowired
     private AlertaService alertas;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.juanamaris.inmobiliaria.contrato.ContratoService contratos;
 
     public EliminacionCuentaService(UsuarioRepository usuarios, InmuebleRepository inmuebles, CompaneroRepository companeros,
                                     TokenRecuperacionRepository tokens, AlmacenFotosService fotos, PasswordEncoder encoder) {
@@ -56,6 +58,7 @@ public class EliminacionCuentaService {
         tokens.deleteByUsuario(u);
         favoritos.borrarDeUsuario(u);
         alertas.borrarPorEliminacion(u);
+        contratos.borrarPorEliminacion(u);
         LocalDateTime ahora = LocalDateTime.now();
         u.setEmail("eliminada-" + u.getId() + "@cuenta-eliminada.invalid");
         u.setNombres("Cuenta");

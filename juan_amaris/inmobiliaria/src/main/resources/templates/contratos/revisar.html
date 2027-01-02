@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Revisa tu contrato')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="contrato revisar">
+    <h1>Lee tu contrato completo</h1>
+    <p class="contrato-entrada">Así va a quedar. Revisa nombres, documentos, valores y fechas.</p>
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+    <section class="alerta aviso contrato-advertencias" th:unless="${advertencias.empty}">
+        <div><strong>Ten en cuenta</strong>
+            <ul><li th:each="a : ${advertencias}" th:text="${a}"></li></ul></div>
+    </section>
+    <details class="contrato-corregir">
+        <summary>Corregir algo</summary>
+        <p><a th:each="p, s : ${pasos}" th:href="@{/contratos/{id}/paso/{k}(id=${contrato.id},k=${s.count})}" th:text="${p.titulo()}"></a></p>
+    </details>
+
+    <article class="hoja" aria-label="Vista previa del contrato">
+        <div class="hoja-marca" aria-hidden="true"></div>
+        <th:block th:each="b : ${doc.cuerpo()}" th:with="t=${b.tipo().name()}">
+            <h2 class="hoja-titulo" th:if="${t == 'TITULO'}" th:text="${b.lineas()[0][0].texto()}"></h2>
+            <h3 th:if="${t == 'SUBTITULO'}" th:text="${b.lineas()[0][0].texto()}"></h3>
+            <p th:if="${#lists.contains({'PARRAFO','VINETA','NUMERAL','FIRMA'}, t)}" th:classappend="${#strings.toLowerCase(t) + (b.separado() ? ' separado' : '')}"
+               ><th:block th:each="l, s : ${b.lineas()}"><br th:unless="${s.first}"><th:block th:each="x : ${l}"
+                ><strong th:if="${x.negrita()}" th:text="${x.texto()}"></strong><em th:if="${x.cursiva()}" th:text="${x.texto()}"></em><th:block
+                th:unless="${x.negrita() or x.cursiva()}" th:text="${x.texto()}"></th:block></th:block></th:block></p>
+            <div class="hoja-tabla" th:if="${t == 'TABLA'}"><table>
+                <tr th:each="f, s : ${b.filas()}"><th:block th:each="c : ${f}"><th th:if="${s.first}"><th:block th:each="x : ${c}" th:text="${x.texto()}"></th:block></th><td
+                        th:unless="${s.first}"><th:block th:each="x : ${c}" th:text="${x.texto()}"></th:block></td></th:block></tr>
+            </table></div>
+        </th:block>
+        <p class="hoja-pie" th:text="${doc.pie()}"></p>
+    </article>
+
+    <section class="formulario contrato-compra">
+        <h2>Generar mi contrato</h2>
+        <p class="contrato-precio">$<span th:text="${precio}"></span> <small>un solo pago, con todos los costos incluidos</small></p>
+        <ul>
+            <li>Un contrato de arrendamiento de vivienda urbana en PDF, con los datos que escribiste.</li>
+            <li>Lo descargas en "Mis contratos" durante 30 días. Después lo borramos: guarda tu copia.</li>
+            <li>No incluye firma electrónica, autenticación en notaría, póliza, estudio del arrendatario ni asesoría de un abogado.</li>
+        </ul>
+        <p class="ayuda" th:text="${avisoCorto}"></p>
+        <form th:if="${puedeProbar}" th:action="@{/contratos/{id}/generar(id=${contrato.id})}" method="post">
+            <label class="casilla-linea"><input type="checkbox" name="acepta" value="true" required><span th:text="${textoUso}"></span></label>
+            <p class="alerta aviso">El pago todavía no está activo. Como administrador puedes generarlo sin pagar, para probar.</p>
+            <button class="boton acento" type="submit">Generar contrato de prueba</button>
+        </form>
+        <p class="alerta aviso" th:unless="${puedeProbar}">El pago todavía no está disponible. Tu borrador queda guardado 7 días.</p>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/base :: head('Contrato de arriendo')}"></head>
+<body>
+<header th:replace="~{fragmentos/base :: menu}"></header>
+<main class="contrato">
+    <div th:replace="~{fragmentos/base :: mensajes}"></div>
+    <h1>Contrato de arriendo de vivienda</h1>
+    <p class="contrato-entrada">Respondes las preguntas, lees el contrato completo y lo descargas en PDF para firmar.
+        Vale <strong>$<span th:text="${precio}"></span></strong>, un solo pago, y solo pagas después de revisarlo.</p>
+
+    <form class="formulario" th:action="@{/contratos}" method="post">
+        <label th:unless="${misInmuebles.empty}">¿Es de un inmueble que ya publicaste?
+            <select name="inmueble">
+                <option value="">No, lo escribo desde cero</option>
+                <option th:each="i : ${misInmuebles}" th:value="${i.id}" th:text="${i.titulo}" th:selected="${elegido == i.id}"></option>
+            </select>
+            <small class="ayuda">Si lo eliges, llenamos lo que ya sabemos y tú lo revisas.</small></label>
+
+        <label class="casilla-linea"><input type="checkbox" name="autoriza" value="true" required>
+            <span><span th:text="${textoDatos}"></span> <a th:href="@{/politica-de-datos}" target="_blank">Política de datos</a></span></label>
+        <label class="casilla-linea"><input type="checkbox" name="declara" value="true" required><span th:text="${textoTerceros}"></span></label>
+        <details class="contrato-mensaje">
+            <summary>Mensaje para pedirle permiso a la otra persona</summary>
+            <p id="mensaje-terceros" th:text="${mensajeTerceros}"></p>
+            <button type="button" class="boton secundario" data-copiar="mensaje-terceros">Copiar mensaje</button>
+        </details>
+        <button class="boton acento" type="submit">Empezar</button>
+    </form>
+
+    <section class="contrato-aviso">
+        <h2>Antes de generar tu contrato</h2>
+        <h3>Qué es</h3>
+        <p>Una herramienta que pone tus datos en un modelo de contrato de arrendamiento de vivienda urbana, preparado con base en la Ley 820 de 2003.
+            El resultado es un archivo PDF que puedes imprimir y firmar.</p>
+        <h3>Qué no es</h3>
+        <p>No es asesoría jurídica ni la revisión de un abogado. Nidal Inmuebles no es arrendador, arrendatario, codeudor, intermediario ni representante
+            de nadie en tu contrato. Tampoco comprueba quién es cada persona, si el arrendador es el dueño, si los datos son ciertos ni si la otra parte va
+            a cumplir.</p>
+        <h3>Qué decides tú</h3>
+        <p>Si usas el modelo, con quién firmas, el valor del canon y las condiciones. Eres responsable de que los datos sean ciertos, de leer el documento
+            antes de firmarlo y de cumplir lo que pactes.</p>
+        <h3>Por qué respondemos nosotros</h3>
+        <p>Por entregarte el documento que pagaste, con los datos que escribiste, legible y completo, y por corregirlo o devolverte el dinero si el error es
+            nuestro. Nada de lo que dice este aviso limita los derechos que te da la ley como consumidor.</p>
+        <h3>Cuándo no sirve este modelo</h3>
+        <p>Para locales, oficinas, bodegas, alojamiento turístico o por días, predios rurales, arrendatarios que sean empresas, o contratos que vaya a firmar
+            un menor de edad.</p>
+        <h3>Cuándo conviene un abogado</h3>
+        <p>Si hay un conflicto entre las partes, si el inmueble tiene embargos o varios dueños, si quien arrienda no es el propietario, o si quieres pactar
+            algo que el formulario no ofrece.</p>
+    </section>
+</main>
+<script th:src="@{/js/contratos.js}" defer></script>
+</body>
+</html>
