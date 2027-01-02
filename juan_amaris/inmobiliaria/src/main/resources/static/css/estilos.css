@@ -860,8 +860,10 @@ main.sin-margen { max-width:none; padding:0; }
 
 /* Estrella que parpadea en el cielo de la portada */
 .inicio { position:relative; }
-.estrella { position:absolute; top:44px; right:max(28px, 5vw); width:72px; height:72px; fill:#FFE3AE; pointer-events:none; overflow:visible; filter:drop-shadow(0 0 12px rgba(242,182,92,.75));
-  animation:parpadeo 2.6s ease-in-out infinite; }
-@keyframes parpadeo { 0%, 100% { opacity:1; transform:scale(1); } 50% { opacity:.25; transform:scale(.72); } }
-@media (max-width:700px) { .estrella { top:12px; right:18px; width:30px; height:30px; } .inicio:not(.compacto) { padding-top:48px; } }
-@media (prefers-reduced-motion:reduce) { .estrella { animation:none; } }
+.estrella { position:absolute; top:44px; right:max(28px, 5vw); width:46px; height:46px; fill:#FFE3AE; pointer-events:none; overflow:visible; filter:drop-shadow(0 0 12px rgba(242,182,92,.75));
+  animation:parpadeo 2s ease-in-out infinite; }
+@keyframes parpadeo { 0%, 100% { opacity:1; transform:scale(1); } 50% { opacity:.1; transform:scale(.7); } }
+@keyframes parpadeo-suave { 0%, 100% { opacity:1; } 50% { opacity:.1; } }
+@media (max-width:700px) { .estrella { top:12px; right:18px; width:24px; height:24px; } .inicio:not(.compacto) { padding-top:48px; } }
+/* Con las animaciones del equipo apagadas: solo cambia la luz, sin movimiento */
+@media (prefers-reduced-motion:reduce) { .estrella { animation:parpadeo-suave 3s ease-in-out infinite !important; } }
