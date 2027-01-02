@@ -95,8 +95,10 @@ alianzas con oficinas de bienestar universitario.
   no acepta de nuevo); aviso con "Entendido" en la cabecera (`Usuario.avisoPoliticaVisto`). Fuentes en `legal/datos` y `legal/plantillas`.
 - **Rediseño (2027-01-02, en curso):** inicio y `/companeros` listos; faltan estudiantes, detalle, ingreso, mis inmuebles y el resto.
   Fuente Plus Jakarta Sans en `static/fonts`. Dibujos propios `img/barrio.svg` e `img/casa-compartida.svg`. Buscador con etiquetas
-  (`.buscador`, `js/filtros.js`: filtros activos que se quitan con un clic); con filtros la portada se compacta (`buscando`) y el mapa
-  va al lado. `antiestafaCorta` en los listados; el aviso completo sigue junto al contacto. Sin degradados ni portadas centradas.
+  (`.buscador`, `js/filtros.js`: filtros activos que se quitan con un clic); con filtros la portada se compacta (`buscando`). El mapa de
+  resultados está oculto hasta tocar "Ver mapa" (el dueño no lo quiso fijo) y los círculos de zona solo salen al abrir una tarjeta.
+  **Modo oscuro** (`js/tema.js`, `data-tema` en `<html>`, recuerda en localStorage): en CSS usar `--superficie`, `--titulo`, `--enlace`,
+  `--texto-2`, `--borde-fuerte`; `--marca-900` y `--blanco` solo para fondos de marca y texto sobre ellos. `antiestafaCorta` en los listados; el aviso completo sigue junto al contacto. Sin degradados ni portadas centradas.
 - Datos demo: usuario `admin@inmobiliaria.co` / `admin123` (cambiar antes de producción).
 
 ## Comandos

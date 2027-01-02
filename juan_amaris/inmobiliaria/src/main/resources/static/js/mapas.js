@@ -86,15 +86,20 @@ const Mapas = (() => {
         return div;
     }
 
-    /** Inmueble en el mapa de resultados: zona aproximada + etiqueta con el precio que abre la tarjeta. */
-    function inmueble(mapa, p) {
+    /**
+     * Inmueble en el mapa de resultados: zona aproximada + etiqueta con el precio que abre la tarjeta.
+     * Con zonaAlAbrir, el círculo de la zona solo se ve mientras la tarjeta está abierta (mapa más limpio).
+     */
+    function inmueble(mapa, p, zonaAlAbrir) {
         const circulo = L.circle([p.lat, p.lng], { radius: p.radio, color: '#0B4A6F', weight: 1, fillColor: '#0B4A6F',
-            fillOpacity: 0.10, interactive: false }).addTo(mapa);
+            fillOpacity: 0.10, interactive: false });
+        if (!zonaAlAbrir) circulo.addTo(mapa);
         const etiqueta = document.createElement('span');
         etiqueta.textContent = precioCorto(p.precio);
         const icono = L.divIcon({ className: 'marcador-precio', html: etiqueta, iconSize: null, iconAnchor: [0, 0] });
         const marca = L.marker([p.lat, p.lng], { icon: icono, title: p.titulo, riseOnHover: true })
             .bindPopup(tarjeta(p), { minWidth: 220, maxWidth: 260 }).addTo(mapa);
+        if (zonaAlAbrir) marca.on('popupopen', () => circulo.addTo(mapa)).on('popupclose', () => circulo.remove());
         marca.zona = circulo; // para ocultar o mostrar la zona junto con la etiqueta
         return marca;
     }

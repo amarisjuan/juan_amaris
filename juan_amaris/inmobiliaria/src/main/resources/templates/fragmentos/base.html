@@ -6,6 +6,7 @@
     <title th:text="${titulo} + ' | Nidal Inmuebles'">Nidal Inmuebles</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta name="theme-color" content="#0B4A6F">
+    <script th:src="@{/js/tema.js}"></script>
     <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
     <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
     <script th:src="@{/js/mapas.js}"></script>
@@ -20,7 +21,10 @@
         <a th:href="@{/}">Buscar</a>
         <a th:href="@{/estudiantes}"><svg th:replace="~{fragmentos/base :: ic('gorro')}"></svg> Estudiantes</a>
         <a th:href="@{/companeros}"><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg> Compañeros</a>
-        <a class="boton acento" th:href="@{/publicar}">Publicar inmueble</a>
+        <a class="boton acento" th:href="@{/publicar}">Publicar <span class="solo-pc">inmueble</span></a>
+        <button type="button" class="boton-tema" aria-label="Cambiar a modo oscuro">
+            <svg class="ic tema-luna" aria-hidden="true"><use th:href="@{/img/iconos.svg#luna}"></use></svg>
+            <svg class="ic tema-sol" aria-hidden="true"><use th:href="@{/img/iconos.svg#sol}"></use></svg></button>
         <details class="menu-cuenta" sec:authorize="isAuthenticated()">
             <summary aria-label="Mi cuenta">
                 <span class="avatar" th:text="${cuentaActual != null ? #strings.substring(cuentaActual.nombrePublico, 0, 1) : 'M'}">M</span>
@@ -58,7 +62,7 @@
 </div>
 
 <th:block th:fragment="tarjeta(i)">
-    <a class="tarjeta" th:href="@{/inmuebles/{id}(id=${i.id})}">
+    <a class="tarjeta inmueble" th:href="@{/inmuebles/{id}(id=${i.id})}">
         <div class="foto">
             <img th:if="${i.fotoPrincipal}" th:src="@{/fotos/{f}(f=${i.fotoPrincipal})}" alt="" loading="lazy">
             <span th:unless="${i.fotoPrincipal}" class="sin-foto" aria-label="Sin foto"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg></span>
@@ -74,7 +78,8 @@
                         th:text="${i.universidadCercana.nombreCorto}"></strong></p>
             <p class="datos">
                 <span th:text="${i.tipo.etiqueta}"></span>
-                <span th:if="${i.convivencia != null and i.convivencia.name() != 'MIXTO'}" class="regla"
+                <span th:if="${i.convivencia != null and i.convivencia.name() != 'MIXTO'
+                        and not #lists.contains({'LOCAL','OFICINA','BODEGA','LOTE'}, i.tipo.name())}" class="regla"
                       th:text="${i.convivencia.etiqueta}"></span>
                 <span th:if="${i.permiteMascotas}">Acepta mascotas</span>
                 <span th:if="${i.amoblado}">Amoblado</span>
