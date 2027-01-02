@@ -867,3 +867,25 @@ main.sin-margen { max-width:none; padding:0; }
 @media (max-width:700px) { .estrella { top:12px; right:18px; width:24px; height:24px; } .inicio:not(.compacto) { padding-top:48px; } }
 /* Con las animaciones del equipo apagadas: solo cambia la luz, sin movimiento */
 @media (prefers-reduced-motion:reduce) { .estrella { animation:parpadeo-suave 3s ease-in-out infinite !important; } }
+
+/* La portada llena la primera pantalla (sin franja blanca debajo de las casas) */
+.inicio:not(.compacto) { --cabecera:61px; display:flex; flex-direction:column; min-height:calc(100vh - var(--cabecera));
+  min-height:calc(100svh - var(--cabecera)); }
+.inicio:not(.compacto) > *:not(.barrio, .estrella) { width:100%; }
+.inicio:not(.compacto) .barrio { margin-top:auto; padding-top:6px; }
+@media (max-width:700px) { .inicio:not(.compacto) { --cabecera:95px; } }
+
+/* Tableta: el menú en una sola fila */
+@media (min-width:701px) and (max-width:1100px) {
+  .menu { flex-wrap:nowrap; }
+  .menu nav { flex-wrap:nowrap; gap:14px; }
+  .menu nav .solo-pc { display:none; }
+  .menu nav a { white-space:nowrap; }
+}
+@media (min-width:701px) and (max-width:900px) {
+  .menu { gap:12px; padding-left:16px; padding-right:16px; }
+  .menu .marca { white-space:nowrap; font-size:1.1rem; }
+  .menu nav { gap:10px; }
+  .menu nav > a .ic { display:none; }
+  .menu-cuenta summary > span:not(.avatar) { display:none; }
+}
