@@ -433,7 +433,6 @@ select:disabled { background:var(--fondo); color:var(--gris); cursor:not-allowed
 .casilla-mas { margin:4px 0 0 26px; color:var(--gris); }
 .casilla-mas summary { cursor:pointer; color:var(--marca-700, #0B4A6F); font-weight:600; }
 .casilla-mas p { margin:6px 0 0; }
-.aviso-google { font-size:.85rem; margin:6px 0 0; }
 .politica h2 { margin-top:28px; }
 
 /* Lista de usuarios del administrador */
