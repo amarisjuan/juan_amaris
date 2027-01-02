@@ -5,6 +5,8 @@
 <header th:replace="~{fragmentos/base :: menu}"></header>
 <main class="sin-margen">
     <section class="inicio" th:classappend="${buscando} ? 'compacto'">
+        <svg class="estrella" th:unless="${buscando}" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 2 C33.5 23 41 30.5 62 32 C41 33.5 33.5 41 32 62 C30.5 41 23 33.5 2 32 C23 30.5 30.5 23 32 2Z"/></svg>
         <div class="inicio-texto" th:unless="${buscando}">
             <h1>Tu nido, tu hogar.</h1>
             <p>Arriendos y ventas en toda Colombia. Hablas directo con quien publica.</p>

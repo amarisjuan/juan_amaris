@@ -645,7 +645,7 @@ main.sin-margen { max-width:none; padding:0; }
 
 /* Portada: el barrio de noche, con las ventanas encendidas */
 .inicio { background:var(--marca-900); padding:56px 20px 0; }
-.inicio > *:not(.barrio) { max-width:1200px; margin-left:auto; margin-right:auto; }
+.inicio > *:not(.barrio, .estrella) { max-width:1200px; margin-left:auto; margin-right:auto; }
 .inicio-texto h1 { color:#fff; font-size:clamp(2.4rem, 6vw, 4.2rem); font-weight:800; letter-spacing:-.025em; word-spacing:.06em; line-height:1.05; margin:0 0 12px; }
 .inicio-texto p { color:#C9DAE6; font-size:1.15rem; line-height:1.5; margin:0 0 28px; max-width:34em; }
 .inicio .barrio { display:block; width:calc(100% + 40px); margin:6px -20px 0; height:max(150px, 16.7vw); object-fit:cover; object-position:50% 100%; }
@@ -855,3 +855,11 @@ main.sin-margen { max-width:none; padding:0; }
   .resultados-cabecera .conteo { font-size:1.2rem; }
   .boton-mapa { padding:8px 12px; }
 }
+
+/* Estrella que parpadea en el cielo de la portada */
+.inicio { position:relative; }
+.estrella { position:absolute; top:44px; right:max(28px, 5vw); width:72px; height:72px; fill:#FFE3AE; pointer-events:none; overflow:visible; filter:drop-shadow(0 0 12px rgba(242,182,92,.75));
+  animation:parpadeo 2.6s ease-in-out infinite; }
+@keyframes parpadeo { 0%, 100% { opacity:1; transform:scale(1); } 50% { opacity:.25; transform:scale(.72); } }
+@media (max-width:700px) { .estrella { top:12px; right:18px; width:30px; height:30px; } .inicio:not(.compacto) { padding-top:48px; } }
+@media (prefers-reduced-motion:reduce) { .estrella { animation:none; } }
