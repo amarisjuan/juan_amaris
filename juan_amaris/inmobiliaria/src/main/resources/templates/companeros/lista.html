@@ -3,85 +3,122 @@
 <head th:replace="~{fragmentos/base :: head('Busco compañero de cuarto')}"></head>
 <body>
 <header th:replace="~{fragmentos/base :: menu}"></header>
-<main>
-    <section class="portada">
-        <h1><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg> Busco compañero de cuarto</h1>
-        <p>Encuentra con quién vivir cerca a tu universidad y divide los gastos.</p>
-        <p><a class="boton acento" th:href="@{/companeros/nuevo}">Publicar mi perfil</a></p>
+<main class="sin-margen">
+    <section class="companeros-portada">
+        <div>
+            <h1>Encuentra con quién compartir apartamento</h1>
+            <p>Estudiantes de tu universidad que buscan compañero o tienen un cuarto libre.</p>
+            <a class="boton oscuro" th:href="@{/companeros/nuevo}">Publicar mi perfil</a>
+        </div>
+        <img th:src="@{/img/casa-compartida.svg}" alt="" width="520" height="310">
     </section>
+    <div class="contenido">
     <div th:replace="~{fragmentos/base :: mensajes}"></div>
 
-    <form class="filtros" th:action="@{/companeros}" method="get" th:object="${filtro}">
-        <select id="sel-ciudad" th:field="*{ciudad}">
-            <option value="">Todo Colombia</option>
-            <optgroup th:each="d : ${municipios}" th:label="${d.key}">
-                <option th:each="m : ${d.value}" th:value="${m.nombre()}" th:text="${m.nombre()}"></option>
-            </optgroup>
-        </select>
-        <select id="sel-universidad" th:field="*{universidad}">
-            <option value="">Universidad</option>
-            <option th:each="u : ${universidadesFiltro}" th:value="${u.id}" th:text="${u.nombreCorto}"></option>
-        </select>
-        <select th:field="*{tipo}">
-            <option value="">Todas las publicaciones</option>
-            <option th:each="t : ${tiposBusqueda}" th:value="${t}" th:text="${t.etiqueta}"></option>
-        </select>
-        <select th:field="*{soy}">
-            <option value="">Soy…</option>
-            <option th:each="g : ${generos}" th:value="${g}" th:text="${g.etiqueta}"></option>
-        </select>
-        <input type="number" min="0" step="50000" th:field="*{presupuestoMax}" placeholder="Presupuesto máximo">
-        <div class="acciones-filtro">
-            <a th:href="@{/companeros}" class="limpiar">Limpiar</a>
+    <form class="buscador suelto" id="form-busqueda" th:action="@{/companeros}" method="get" th:object="${filtro}">
+        <div class="pestanas" role="radiogroup" aria-label="Qué publicaciones quieres ver">
+            <label><input type="radio" name="tipo" value="" data-enviar data-sin-chip th:checked="${filtro.tipo == null}"><span>Todos</span></label>
+            <label><input type="radio" name="tipo" value="TENGO_CUARTO" data-enviar data-sin-chip th:checked="${filtro.tipo != null and filtro.tipo.name() == 'TENGO_CUARTO'}"><span>Tienen cuarto</span></label>
+            <label><input type="radio" name="tipo" value="BUSCO_CUARTO" data-enviar data-sin-chip th:checked="${filtro.tipo != null and filtro.tipo.name() == 'BUSCO_CUARTO'}"><span>Buscan cuarto</span></label>
+        </div>
+        <div class="buscador-barra">
+            <label class="campo"><span>Ciudad</span>
+                <select id="sel-ciudad" th:field="*{ciudad}">
+                    <option value="">Todo Colombia</option>
+                    <optgroup th:each="d : ${municipios}" th:label="${d.key}">
+                        <option th:each="m : ${d.value}" th:value="${m.nombre()}" th:text="${m.nombre()}"></option>
+                    </optgroup>
+                </select></label>
+            <label class="campo"><span>Universidad</span>
+                <select id="sel-universidad" th:field="*{universidad}" th:attr="data-seleccionada=${filtro.universidad}">
+                    <option value="">Cualquiera</option>
+                    <option th:each="u : ${universidadesFiltro}" th:value="${u.id}" th:text="${u.nombreCorto}"></option>
+                </select></label>
+            <label class="campo"><span>Yo soy</span>
+                <select th:field="*{soy}">
+                    <option value="">Sin indicar</option>
+                    <option th:each="g : ${generos}" th:value="${g}" th:text="${g.etiqueta}"></option>
+                </select></label>
+            <label class="campo"><span>Presupuesto máximo</span>
+                <input type="number" inputmode="numeric" min="0" step="any" th:field="*{presupuestoMax}" placeholder="Sin límite"></label>
             <button type="submit" class="boton">Buscar</button>
         </div>
     </form>
 
-    <div th:replace="~{fragmentos/base :: antiestafa}"></div>
+    <div th:replace="~{fragmentos/base :: antiestafaCorta}"></div>
+    <div class="chips" id="chips" hidden></div>
 
-    <p class="conteo" th:text="${resultados.totalElements} + (${resultados.totalElements == 1} ? ' publicación' : ' publicaciones')"></p>
+    <div class="resultados-cabecera" th:unless="${resultados.empty}">
+        <h2 class="conteo" th:text="${resultados.totalElements} + (${resultados.totalElements == 1} ? ' perfil' : ' perfiles')"></h2>
+    </div>
 
-    <div class="rejilla">
-        <article class="tarjeta companero" th:each="c : ${resultados.content}">
-            <div class="cuerpo">
-                <span class="etiqueta" th:classappend="${c.tipo.name() == 'TENGO_CUARTO'} ? '' : 'acento'"
-                      th:text="${c.tipo.etiqueta}"></span>
-                <h3 th:text="${c.autor.nombrePublico}"></h3>
-                <p class="estudiante"><svg th:replace="~{fragmentos/base :: ic('gorro')}"></svg> <strong th:text="${c.universidad.nombreCorto}"></strong>
-                    <span th:text="${c.carrera} + (${c.semestre} != null ? ', semestre ' + ${c.semestre} : '')"></span></p>
-                <p class="datos">
-                    <span th:text="${c.genero.etiqueta}"></span>
-                    <span th:text="${c.buscoGenero == null ? 'Busca: mujer u hombre' : 'Busca: ' + c.buscoGenero.etiqueta.toLowerCase()}"></span>
-                    <span th:if="${c.ciudadOrigen}" th:text="'De ' + ${c.ciudadOrigen}"></span>
-                </p>
+    <div class="perfiles">
+        <article class="perfil" th:each="c : ${resultados.content}">
+            <header>
+                <span class="avatar" aria-hidden="true" th:classappend="${c.tipo.name() == 'TENGO_CUARTO'} ? 'ambar'"
+                      th:text="${#strings.substring(c.autor.nombrePublico, 0, 1)}"></span>
+                <div><h3 th:text="${c.autor.nombrePublico}"></h3>
+                    <p th:text="${c.carrera} + (${c.semestre} != null ? ', semestre ' + ${c.semestre} : '')"></p></div>
+            </header>
+            <p class="perfil-busca" th:text="${c.tipo.name() == 'TENGO_CUARTO' ? 'Tiene un cuarto libre' : 'Busca cuarto y compañero'}"></p>
+            <p class="descripcion corta" th:text="${c.descripcion}"></p>
+            <ul class="perfil-datos">
+                <li><svg th:replace="~{fragmentos/base :: ic('gorro')}"></svg> <span th:text="${c.universidad.nombreCorto}"></span></li>
+                <li><svg th:replace="~{fragmentos/base :: ic('pin')}"></svg> <span th:text="${c.barrio != null ? c.barrio + ', ' : ''} + ${c.universidad.ciudad}"></span></li>
+                <li><svg th:replace="~{fragmentos/base :: ic('personas')}"></svg>
+                    <span th:text="${c.genero.etiqueta} + (${c.buscoGenero == null} ? ', le da igual con quién vivir' : ', quiere vivir con ' + ${c.buscoGenero?.etiqueta?.toLowerCase()})"></span></li>
+                <li th:if="${c.ciudadOrigen}"><svg th:replace="~{fragmentos/base :: ic('casa')}"></svg> <span th:text="'Viene de ' + ${c.ciudadOrigen}"></span></li>
+            </ul>
+            <footer>
                 <p class="precio">$<span th:text="${#numbers.formatInteger(c.presupuesto, 1, 'POINT')}"></span>
-                    <small th:text="${c.tipo.name() == 'TENGO_CUARTO' ? '/mes el cuarto' : '/mes de presupuesto'}"></small></p>
-                <p class="ubicacion" th:if="${c.barrio}"><svg th:replace="~{fragmentos/base :: ic('pin')}"></svg> <span th:text="${c.barrio} + ', ' + ${c.universidad.ciudad}"></span></p>
-                <p class="descripcion corta" th:text="${c.descripcion}"></p>
+                    <small th:text="${c.tipo.name() == 'TENGO_CUARTO' ? 'al mes por el cuarto' : 'al mes de presupuesto'}"></small></p>
                 <a sec:authorize="isAuthenticated()" class="boton whatsapp"
                    th:href="@{/contacto/companero/{id}/whatsapp(id=${c.id})}">Escribir por WhatsApp</a>
+                <a sec:authorize="!isAuthenticated()" class="boton secundario" th:href="@{/login}">Inicia sesión para contactar</a>
                 <a sec:authorize="isAuthenticated()" class="reportar" th:href="@{/reportar(objetivo='COMPANERO', id=${c.id})}">
                     <svg th:replace="~{fragmentos/base :: ic('bandera')}"></svg> Reportar</a>
-                <a sec:authorize="!isAuthenticated()" class="boton secundario" th:href="@{/login}">
-                    Inicia sesión para contactar</a>
-            </div>
+            </footer>
         </article>
     </div>
-    <p class="vacio" th:if="${resultados.empty}">Aún no hay publicaciones con esos filtros.
-        <a th:href="@{/companeros/nuevo}">¡Sé el primero!</a></p>
+
+    <div class="sin-resultados" th:if="${resultados.empty}">
+        <th:block th:if="${buscando}">
+            <h3>Nadie ha publicado con esos filtros</h3>
+            <p>Prueba con otra ciudad, o publica tu perfil para que te encuentren a ti.</p>
+            <p class="botones"><a class="boton" th:href="@{/companeros/nuevo}">Publicar mi perfil</a>
+                <a class="boton secundario" th:href="@{/companeros}">Ver todos los perfiles</a></p>
+        </th:block>
+        <th:block th:unless="${buscando}">
+            <h3>Todavía no hay perfiles publicados</h3>
+            <p>Publica el tuyo y aparecerá de primero cuando otros estudiantes busquen.</p>
+            <p class="botones"><a class="boton" th:href="@{/companeros/nuevo}">Publicar mi perfil</a></p>
+        </th:block>
+    </div>
 
     <nav class="paginas" th:if="${resultados.totalPages > 1}">
         <a th:if="${resultados.hasPrevious()}" th:href="@{${urlPaginas + (resultados.number - 1)}}">← Anterior</a>
         <span th:text="'Página ' + ${resultados.number + 1} + ' de ' + ${resultados.totalPages}"></span>
         <a th:if="${resultados.hasNext()}" th:href="@{${urlPaginas + (resultados.number + 1)}}">Siguiente →</a>
     </nav>
+
+    <section class="como-funciona">
+        <h2>Cómo funciona</h2>
+        <ol>
+            <li><h3>Cuenta quién eres</h3><p>Universidad, presupuesto y cómo es vivir contigo.</p></li>
+            <li><h3>Hablen por WhatsApp</h3><p>Solo quienes tienen cuenta pueden escribirte. Tu número no se muestra en la página.</p></li>
+            <li><h3>Conózcanse y visiten</h3><p>Vean juntos el apartamento antes de firmar o pagar.</p></li>
+        </ol>
+    </section>
+    </div>
 <script th:src="@{/js/geo.js}"></script>
+<script th:src="@{/js/filtros.js}" defer></script>
 <script th:inline="javascript">
     Geo.enlazar({
         ciudad: document.getElementById('sel-ciudad'),
         universidad: document.getElementById('sel-universidad'),
         universidades: /*[[${universidadesGeo}]]*/ {},
-        textoVacio: 'Cualquier universidad'
+        textoVacio: 'Cualquiera',
+        todas: true
     });
 </script>
 </main>

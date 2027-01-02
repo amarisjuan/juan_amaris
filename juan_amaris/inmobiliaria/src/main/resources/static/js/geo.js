@@ -9,9 +9,20 @@ const Geo = (() => {
         return o;
     };
 
-    function llenarUniversidades(sel, universidades, ciudad, textoVacio) {
+    function llenarUniversidades(sel, universidades, ciudad, textoVacio, todas) {
         const actual = sel.value || sel.dataset.seleccionada || '';
         sel.innerHTML = '';
+        if (!ciudad && todas) {   // en los buscadores: todas, agrupadas por ciudad
+            sel.append(opcion('', textoVacio));
+            Object.keys(universidades || {}).sort((a, b) => a.localeCompare(b, 'es')).forEach((c) => {
+                const grupo = document.createElement('optgroup');
+                grupo.label = c;
+                universidades[c].forEach((u) => grupo.append(opcion(u.id, u.nombre, String(u.id) === actual)));
+                sel.append(grupo);
+            });
+            sel.disabled = false;
+            return;
+        }
         if (!ciudad) {
             sel.append(opcion('', 'Primero elige la ciudad'));
             sel.disabled = true;
@@ -30,16 +41,21 @@ const Geo = (() => {
     }
 
     /**
-     * cfg: { ciudad, universidad, barrio?, listaBarrios?, universidades, barrios, textoVacio }
+     * cfg: { ciudad, universidad, barrio?, listaBarrios?, universidades, barrios, textoVacio, todas? }
      */
     function enlazar(cfg) {
         const ciudad = cfg.ciudad, uni = cfg.universidad;
         const cambiar = () => {
-            llenarUniversidades(uni, cfg.universidades, ciudad.value, cfg.textoVacio || 'Cualquier universidad');
+            llenarUniversidades(uni, cfg.universidades, ciudad.value, cfg.textoVacio || 'Cualquier universidad', cfg.todas);
             llenarBarrios(cfg.listaBarrios, cfg.barrios, ciudad.value);
         };
         ciudad.addEventListener('change', cambiar);
-        if (!ciudad.value) { uni.disabled = true; }
+        if (!ciudad.value && !cfg.todas) { uni.disabled = true; }
+        // Elegir universidad sin ciudad completa la ciudad sola
+        if (cfg.todas) uni.addEventListener('change', () => {
+            const grupo = uni.selectedOptions[0] && uni.selectedOptions[0].parentElement;
+            if (!ciudad.value && grupo && grupo.tagName === 'OPTGROUP') { ciudad.value = grupo.label; cambiar(); }
+        });
         cambiar();
         return { cambiar };
     }

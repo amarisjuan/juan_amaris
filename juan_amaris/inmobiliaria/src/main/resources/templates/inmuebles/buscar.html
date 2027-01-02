@@ -3,78 +3,138 @@
 <head th:replace="~{fragmentos/base :: head('Buscar inmuebles')}"></head>
 <body>
 <header th:replace="~{fragmentos/base :: menu}"></header>
-<main>
-    <section class="portada">
-        <h1>Tu nido, tu hogar.</h1>
-        <p>Arriendos y ventas en Colombia, publicados directamente por sus dueños.</p>
+<main class="sin-margen">
+    <section class="inicio" th:classappend="${buscando} ? 'compacto'">
+        <div class="inicio-texto" th:unless="${buscando}">
+            <h1>Tu nido, tu hogar.</h1>
+            <p>Arriendos y ventas en toda Colombia. Hablas directo con quien publica.</p>
+        </div>
+
+        <form class="buscador" id="form-busqueda" th:action="@{/}" method="get" th:object="${filtro}">
+            <div class="buscador-barra">
+                <label class="campo"><span>Ciudad</span>
+                    <select id="sel-ciudad" th:field="*{ciudad}">
+                        <option value="">Todo Colombia</option>
+                        <optgroup th:each="d : ${municipios}" th:label="${d.key}">
+                            <option th:each="m : ${d.value}" th:value="${m.nombre()}" th:text="${m.nombre()}"></option>
+                        </optgroup>
+                    </select></label>
+                <label class="campo"><span>Quiero</span>
+                    <select th:field="*{operacion}">
+                        <option value="">Ver todo</option>
+                        <option th:each="o : ${operaciones}" th:value="${o}" th:text="${o.name() == 'ARRIENDO' ? 'Arrendar' : 'Comprar'}"></option>
+                    </select></label>
+                <label class="campo"><span>Tipo de inmueble</span>
+                    <select th:field="*{tipo}">
+                        <option value="">Todos</option>
+                        <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}"></option>
+                    </select></label>
+                <label class="campo"><span>Precio máximo</span>
+                    <input type="number" inputmode="numeric" min="0" step="any" th:field="*{precioMax}" placeholder="Sin límite"></label>
+                <button type="submit" class="boton acento">Buscar</button>
+            </div>
+
+            <details class="mas-filtros">
+                <summary>Más filtros <b class="cuenta" hidden></b></summary>
+                <div class="mas-filtros-caja">
+                    <label class="campo"><span>Barrio o palabra clave</span>
+                        <input type="text" th:field="*{texto}" list="lista-barrios" placeholder="Ej: Laureles"></label>
+                    <datalist id="lista-barrios"></datalist>
+                    <label class="campo"><span>Precio mínimo</span>
+                        <input type="number" inputmode="numeric" min="0" step="any" th:field="*{precioMin}" placeholder="Sin mínimo"></label>
+                    <label class="campo"><span>Habitaciones</span>
+                        <select th:field="*{habitacionesMin}">
+                            <option value="">Cualquier cantidad</option>
+                            <option th:each="n : ${#numbers.sequence(1,5)}" th:value="${n}" th:text="${n} + ' o más'"></option>
+                        </select></label>
+                    <label class="campo"><span>Estrato</span>
+                        <select th:field="*{estrato}">
+                            <option value="">Cualquiera</option>
+                            <option th:each="n : ${#numbers.sequence(1,6)}" th:value="${n}" th:text="'Estrato ' + ${n}"></option>
+                        </select></label>
+                    <label class="campo"><span>Cerca de la universidad</span>
+                        <select id="sel-universidad" th:field="*{universidad}" th:attr="data-seleccionada=${filtro.universidad}">
+                            <option value="">Cualquiera</option>
+                            <option th:each="u : ${universidadesFiltro}" th:value="${u.id}" th:text="${u.nombreCorto}"></option>
+                        </select></label>
+                    <label class="campo"><span>Distancia a pie</span>
+                        <select th:field="*{maxMinutos}">
+                            <option value="">Cualquiera</option>
+                            <option value="5">Hasta 5 minutos</option>
+                            <option value="10">Hasta 10 minutos</option>
+                            <option value="15">Hasta 15 minutos</option>
+                            <option value="30">Hasta 30 minutos</option>
+                        </select></label>
+                    <label class="campo"><span>Vivienda para</span>
+                        <select th:field="*{para}">
+                            <option value="">Todos</option>
+                            <option value="MUJER">Para mujer</option>
+                            <option value="HOMBRE">Para hombre</option>
+                        </select></label>
+                    <div class="casillas">
+                        <label class="check"><input type="checkbox" th:field="*{mascotas}" value="true"> Acepta mascotas</label>
+                        <label class="check"><input type="checkbox" th:field="*{amoblado}" value="true"> Amoblado</label>
+                        <label class="check"><input type="checkbox" th:field="*{serviciosIncluidos}" value="true"> Servicios incluidos</label>
+                    </div>
+                    <button type="submit" class="boton">Ver resultados</button>
+                </div>
+            </details>
+        </form>
+
+        <p class="ciudades" th:unless="${buscando}">
+            <a th:each="c : ${ {'Medellín','Bogotá','Cali','Barranquilla','Montería'} }" th:href="@{/(ciudad=${c})}" th:text="${c}"></a>
+        </p>
+        <img class="barrio" th:unless="${buscando}" th:src="@{/img/barrio.svg}" alt="">
     </section>
 
-    <form class="filtros" th:action="@{/}" method="get" th:object="${filtro}">
-        <select th:field="*{operacion}">
-            <option value="">Arriendo o venta</option>
-            <option th:each="o : ${operaciones}" th:value="${o}" th:text="${o.etiqueta}"></option>
-        </select>
-<select id="sel-ciudad" th:field="*{ciudad}">
-            <option value="">Todo Colombia</option>
-            <optgroup th:each="d : ${municipios}" th:label="${d.key}">
-                <option th:each="m : ${d.value}" th:value="${m.nombre()}" th:text="${m.nombre()}"></option>
-            </optgroup>
-        </select>
-        <select th:field="*{tipo}">
-            <option value="">Tipo de inmueble</option>
-            <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}"></option>
-        </select>
-        <input type="text" th:field="*{texto}" list="lista-barrios" placeholder="Barrio o palabra clave">
-        <datalist id="lista-barrios"></datalist>
-        <input type="number" min="0" step="50000" th:field="*{precioMin}" placeholder="Precio mínimo">
-        <input type="number" min="0" step="50000" th:field="*{precioMax}" placeholder="Precio máximo">
-        <select th:field="*{habitacionesMin}">
-            <option value="">Habitaciones</option>
-            <option th:each="n : ${#numbers.sequence(1,5)}" th:value="${n}" th:text="${n} + '+'"></option>
-        </select>
-        <select th:field="*{estrato}">
-            <option value="">Estrato</option>
-            <option th:each="n : ${#numbers.sequence(1,6)}" th:value="${n}" th:text="'Estrato ' + ${n}"></option>
-        </select>
-        <select id="sel-universidad" th:field="*{universidad}">
-            <option value="">Universidad</option>
-            <option th:each="u : ${universidadesFiltro}" th:value="${u.id}" th:text="${u.nombreCorto}"></option>
-        </select>
-        <select th:field="*{maxMinutos}">
-            <option value="">Qué tan cerca</option>
-            <option value="5">Hasta 5 minutos</option>
-            <option value="10">Hasta 10 minutos</option>
-            <option value="15">Hasta 15 minutos</option>
-            <option value="30">Hasta 30 minutos</option>
-        </select>
-        <select th:field="*{para}">
-            <option value="">Vivienda para…</option>
-            <option value="MUJER">Para mujer</option>
-            <option value="HOMBRE">Para hombre</option>
-        </select>
-        <label class="check"><input type="checkbox" th:field="*{mascotas}" value="true"> Acepta mascotas</label>
-        <label class="check"><input type="checkbox" th:field="*{amoblado}" value="true"> Amoblado</label>
-        <label class="check"><input type="checkbox" th:field="*{serviciosIncluidos}" value="true"> Servicios incluidos</label>
-        <select th:field="*{orden}">
-            <option value="recientes">Más recientes</option>
-            <option value="cercania">Más cerca a la universidad</option>
-            <option value="precio_asc">Menor precio</option>
-            <option value="precio_desc">Mayor precio</option>
-        </select>
-        <div class="acciones-filtro">
-            <a th:href="@{/}" class="limpiar">Limpiar</a>
-            <button type="submit" class="boton">Buscar</button>
-        </div>
-    </form>
+    <div class="contenido">
+    <div class="chips" id="chips" hidden></div>
 
-    <p class="conteo">
-        <span th:text="${resultados.totalElements} + (${resultados.totalElements == 1} ? ' inmueble encontrado' : ' inmuebles encontrados')"></span>
+    <div class="resultados-cabecera">
+        <h2 class="conteo"><span th:text="${!buscando} ? 'Recién publicados'
+                : ${resultados.totalElements} + (${resultados.totalElements == 1} ? ' inmueble' : ' inmuebles')"></span>
+            <span th:if="${universidadElegida}" th:text="'cerca a ' + ${universidadElegida.nombre}"></span></h2>
         <a th:if="${filtro.ciudad != null and !#strings.isEmpty(filtro.ciudad)}" class="crear-alerta"
            th:href="@{/alertas(ciudad=${filtro.ciudad},universidad=${filtro.universidad},operacion=${filtro.operacion},tipo=${filtro.tipo},precioMax=${filtro.precioMax})}"><svg th:replace="~{fragmentos/base :: ic('campana')}"></svg> Avísame de nuevos así</a>
-        <span th:if="${universidadElegida}" th:text="'cerca a ' + ${universidadElegida.nombre}"></span>
-    </p>
+        <label class="orden" th:if="${resultados.totalElements > 1}" th:object="${filtro}"><span>Ordenar por</span>
+            <select th:field="*{orden}" form="form-busqueda" data-enviar>
+                <option value="recientes">Más recientes</option>
+                <option value="cercania">Más cerca a la universidad</option>
+                <option value="precio_asc">Menor precio</option>
+                <option value="precio_desc">Mayor precio</option>
+            </select></label>
+    </div>
 
-    <div id="mapa-resultados" class="mapa" th:if="${!puntosInmuebles.empty or puntoUniversidad != null}"></div>
+    <div class="resultados" th:classappend="${!puntosInmuebles.empty or puntoUniversidad != null} ? 'con-mapa'">
+        <div class="resultados-lista">
+            <div class="rejilla">
+                <th:block th:each="i : ${resultados.content}">
+                    <a th:replace="~{fragmentos/base :: tarjeta(${i})}"></a>
+                </th:block>
+            </div>
+
+            <div class="sin-resultados" th:if="${resultados.empty}">
+                <th:block th:if="${buscando}">
+                    <h3>No encontramos inmuebles con esos filtros</h3>
+                    <p>Quita alguno de los filtros de arriba, o activa una alerta y te escribimos cuando publiquen algo así.</p>
+                    <p class="botones"><a class="boton" th:href="@{/}">Ver todos los inmuebles</a>
+                        <a class="boton secundario" th:href="@{/alertas(ciudad=${filtro.ciudad},universidad=${filtro.universidad},operacion=${filtro.operacion},tipo=${filtro.tipo},precioMax=${filtro.precioMax})}">Crear una alerta</a></p>
+                </th:block>
+                <th:block th:unless="${buscando}">
+                    <h3>Todavía no hay inmuebles publicados</h3>
+                    <p>Publica el tuyo gratis, con hasta 10 fotos. Tu dirección exacta no se muestra.</p>
+                    <p class="botones"><a class="boton" th:href="@{/publicar}">Publicar inmueble</a></p>
+                </th:block>
+            </div>
+
+            <nav class="paginas" th:if="${resultados.totalPages > 1}">
+                <a th:if="${resultados.hasPrevious()}" th:href="@{${urlPaginas + (resultados.number - 1)}}">← Anterior</a>
+                <span th:text="'Página ' + ${resultados.number + 1} + ' de ' + ${resultados.totalPages}"></span>
+                <a th:if="${resultados.hasNext()}" th:href="@{${urlPaginas + (resultados.number + 1)}}">Siguiente →</a>
+            </nav>
+        </div>
+        <div id="mapa-resultados" class="mapa" th:if="${!puntosInmuebles.empty or puntoUniversidad != null}"></div>
+    </div>
     <script th:inline="javascript" th:if="${!puntosInmuebles.empty or puntoUniversidad != null}">
         (() => {
             const inmuebles = /*[[${puntosInmuebles}]]*/ [];
@@ -87,19 +147,23 @@
         })();
     </script>
 
-    <div class="rejilla">
-        <th:block th:each="i : ${resultados.content}">
-            <a th:replace="~{fragmentos/base :: tarjeta(${i})}"></a>
-        </th:block>
+    <section class="caminos" th:unless="${buscando}">
+        <a class="camino estudiar" th:href="@{/estudiantes}">
+            <h2>¿Te mudas para estudiar?</h2>
+            <p>Busca por universidad y mira cuántos minutos hay a pie desde cada vivienda.</p>
+            <span>Buscar por universidad</span></a>
+        <a class="camino" th:href="@{/companeros}">
+            <h2>Divide el arriendo</h2>
+            <p>Encuentra con quién compartir apartamento.</p>
+            <span>Ver compañeros</span></a>
+        <a class="camino" th:href="@{/publicar}">
+            <h2>¿Tienes un inmueble?</h2>
+            <p>Publícalo gratis, con hasta 10 fotos.</p>
+            <span>Publicar inmueble</span></a>
+    </section>
     </div>
-    <p class="vacio" th:if="${resultados.empty}">No hay inmuebles con esos filtros. Prueba quitando alguno.</p>
-
-    <nav class="paginas" th:if="${resultados.totalPages > 1}">
-        <a th:if="${resultados.hasPrevious()}" th:href="@{${urlPaginas + (resultados.number - 1)}}">← Anterior</a>
-        <span th:text="'Página ' + ${resultados.number + 1} + ' de ' + ${resultados.totalPages}"></span>
-        <a th:if="${resultados.hasNext()}" th:href="@{${urlPaginas + (resultados.number + 1)}}">Siguiente →</a>
-    </nav>
 <script th:src="@{/js/geo.js}"></script>
+<script th:src="@{/js/filtros.js}" defer></script>
 <script th:inline="javascript">
     Geo.enlazar({
         ciudad: document.getElementById('sel-ciudad'),
@@ -107,7 +171,8 @@
         listaBarrios: document.getElementById('lista-barrios'),
         universidades: /*[[${universidadesGeo}]]*/ {},
         barrios: /*[[${barriosGeo}]]*/ {},
-        textoVacio: 'Universidad (opcional)'
+        textoVacio: 'Cualquiera',
+        todas: true
     });
 </script>
 </main>

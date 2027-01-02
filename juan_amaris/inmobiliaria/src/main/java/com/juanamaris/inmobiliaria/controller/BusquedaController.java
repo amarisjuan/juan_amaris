@@ -47,6 +47,7 @@ public class BusquedaController {
     public String buscar(@ModelAttribute("filtro") FiltroBusqueda filtro,
                          @RequestParam(defaultValue = "0") int pagina, Model model, HttpServletRequest req) {
         String query = ServletUriComponentsBuilder.fromRequest(req).replaceQueryParam("pagina").build().getQuery();
+        model.addAttribute("buscando", query != null && !query.isBlank());   // con filtros: portada compacta, resultados primero
         model.addAttribute("urlPaginas", "/?" + (query == null ? "" : query + "&") + "pagina=");
         var resultados = service.buscar(filtro, pagina);
         model.addAttribute("resultados", resultados);

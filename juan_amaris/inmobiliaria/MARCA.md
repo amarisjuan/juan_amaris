@@ -54,8 +54,7 @@ El favicon usa el mismo dibujo. Junto al nombre "Nidal Inmuebles", el logo va a 
 - Disponibles: `casa`, `gorro`, `personas`, `pin`, `candado`, `si`, `no`, `reloj`, `lista`.
 
 ## Tipografía
-Por ahora la del sistema (rápida y sin costo). Recomendación cuando haya nombre definitivo:
-**Plus Jakarta Sans** (títulos, 700–800) e **Inter** (texto, 400–600), ambas gratuitas.
+**Plus Jakarta Sans** (variable, 200–800) para títulos y texto, alojada en `static/fonts` (licencia OFL).
 
 ## Pendiente
 - Definir el **nombre** de la inmobiliaria (hoy dice "Inmobiliaria") y registrar el dominio .co.

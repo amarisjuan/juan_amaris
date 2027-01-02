@@ -44,7 +44,7 @@ public class SeguridadConfig {
         http.authorizeHttpRequests(auth -> auth
                         // Cualquiera puede buscar y ver inmuebles
                         .requestMatchers(HttpMethod.GET, "/", "/estudiantes", "/companeros", "/inmuebles/{id:\\d+}", "/fotos/**",
-                                "/css/**", "/js/**", "/img/**", "/favicon.svg", "/webjars/**", "/registro", "/login", "/error",
+                                "/css/**", "/fonts/**", "/js/**", "/img/**", "/favicon.svg", "/webjars/**", "/registro", "/login", "/error",
                                 "/seguridad", "/anunciantes/{id:\\d+}", "/recuperar", "/restablecer", "/completar-registro", "/salud", "/politica-de-datos", "/privacidad", "/alertas/baja").permitAll()
                         .requestMatchers(HttpMethod.POST, "/registro", "/recuperar", "/restablecer", "/completar-registro", "/alertas/baja").permitAll()
                         // Contar el clic de contacto de un inmueble es público (redirige a WhatsApp)

@@ -93,6 +93,10 @@ alianzas con oficinas de bienestar universitario.
   token cambia en cada correo, solo se guarda su hash) o eliminar la cuenta revocan. Botón "Avísame de nuevos así" en la búsqueda.
 - **Política de datos 1.1** (2026-12-29, alertas). `AutorizacionDatos.VERSION=1.1`, `VIGENTES={1.0,1.1}` (quien aceptó la 1.0
   no acepta de nuevo); aviso con "Entendido" en la cabecera (`Usuario.avisoPoliticaVisto`). Fuentes en `legal/datos` y `legal/plantillas`.
+- **Rediseño (2027-01-02, en curso):** inicio y `/companeros` listos; faltan estudiantes, detalle, ingreso, mis inmuebles y el resto.
+  Fuente Plus Jakarta Sans en `static/fonts`. Dibujos propios `img/barrio.svg` e `img/casa-compartida.svg`. Buscador con etiquetas
+  (`.buscador`, `js/filtros.js`: filtros activos que se quitan con un clic); con filtros la portada se compacta (`buscando`) y el mapa
+  va al lado. `antiestafaCorta` en los listados; el aviso completo sigue junto al contacto. Sin degradados ni portadas centradas.
 - Datos demo: usuario `admin@inmobiliaria.co` / `admin123` (cambiar antes de producción).
 
 ## Comandos

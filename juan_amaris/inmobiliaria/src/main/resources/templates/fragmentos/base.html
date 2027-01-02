@@ -10,6 +10,7 @@
     <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
     <script th:src="@{/js/mapas.js}"></script>
     <script th:src="@{/js/volver.js}" defer></script>
+    <link rel="preload" as="font" type="font/woff2" th:href="@{/fonts/plus-jakarta-sans-latin-wght-normal.woff2}" crossorigin>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
@@ -40,7 +41,7 @@
         </details>
         <th:block sec:authorize="!isAuthenticated()">
             <a th:href="@{/login}">Ingresar</a>
-            <a th:href="@{/registro}">Crear cuenta</a>
+            <a class="solo-pc" th:href="@{/registro}">Crear cuenta</a>
         </th:block>
     </nav>
     <div class="aviso-politica" th:if="${cuentaActual != null and cuentaActual.avisoPoliticaVisto != T(com.juanamaris.inmobiliaria.service.AutorizacionDatos).VERSION
@@ -80,7 +81,7 @@
                 <span th:if="${i.serviciosIncluidos}">Servicios incl.</span>
                 <span th:if="${i.areaM2}" th:text="${i.areaM2} + ' m²'"></span>
                 <span th:if="${i.habitaciones}" th:text="${i.habitaciones} + ' hab.'"></span>
-                <span th:if="${i.banos}" th:text="${i.banos} + ' baños'"></span>
+                <span th:if="${i.banos}" th:text="${i.banos} + (${i.banos} == 1 ? ' baño' : ' baños')"></span>
             </p>
         </div>
     </a>
@@ -145,6 +146,16 @@
         <a th:href="@{/seguridad}">Cómo evitar estafas</a>
     </div>
 </div>
+
+<!-- Versión corta para los listados: lo esencial siempre visible (consulta legal 003) y el resto al abrir. -->
+<details th:fragment="antiestafaCorta" class="antiestafa-corta">
+    <summary><svg th:replace="~{fragmentos/base :: ic('alerta')}"></svg>
+        <span><strong>Antes de pagar, visita el inmueble.</strong> No pagues reservas ni anticipos sin verlo y sin contrato firmado.</span>
+        <u>Ver más</u></summary>
+    <p>Confirma que quien te lo muestra es el dueño o está autorizado. Desconfía de precios muy por debajo de la zona.
+        Si algo no cuadra, repórtalo. El portal no cobra ni recibe pagos de arriendos.
+        <a th:href="@{/seguridad}">Cómo evitar estafas</a></p>
+</details>
 
 <footer th:fragment="pie" class="pie">
     <p><strong>Nidal Inmuebles</strong> · Tu nido, tu hogar. · Arriendo y venta en Colombia · <a th:href="@{/seguridad}">Cómo evitar estafas</a> · <a th:href="@{/politica-de-datos}">Política de datos</a></p>

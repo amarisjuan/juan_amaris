@@ -54,6 +54,7 @@ public class CompaneroController {
         model.addAttribute("resultados", companeros.buscar(filtro, pagina));
         model.addAttribute("universidadesFiltro", universidades.de(filtro.getCiudad()));
         String query = ServletUriComponentsBuilder.fromRequest(req).replaceQueryParam("pagina").build().getQuery();
+        model.addAttribute("buscando", query != null && !query.isBlank());
         model.addAttribute("urlPaginas", "/companeros?" + (query == null ? "" : query + "&") + "pagina=");
         return "companeros/lista";
     }
